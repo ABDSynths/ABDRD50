@@ -1,0 +1,28 @@
+{
+  "schema": "abd.bridgeProtocol.v1",
+  "engineId": "la50_synth",
+  "pluginId": "com.abdsynths.abdrd50",
+  "rpcMethods": [
+    "getParamGroups",
+    "bootstrapWorkspace",
+    "mountBankFromFile",
+    "getBankStatus",
+    "getFactoryPresets",
+    "loadFactoryPreset",
+    "getStateJson",
+    "getSynthState",
+    "getEngineStateJson",
+    "setStateJson",
+    "setEngineStateJson",
+    "setParamByKey",
+    "setEngineParamByKey",
+    "getParamByKey",
+    "loadSysexHex",
+    "setDiagnosticProbe",
+    "setProbe",
+    "noteOn",
+    "noteOff",
+    "allNotesOff",
+    "getTelemetryJson"
+  ]
+}

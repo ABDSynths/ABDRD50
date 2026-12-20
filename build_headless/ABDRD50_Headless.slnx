@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<BuildType Name="MinSizeRel"/>
+		<BuildType Name="RelWithDebInfo"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Project Path="ABDShared_build/Scope/ABDScope_CppSmoke.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="e64ae3fb-20bf-3967-a9eb-72740945ae3d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AbyssMindSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3fc8ba19-80bd-3cab-bb1f-fc1c6f9b06ab">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiS3KCurves.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="495eb16f-6fa3-396f-a336-61b7c3dcae94">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiS3KSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8002da05-efd3-38fa-a423-a1f4071c478a">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS3KCurves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiS56Curves.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="03e00e00-b7d1-392f-8c0d-6464fb5d4d23">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiS56Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6c8b1bbe-f493-3a02-b942-085b551c2e0f">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS56Curves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiS950Curves.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="1a28037b-999a-37dc-83ab-a3d02617be1d">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiS950Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cb363b5b-21fa-3ab0-9b55-fa1e4c6ea4ec">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS950Curves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiZ48Curves.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a413eaa1-ea4b-3a33-870b-6c1bd82df933">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_AkaiZ48Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9a86fd3b-ebdf-37fc-96e5-6a2727859ac6">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiZ48Curves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/ABDShared_AutoUpdater.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3a93f6d6-cbde-31a0-8635-cd7c2d969863">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_EmaxSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="064661fb-90ae-31f7-affc-8113a057a232">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_Emulator1Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="ae2ddf82-ed65-3257-a6ed-7b2d301c68ea">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_EosSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8511ecf8-e070-3be5-b7e5-3e91ef03cb8b">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_LinearArithmetic.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d001fa13-60a9-309a-8b46-36aa6b03dda7">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_Mc303Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="75ec2d78-5937-35f8-8f9d-19cdbdb7a706">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_Mcs48Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="16c6bafc-c111-30e7-a020-7149cfa682f8">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_MikroViusSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c1c2ab88-9e4b-37f3-b0d1-811d12270e50">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_MinMgSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="819b75e1-ee22-3657-8231-5eb06d084112">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_Pro008Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="398b48e0-e63e-36e6-bb02-28c5292eedb9">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_RolandS7xxSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3cfd6b6b-15c2-33b8-9579-919a1c5bab45">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c31bf6e6-fec0-3757-85f1-937f4cce15f5">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/ABDShared_SynthCore.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c8ff36fb-7ae9-3f33-b230-8b56640bc0df">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_Tb303Synth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8761b2e7-d7bc-3be6-bb07-ecdfbf5532a1">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/SynthEngines/ABDShared_TrDrumsSynth.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cb663606-a82f-304d-bce4-b9d696bfa317">
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="47d6ebbb-99c1-30f1-8e33-a53cbd80fa61" DefaultStartup="true">
+		<BuildDependency Project="ABDShared_build/Scope/ABDScope_CppSmoke.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AbyssMindSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS3KCurves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS3KSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS56Curves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS56Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS950Curves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiS950Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiZ48Curves.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_AkaiZ48Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_AutoUpdater.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_EmaxSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_Emulator1Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_EosSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_LinearArithmetic.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_Mc303Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_Mcs48Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_MikroViusSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_MinMgSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_Pro008Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_RolandS7xxSynth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_Tb303Synth.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_TrDrumsSynth.vcxproj"/>
+		<BuildDependency Project="D50PluginAdapterTests.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/Continuous.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f566a059-5a06-3f1d-a370-46bc16794eef">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="D50PluginAdapterTests.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="811b604c-3ae7-3780-b2e5-6801abc322b4">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_LinearArithmetic.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="ABDShared_build/Experimental.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d9460523-c0e2-33d7-828e-cb24b4f4553f">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="5f3c841d-b867-39bb-b758-fc36f98d1185">
+		<BuildDependency Project="ALL_BUILD.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="ABDShared_build/Nightly.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="ba9e2225-8a93-314b-9f71-7ec6eb30f09e">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="ABDShared_build/NightlyMemoryCheck.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="bdb49b7b-2870-3d8a-bea1-7cc69a598677">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="RUN_TESTS.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="6e950bf8-bb42-396c-b399-e4f4b86b53c4">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+		<Build Solution="Debug|*" Project="false"/>
+		<Build Solution="Release|*" Project="false"/>
+		<Build Solution="MinSizeRel|*" Project="false"/>
+		<Build Solution="RelWithDebInfo|*" Project="false"/>
+	</Project>
+	<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="872d3a3a-2cee-3a87-b937-d4c3a24ec138"/>
+</Solution>

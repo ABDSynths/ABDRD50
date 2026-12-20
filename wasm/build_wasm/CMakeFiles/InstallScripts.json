@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/desarrollos/ABDSynths/ABDRD50/wasm/build_wasm/cmake_install.cmake",
+		"D:/desarrollos/ABDSynths/ABDRD50/wasm/build_wasm/ABDShared_build/cmake_install.cmake",
+		"D:/desarrollos/ABDSynths/ABDRD50/wasm/build_wasm/ABDShared_build/Scope/cmake_install.cmake",
+		"D:/desarrollos/ABDSynths/ABDRD50/wasm/build_wasm/ABDShared_build/Scope/Source/cmake_install.cmake",
+		"D:/desarrollos/ABDSynths/ABDRD50/wasm/build_wasm/ABDShared_build/SynthEngines/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

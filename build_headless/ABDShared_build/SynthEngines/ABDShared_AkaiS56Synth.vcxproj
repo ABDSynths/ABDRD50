@@ -1,0 +1,402 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6C8B1BBE-F493-3A02-B942-085B551C2E0F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ABDShared_AkaiS56Synth</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ABDShared_AkaiS56Synth.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ABDShared_AkaiS56Synth</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ABDShared_AkaiS56Synth.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ABDShared_AkaiS56Synth</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">ABDShared_AkaiS56Synth.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">ABDShared_AkaiS56Synth</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">ABDShared_AkaiS56Synth.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">ABDShared_AkaiS56Synth</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4324</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData>true</RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DisableSpecificWarnings>4324</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData>true</RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DisableSpecificWarnings>4324</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData>true</RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4324</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData>true</RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+D:\desarrollos\cmake\bin\cmake.exe -SD:/desarrollos/ABDSynths/ABDRD50 -BD:/desarrollos/ABDSynths/ABDRD50/build_headless --check-stamp-file D:/desarrollos/ABDSynths/ABDRD50/build_headless/ABDShared_build/SynthEngines/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+D:\desarrollos\cmake\bin\cmake.exe -SD:/desarrollos/ABDSynths/ABDRD50 -BD:/desarrollos/ABDSynths/ABDRD50/build_headless --check-stamp-file D:/desarrollos/ABDSynths/ABDRD50/build_headless/ABDShared_build/SynthEngines/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+D:\desarrollos\cmake\bin\cmake.exe -SD:/desarrollos/ABDSynths/ABDRD50 -BD:/desarrollos/ABDSynths/ABDRD50/build_headless --check-stamp-file D:/desarrollos/ABDSynths/ABDRD50/build_headless/ABDShared_build/SynthEngines/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+D:\desarrollos\cmake\bin\cmake.exe -SD:/desarrollos/ABDSynths/ABDRD50 -BD:/desarrollos/ABDSynths/ABDRD50/build_headless --check-stamp-file D:/desarrollos/ABDSynths/ABDRD50/build_headless/ABDShared_build/SynthEngines/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Core.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngine.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngineParams.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngineRt.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56BankLoader.cpp" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Core.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Filter.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngine.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56BankLoader.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\ISoundEngine.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\TrackModRouter.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\EngineTypes.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\FlatParamStore.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\LinearSmoother.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\GrooveArpeggiator.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\ChordEngine.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\JunoLfoProfile.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\JunoDcoLfoDepth.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\StickPlayer.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\VelocitySensitivityCurves.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\Envelope5Stage.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\RolandRomLuts.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\SemanticRoleHash.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MiniJsonParser.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\HardwareProfileContract.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\HardwareProfileHydrator.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\DiagnosticSignalProbe.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\VirusArpPatterns.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\VirusSpectralWavetables.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\CalibrationParam.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MidiChannelFilter.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MidiClockEmitter.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MidiModDecimator.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\NrpnCodec.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\ParameterRandomizer.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\PatchController.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\TuningManager.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerTypes.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerLutTables.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerEnvelope5Stage.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerFilterBank.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerPartialExciter.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerVoice.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerVoicePool.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerWavePool.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\StructuredRomplerEngine.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerParamCodec.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerPresetSerializer.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankIndex.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankPacker.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankLoader.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankParsers.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerFactoryPatches.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspCore\DspCem3320Vcf.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspCore\LatencyCompensator.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspCore\MinimalWavCodec.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspEffects\DspVocoder16Band.h" />
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Curves.h" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ZERO_CHECK.vcxproj">
+      <Project>{872D3A3A-2CEE-3A87-B937-D4C3A24EC138}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\ABDShared_AkaiS56Curves.vcxproj">
+      <Project>{03E00E00-B7D1-392F-8C0D-6464FB5D4D23}</Project>
+      <Name>ABDShared_AkaiS56Curves</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\ABDShared_StructuredRompler.vcxproj">
+      <Project>{C31BF6E6-FEC0-3757-85F1-937F4CCE15F5}</Project>
+      <Name>ABDShared_StructuredRompler</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\ABDShared_SynthCore.vcxproj">
+      <Project>{C8FF36FB-7AE9-3F33-B230-8B56640BC0DF}</Project>
+      <Name>ABDShared_SynthCore</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

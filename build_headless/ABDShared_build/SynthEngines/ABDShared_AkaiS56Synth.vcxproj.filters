@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Core.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngineParams.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngineRt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56BankLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Core.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Filter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56SoundEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56BankLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\ISoundEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\TrackModRouter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\EngineTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\FlatParamStore.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\LinearSmoother.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\GrooveArpeggiator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\ChordEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\JunoLfoProfile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\JunoDcoLfoDepth.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\StickPlayer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\VelocitySensitivityCurves.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\Envelope5Stage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\RolandRomLuts.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\SemanticRoleHash.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MiniJsonParser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\HardwareProfileContract.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\HardwareProfileHydrator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\DiagnosticSignalProbe.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\VirusArpPatterns.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\VirusSpectralWavetables.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\CalibrationParam.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MidiChannelFilter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MidiClockEmitter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\MidiModDecimator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\NrpnCodec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\ParameterRandomizer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\PatchController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthCore\TuningManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerLutTables.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerEnvelope5Stage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerFilterBank.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerPartialExciter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerVoice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerVoicePool.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerWavePool.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\StructuredRomplerEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerParamCodec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerPresetSerializer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankIndex.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankPacker.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerBankParsers.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler\RomplerFactoryPatches.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspCore\DspCem3320Vcf.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspCore\LatencyCompensator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspCore\MinimalWavCodec.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\DspEffects\DspVocoder16Band.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\AkaiS56\AkaiS56Curves.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{6010EDFC-D998-3E12-ADA2-5850747AFBBC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{2F760D20-50A8-3589-A32A-931A55BBACB1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

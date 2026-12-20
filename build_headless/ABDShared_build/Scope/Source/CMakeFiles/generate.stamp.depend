@@ -1,0 +1,11 @@
+# CMake generation dependency list for this directory.
+D:/desarrollos/ABDSynths/ABDShared/Code/Scope/Source/ABDScopeConfig.cmake.in
+D:/desarrollos/ABDSynths/ABDShared/Code/Scope/Source/CMakeLists.txt
+D:/desarrollos/ABDSynths/ABDShared/Code/Scope/Source/Core/ABDScopeConfig.h.in
+D:/desarrollos/cmake/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in
+D:/desarrollos/cmake/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake
+D:/desarrollos/cmake/share/cmake-4.4/Modules/FindGTest.cmake
+D:/desarrollos/cmake/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake
+D:/desarrollos/cmake/share/cmake-4.4/Modules/FindPackageMessage.cmake
+D:/desarrollos/cmake/share/cmake-4.4/Modules/GoogleTest.cmake
+D:/desarrollos/cmake/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake
