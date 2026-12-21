@@ -9,7 +9,8 @@ import {
 } from '@abdsynths/shared/components/synth-engines';
 import { encodeD50NameDt1Frame, encodeD50ParamMidiMessages, getD50ParamIndex } from './d50HardwareMidiOut.js';
 import { createD50BridgeState } from './d50BridgeState.js';
-import { createD50MidiRouter } from './d50BridgeMidi.js';
+import { createBankMountHelper, createD50MidiRouter, encodeD50BankSyx } from './d50BridgeMidi.js';
+import { createNativeMidiInput } from './d50BridgeNativeMidi.js';
 
 export function createD50Bridge(options = {}) {
   const win = typeof window !== 'undefined' ? window : null;
@@ -24,6 +25,7 @@ export function createD50Bridge(options = {}) {
     wasmUrls: ['/wasm/abdrd50_dsp.wasm', './wasm/abdrd50_dsp.wasm'],
   }) : null;
   const client = createWebViewBridgeClient({ wasmBridge });
+  const nativeMidi = isNative ? createNativeMidiInput(win) : null;
   const rpc = async (method, args = {}) => {
     if (typeof options.customRpc === 'function') return options.customRpc(method, args);
     if (isNative && win?.__ABD_BRIDGE__?.call) return win.__ABD_BRIDGE__.call(method, args);
@@ -31,20 +33,24 @@ export function createD50Bridge(options = {}) {
   };
 
   const st = createD50BridgeState({
-    specs: LA50_PARAM_SPECS, rpc, isNative, wasmBridge, autoStart: options.autoStart,
+    specs: LA50_PARAM_SPECS, rpc, isNative, wasmBridge, autoStart: options.autoStart, onLoadPatchHex: loadPatchHex,
     onState: (snap) => stateCbs.forEach((cb) => cb(snap)),
     onPresets: (list) => presetsCbs.forEach((cb) => cb(list)),
     onTelemetry: (tel) => telCbs.forEach((cb) => cb(tel)),
   });
+  const mountBankFromMemory = createBankMountHelper({ wasmBridge, isNative, rpc, refreshPresets: () => st.refreshNativePresets?.() });
   const router = createD50MidiRouter({
     onMidi: (dir) => midiCbs.forEach((cb) => cb(dir)),
     onSysEx: (entry, log) => sysexCbs.forEach((cb) => cb(entry, log)),
   });
+  async function loadPatchHex(hex) {
+    if (isNative) await rpc('loadSysexHex', { syxHex: hex });
+    else if (wasmBridge && hex) { const dt1 = encodeD50HexToDt1Syx(hex, router.getHardwareDeviceId()); if (dt1.length) wasmBridge.post({ type: 'RAW_MIDI', bytes: Array.from(dt1) }); }
+  }
   const gestures = createGestureTracker({
-    onBegin: (k) => { if (isNative) client.beginGesture?.(k); },
-    onEnd: (k) => { if (isNative) client.endGesture?.(k); },
-    windowObj: win,
-  });
+    beginGesture: (k) => { if (isNative) client.beginGesture?.(k); },
+    endGesture: (k) => { if (isNative) client.endGesture?.(k); },
+  }, { win });
 
   const applyParamLocal = (key, value) => {
     const num = Number(value);
@@ -96,17 +102,17 @@ export function createD50Bridge(options = {}) {
   };
 
   const destroy = () => {
-    gestures.destroy?.(); st.stop(); wasmBridge?.destroy?.();
+    gestures.destroy?.(); nativeMidi?.destroy(); st.stop(); wasmBridge?.destroy?.();
     stateCbs.clear(); presetsCbs.clear(); telCbs.clear(); audioCbs.clear(); midiCbs.clear(); sysexCbs.clear();
   };
   return {
-    isNative, isEmbedded: isNative, ...st, ...router, rpc, destroy,
+    isNative, isEmbedded: isNative, ...st, ...router, rpc, destroy, sendRawMidi, mountBankFromMemory,
     getState: () => ({ ...st.state, presetIndex: st.getPresetIndex(), presetName: st.getPresetName(), syxHex: st.getSyxHex() }),
     getParam: (k) => st.state[k],
     setParam: applyParamLocal,
-    beginGesture: (k) => gestures.begin(k),
-    endGesture: (k) => gestures.end(k),
-    endAllGestures: () => gestures.endAll(),
+    beginGesture: (k) => gestures.beginGesture(k),
+    endGesture: (k) => gestures.endGesture(k),
+    endAllGestures: () => gestures.endAllGestures(),
     setChordConfig: (cfg = {}) => {
       chordCfg.enabled = Boolean(cfg.enabled);
       chordCfg.intervals = Array.isArray(cfg.intervals) && cfg.intervals.length ? cfg.intervals.slice() : [0];
@@ -148,22 +154,17 @@ export function createD50Bridge(options = {}) {
     importSyxBuffer: async (bytes) => {
       const patches = parseD50SyxBuffer(bytes);
       if (!patches.length) return [];
+      if (patches.length > 1) { st.setBankPatches(patches); await st.loadFactoryPreset(0); return patches; }
       const first = patches[0];
-      if (first?.syxHex) {
-        st.setSyxHex(first.syxHex);
-        st.setPresetName(first.name);
-        const flat = unpackLa50SyxHexToFlatParams(first.syxHex);
-        Object.assign(st.state, flat);
-        if (isNative) await rpc('loadSysexHex', { syxHex: first.syxHex });
-        else if (wasmBridge) {
-          const dt1 = encodeD50HexToDt1Syx(first.syxHex, router.getHardwareDeviceId());
-          if (dt1.length) wasmBridge.post({ type: 'RAW_MIDI', bytes: Array.from(dt1) });
-        }
-        st.emitState();
-      }
+      if (first?.syxHex) { st.setSyxHex(first.syxHex); st.setPresetName(first.name); Object.assign(st.state, unpackLa50SyxHexToFlatParams(first.syxHex)); await loadPatchHex(first.syxHex); st.emitState(); }
       return patches;
     },
     exportCurrentPatchSyxBytes: () => encodeD50HexToDt1Syx(st.getSyxHex(), router.getHardwareDeviceId()),
+    exportBankSyxBytes: () => {
+      const bank = st.getBankPatches?.();
+      if (bank?.length > 1) return encodeD50BankSyx(bank.map((p, i) => (i === st.getPresetIndex() && st.getSyxHex() ? { ...p, syxHex: st.getSyxHex() } : p)), router.getHardwareDeviceId());
+      return encodeD50HexToDt1Syx(st.getSyxHex(), router.getHardwareDeviceId());
+    },
     setPatchOrToneName: (target, text) => {
       const clean = String(text ?? '').slice(0, target === 'patch' ? 18 : 10);
       const field = target === 'patch' ? 'patchName' : (target === 'l' ? 'l.toneName' : 'u.toneName');
@@ -189,6 +190,7 @@ export function createD50Bridge(options = {}) {
     onTelemetry: (cb) => { telCbs.add(cb); return () => telCbs.delete(cb); },
     onAudioStatus: (cb) => { audioCbs.add(cb); if (isNative && typeof cb === 'function') cb('ready', 'Native'); return () => audioCbs.delete(cb); },
     onMidiActivity: (cb) => { midiCbs.add(cb); return () => midiCbs.delete(cb); },
+    onNativeMidiIn: (cb) => nativeMidi?.onMidiIn(cb) ?? (() => {}),
     onSysExTraffic: (cb) => { sysexCbs.add(cb); return () => sysexCbs.delete(cb); },
   };
 }

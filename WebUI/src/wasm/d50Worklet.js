@@ -36,18 +36,16 @@ class D50WorkletProcessor extends AudioWorkletProcessor {
     if (this.HEAPU8.buffer !== this.wasm.memory.buffer) this._syncViews();
     let end = ptr;
     while (end < this.HEAPU8.length && this.HEAPU8[end] !== 0) ++end;
-    const slice = this.HEAPU8.subarray(ptr, end);
-    let out = '';
-    for (let i = 0; i < slice.length; ++i) out += String.fromCharCode(slice[i]);
-    return out;
+    return new TextDecoder().decode(this.HEAPU8.subarray(ptr, end));
   }
 
   _writeText(ptr, maxBytes, txt) {
     if (!ptr) return 0;
     if (this.HEAPU8.buffer !== this.wasm.memory.buffer) this._syncViews();
-    const s = String(txt || '');
-    const len = Math.min(maxBytes - 1, s.length);
-    for (let i = 0; i < len; ++i) this.HEAPU8[ptr + i] = s.charCodeAt(i) & 0xff;
+    const bytes = new TextEncoder().encode(String(txt || ''));
+    let len = Math.min(Math.max(0, maxBytes - 1), bytes.length);
+    while (len > 0 && (bytes[len] & 0xc0) === 0x80) --len;
+    this.HEAPU8.set(bytes.subarray(0, len), ptr);
     this.HEAPU8[ptr + len] = 0;
     return ptr;
   }
@@ -123,9 +121,10 @@ class D50WorkletProcessor extends AudioWorkletProcessor {
       this.port.postMessage({ type: 'STATE_JSON', stateJson });
     } else if (d.type === 'SET_STATE_JSON') {
       const txt = String(d.stateJson || '');
-      const ptr = txt.length >= JSON_BUF_BYTES ? w.malloc(txt.length + 1) : this.jsonPtr;
+      const byteLen = new TextEncoder().encode(txt).length;
+      const ptr = byteLen + 1 > JSON_BUF_BYTES ? w.malloc(byteLen + 1) : this.jsonPtr;
       if (ptr) {
-        w.abd_wasm_set_state_json(this.handle, this._writeText(ptr, txt.length + 1, txt));
+        w.abd_wasm_set_state_json(this.handle, this._writeText(ptr, ptr === this.jsonPtr ? JSON_BUF_BYTES : byteLen + 1, txt));
         if (ptr !== this.jsonPtr) w.free(ptr);
       }
     } else if (d.type === 'MOUNT_BANK' && d.binary && typeof w.abd_wasm_mount_bank === 'function') {
@@ -147,30 +146,34 @@ class D50WorkletProcessor extends AudioWorkletProcessor {
     const outL = out[0];
     const outR = out.length > 1 ? out[1] : null;
     const n = outL.length;
-    if (n <= 0 || n > 512) return true;
-    this.wasm.abd_wasm_process(this.handle, this.outLPtr, this.outRPtr, n);
+    if (n <= 0) return true;
     if (this.HEAPF32.buffer !== this.wasm.memory.buffer) this._syncViews();
-    const oL = this.outLPtr >> 2;
-    const oR = this.outRPtr >> 2;
-    const f32 = this.HEAPF32;
     let pkL = 0;
     let pkR = 0;
-    for (let i = 0; i < n; ++i) {
-      let p = 0;
-      if (this.probeEnabled) {
-        if (this.probeWaveform === 0) p = Math.sin(this.probePhase * 6.283185307);
-        else if (this.probeWaveform === 1) p = 2 * this.probePhase - 1;
-        else if (this.probeWaveform === 2) p = Math.random() * 2 - 1;
-        else p = (this.probeSampleCounter++ % Math.max(1, this.sr | 0)) === 0 ? 1 : 0;
-        p *= this.probeLevel;
-        this.probePhase = (this.probePhase + this.probeFreqHz / this.sr) % 1;
+    for (let off = 0; off < n; off += 512) {
+      const m = Math.min(512, n - off);
+      this.wasm.abd_wasm_process(this.handle, this.outLPtr, this.outRPtr, m);
+      if (this.HEAPF32.buffer !== this.wasm.memory.buffer) this._syncViews();
+      const oL = this.outLPtr >> 2;
+      const oR = this.outRPtr >> 2;
+      const f32 = this.HEAPF32;
+      for (let i = 0; i < m; ++i) {
+        let p = 0;
+        if (this.probeEnabled) {
+          if (this.probeWaveform === 0) p = Math.sin(this.probePhase * 6.283185307);
+          else if (this.probeWaveform === 1) p = 2 * this.probePhase - 1;
+          else if (this.probeWaveform === 2) p = Math.random() * 2 - 1;
+          else p = (this.probeSampleCounter++ % Math.max(1, this.sr | 0)) === 0 ? 1 : 0;
+          p *= this.probeLevel;
+          this.probePhase = (this.probePhase + this.probeFreqHz / this.sr) % 1;
+        }
+        const l = f32[oL + i] + p;
+        const r = f32[oR + i] + p;
+        outL[off + i] = l;
+        if (outR) outR[off + i] = r;
+        if (Math.abs(l) > pkL) pkL = Math.abs(l);
+        if (Math.abs(r) > pkR) pkR = Math.abs(r);
       }
-      const l = f32[oL + i] + p;
-      const r = f32[oR + i] + p;
-      outL[i] = l;
-      if (outR) outR[i] = r;
-      if (Math.abs(l) > pkL) pkL = Math.abs(l);
-      if (Math.abs(r) > pkR) pkR = Math.abs(r);
     }
     if (++this.telCounter >= 10) {
       this.telCounter = 0;

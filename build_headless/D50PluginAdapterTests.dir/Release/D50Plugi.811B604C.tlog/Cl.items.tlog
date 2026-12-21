@@ -1,6 +1,8 @@
 D:\desarrollos\ABDSynths\ABDRD50\Tests\D50PluginAdapterTests.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginAdapterTests.obj
 D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAdapter.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginAdapter.obj
 D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAudio.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginAudio.obj
+D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAudioSync.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginAudioSync.obj
 D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginBootstrap.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginBootstrap.obj
+D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginStateSync.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginStateSync.obj
 D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginState.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginState.obj
 D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginRpc.cpp;D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.dir\Release\D50PluginRpc.obj

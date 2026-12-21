@@ -11,75 +11,72 @@ import {
 import { t } from '../i18n/index.js';
 
 export function buildD50NavMenus({ bulkEnabled = false } = {}) {
+  const pair = (key) => ({ label: t(key), labelEs: t(key) });
   return [
     {
-      name: 'File',
-      nameEs: 'Archivo',
+      name: t('navbar.menuFile'), nameEs: t('navbar.menuFile'),
       items: [
-        { label: 'Init Patch', labelEs: 'Inicializar Patch', action: 'initPatch', shortcut: 'Ctrl+N' },
+        { ...pair('navbar.initPatch'), action: 'initPatch', shortcut: 'Ctrl+N' },
         {
-          label: 'Import',
-          labelEs: 'Importar',
-          submenu: [
-            { label: 'Import .syx Patch / Bank...', labelEs: 'Importar Patch / Banco .syx...', action: 'importSyx' },
-          ],
+          ...pair('navbar.importMenu'),
+          submenu: [{ ...pair('navbar.importSyx'), action: 'importSyx' }],
         },
         {
-          label: 'Export',
-          labelEs: 'Exportar',
+          ...pair('navbar.exportMenu'),
           submenu: [
-            { label: 'Export Current Patch (.syx)', labelEs: 'Exportar Patch Actual (.syx)', action: 'exportSyx' },
+            { ...pair('navbar.exportSyx'), action: 'exportSyx' },
+            { ...pair('navbar.exportBankSyx'), action: 'exportBankSyx' },
           ],
         },
         { separator: true },
-        { label: 'Bank Manager (CAS)...', labelEs: 'Gestor de Bancos (CAS)...', action: 'openUnifiedBankManager', shortcut: 'Ctrl+B' },
-        { label: 'Workspace Backup...', labelEs: 'Copia de Seguridad Workspace...', action: 'openWorkspaceBackup' },
+        { ...pair('navbar.bankManager'), action: 'openUnifiedBankManager', shortcut: 'Ctrl+B' },
+        { ...pair('navbar.workspaceBackup'), action: 'openWorkspaceBackup' },
         { separator: true },
-        { label: 'Factory Reset', labelEs: 'Restaurar Fábrica', action: 'factoryReset' },
+        { ...pair('navbar.factoryReset'), action: 'factoryReset' },
       ],
     },
     {
-      name: 'Edit',
-      nameEs: 'Editar',
+      name: t('navbar.menuEdit'), nameEs: t('navbar.menuEdit'),
       items: [
-        { label: 'Undo', labelEs: 'Deshacer', action: 'undo', shortcut: 'Ctrl+Z' },
-        { label: 'Redo', labelEs: 'Rehacer', action: 'redo', shortcut: 'Ctrl+Y' },
+        { ...pair('navbar.undo'), action: 'undo', shortcut: 'Ctrl+Z' },
+        { ...pair('navbar.redo'), action: 'redo', shortcut: 'Ctrl+Y' },
         { separator: true },
-        { label: 'Compare A/B', labelEs: 'Compare A/B', action: 'compare', shortcut: 'Ctrl+Shift+B' },
-        { label: 'Randomize Patch', labelEs: 'Aleatorizar Sonido', action: 'randomize', shortcut: 'Ctrl+Shift+R' },
+        { ...pair('navbar.compare'), action: 'compare', shortcut: 'Ctrl+Shift+B' },
+        { ...pair('navbar.randomize'), action: 'randomize', shortcut: 'Ctrl+Shift+R' },
+        { ...pair('navbar.midiLearn'), action: 'midiLearn', shortcut: 'Ctrl+M' },
         { separator: true },
-        { label: 'Panic (All Notes Off)', labelEs: 'Panic (All Notes Off)', action: 'panic', shortcut: 'Ctrl+Q' },
+        { ...pair('navbar.panic'), action: 'panic', shortcut: 'Ctrl+Q' },
       ],
     },
     {
-      name: 'Tools',
-      nameEs: 'Herramientas',
+      name: t('navbar.menuTools'), nameEs: t('navbar.menuTools'),
       items: [
         buildStandardHardwareSubmenu({
           deviceLabel: 'D-50',
           bulkEnabled,
           deviceModes: [
-            { label: 'Send D-50 DT1 Patch Dump', labelEs: 'Enviar Volcado D-50 DT1', action: 'sendD50Dt1' },
-            { label: 'Request D-50 Patch (RQ1)', labelEs: 'Solicitar Patch D-50 (RQ1)', action: 'requestD50Rq1' },
+            { ...pair('modals.sendDt1'), action: 'sendD50Dt1' },
+            { ...pair('navbar.requestD50Rq1'), action: 'requestD50Rq1' },
           ],
         }),
         { separator: true },
-        { label: 'Arpeggiator (Groove)...', labelEs: 'Arpegiador (Groove)...', action: 'openArpeggiator', shortcut: 'Ctrl+Shift+A' },
-        { label: 'Chord Memory...', labelEs: 'Memoria de Acordes (Chord)...', action: 'openChordMemory', shortcut: 'Ctrl+Shift+C' },
-        { label: 'Piano Roll (Sequencer)...', labelEs: 'Piano Roll (Secuenciador)...', action: 'openPianoRoll', shortcut: 'Ctrl+P' },
-        { label: '16 Pads (MPC 4x4)...', labelEs: 'Matriz 16 Pads (MPC 4x4)...', action: 'openMpcPads', shortcut: 'Ctrl+Shift+P' },
-        { label: 'MIDI Effects (6 Modules)...', labelEs: 'Efectos MIDI (6 Módulos)...', action: 'openMidiEffects', shortcut: 'Ctrl+Shift+M' },
-        { label: 'FX Topology & Routing...', labelEs: 'Topología y Enrutado FX...', action: 'openFxTopology' },
+        { ...pair('navbar.arpeggiator'), action: 'openArpeggiator', shortcut: 'Ctrl+Shift+A' },
+        { ...pair('navbar.chordMemory'), action: 'openChordMemory', shortcut: 'Ctrl+Shift+C' },
+        { ...pair('navbar.pianoRoll'), action: 'openPianoRoll', shortcut: 'Ctrl+P' },
+        { ...pair('navbar.mpcPads'), action: 'openMpcPads', shortcut: 'Ctrl+Shift+P' },
+        { ...pair('navbar.midiEffects'), action: 'openMidiEffects', shortcut: 'Ctrl+Shift+M' },
+        { ...pair('navbar.fxTopology'), action: 'openFxTopology' },
         { separator: true },
-        { label: 'Diagnostic Probe', labelEs: 'Sonda de Diagnóstico', action: 'diagnosticProbe' },
-        { label: 'Live SysEx Inspector', labelEs: 'Inspector SysEx en Vivo', action: 'sysexInspector', shortcut: 'Ctrl+I' },
-        { label: 'Performance Deck', labelEs: 'Performance Deck', action: 'perfDeck' },
+        { ...pair('navbar.diagnosticProbe'), action: 'diagnosticProbe' },
+        { ...pair('navbar.sysexInspector'), action: 'sysexInspector', shortcut: 'Ctrl+I' },
+        { ...pair('navbar.midiMonitor'), action: 'openMidiMonitor', shortcut: 'Ctrl+Shift+L' },
+        { ...pair('navbar.perfDeck'), action: 'perfDeck' },
         { separator: true },
-        { label: 'Audio & MIDI Settings', labelEs: 'Ajustes Audio y MIDI', action: 'audioMidiSettings', shortcut: 'Ctrl+,' },
+        { ...pair('navbar.audioMidiSettings'), action: 'audioMidiSettings', shortcut: 'Ctrl+,' },
       ],
     },
     buildStandardViewMenu({ toggleKeyboard: true }),
-    buildStandardHelpMenu({ aboutLabel: 'About ABDRD50...', aboutLabelEs: 'Acerca de ABDRD50...' }),
+    buildStandardHelpMenu({ aboutLabel: t('navbar.aboutTitle'), aboutLabelEs: t('navbar.aboutTitle') }),
   ];
 }
 
@@ -93,7 +90,7 @@ export function createNavRightHud(polarity, locale, cb = {}) {
   hwPill.pillEl.setAttribute('tabindex', '0');
   hwPill.pillEl.dataset.el = 'hw-scan';
   hwPill.pillEl.dataset.navPriority = '5';
-  hwPill.pillEl.title = 'Detect Roland D-50 / D-550 (MIDI SysEx)';
+  hwPill.pillEl.title = t('hud.hwTitle');
   hwPill.pillEl.addEventListener('click', () => cb.onScanHardware?.());
   hwPill.pillEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cb.onScanHardware?.(); } });
 
@@ -121,7 +118,7 @@ export function createNavRightHud(polarity, locale, cb = {}) {
   const routeGroup = document.createElement('div');
   routeGroup.className = 'd50-route-group';
   routeGroup.setAttribute('role', 'group');
-  routeGroup.setAttribute('aria-label', 'MIDI Route');
+  routeGroup.setAttribute('aria-label', t('hud.midiRoute'));
   routeGroup.dataset.navPriority = '3';
   const routeBtns = {};
   for (const mode of ['int', 'ext', 'both']) {

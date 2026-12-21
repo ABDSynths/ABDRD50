@@ -1,2 +1,4 @@
-D50PluginAdapterTests 29 0.00429268
+D50PluginAdapterTests 39 0.0211653
+D50AudioThreadSafetyTests 10 0.0319886
+ABDRD50_DrySmoke 2 0.0291844
 ---

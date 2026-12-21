@@ -83,6 +83,16 @@ describe('ABDRD50 Suite Standards Compliance', () => {
     }
   });
 
+  it('removes const_cast, absolute dev paths and unused wasm JS glue', () => {
+    const sourceFiles = walk(path.join(ROOT, 'Source'), ['.h', '.cpp']);
+    for (const f of sourceFiles) {
+      const content = fs.readFileSync(f, 'utf8');
+      expect(content, `${path.relative(ROOT, f)} uses const_cast`).not.toContain('const_cast');
+      expect(/D:[\\/]+desarrollos/i.test(content), `${path.relative(ROOT, f)} contains a dev path`).toBe(false);
+    }
+    expect(fs.existsSync(path.join(ROOT, 'WebUI', 'src', 'wasm', 'abdrd50_dsp.js'))).toBe(false);
+  });
+
   it('aligns parameters_schema.json totalParameters with ParameterRegistry.gen.h and registry.gen.js', () => {
     const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'Source', 'State', 'parameters_schema.json'), 'utf8'));
     const registry = fs.readFileSync(path.join(ROOT, 'Source', 'Generated', 'ParameterRegistry.gen.h'), 'utf8');

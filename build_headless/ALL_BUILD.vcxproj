@@ -174,6 +174,14 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDRD50_DrySmoke.vcxproj">
+      <Project>{7AF55D03-DB1B-337E-8BF8-394A10BDF45D}</Project>
+      <Name>ABDRD50_DrySmoke</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDRD50_NativeParity.vcxproj">
+      <Project>{FD977B0C-5831-3595-B35F-67188CDE02C1}</Project>
+      <Name>ABDRD50_NativeParity</Name>
+    </ProjectReference>
     <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\Scope\ABDScope_CppSmoke.vcxproj">
       <Project>{E64AE3FB-20BF-3967-A9EB-72740945AE3D}</Project>
       <Name>ABDScope_CppSmoke</Name>
@@ -273,6 +281,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\ABDShared_build\SynthEngines\ABDShared_TrDrumsSynth.vcxproj">
       <Project>{CB663606-A82F-304D-BCE4-B9D696BFA317}</Project>
       <Name>ABDShared_TrDrumsSynth</Name>
+    </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50AudioThreadSafetyTests.vcxproj">
+      <Project>{82F95325-2409-3CFA-8F4F-379C72697072}</Project>
+      <Name>D50AudioThreadSafetyTests</Name>
     </ProjectReference>
     <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.vcxproj">
       <Project>{811B604C-3AE7-3780-B2E5-6801ABC322B4}</Project>

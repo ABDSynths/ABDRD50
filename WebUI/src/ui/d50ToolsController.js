@@ -3,7 +3,7 @@ import '@abdsynths/shared/components/MidiFaceplates/styles/midi-faceplates.css';
 import '@abdsynths/shared/assets/styles/components/mpc-pad-matrix.css';
 import '@abdsynths/shared/assets/styles/components/mpc-pad-modal.css';
 import {
-  GrooveArpeggiatorModal, MidiFaceplateModal, PianoRollModal,
+  GrooveArpeggiatorModal, MidiFaceplateModal, MidiMonitorModal, PianoRollModal,
   createStandaloneArpRunner, createStandaloneMidiFxChain,
 } from '@abdsynths/shared/components';
 import { MpcPadModal } from '@abdsynths/shared/components/Pads/MpcPadModal.js';
@@ -12,12 +12,14 @@ import { createD50ChordController } from './d50ChordModal.js';
 const D50_ARP_RATES = ['1/2', '1/4', '1/8 D', '1/8', '1/8 S', '1/8 T', '1/16', '1/16 S', '1/16 T', '1/32']
   .map((id) => ({ id, label: id, stepsPerBeat: id.startsWith('1/32') ? 8 : id.startsWith('1/16') ? 4 : id.startsWith('1/8') ? 2 : 1 }));
 
-export function createD50ToolsController(bridge, getLocale) {
+export function createD50ToolsController(bridge, getLocale, options = {}) {
   let arpModal = null;
   let pr = null;
   let padModal = null;
   let midiModal = null;
-  const bpm = 120;
+  let midiMon = null;
+  const readBpm = () => Math.max(20, Math.min(300, Number(options.getBpm?.() ?? bridge.getBpm?.() ?? options.bpm ?? 120) || 120));
+  const bpm = readBpm();
   const chordCtrl = createD50ChordController(bridge, getLocale);
   const midiFx = createStandaloneMidiFxChain({
     partCount: 1,
@@ -40,7 +42,7 @@ export function createD50ToolsController(bridge, getLocale) {
   const seqState = { bars: 1, ppq: 96, mode: 'chromatic', notes: [] };
 
   function stopPlayback() {
-    if (timer) { clearInterval(timer); timer = null; }
+    if (timer) { clearTimeout(timer); timer = null; }
     pr?.setPlaying?.(false);
     bridge.allNotesOff?.();
   }
@@ -51,11 +53,13 @@ export function createD50ToolsController(bridge, getLocale) {
     if (!notes.length) return;
     const ppq = seq.ppq || 96;
     const totalTicks = Math.max(ppq * 4, (seq.bars || 1) * ppq * 4);
-    const msPerTick = 60000 / (bpm * ppq);
+    const nowMs = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+    const stepMs = () => Math.max(8, Math.round(60000 / (readBpm() * ppq) * 4));
     let tick = 0;
+    let nextAt = nowMs();
     const activeOff = new Map();
     pr?.setPlaying?.(true);
-    timer = setInterval(() => {
+    const advance = () => {
       const next = tick + 4;
       for (const [n, offTick] of activeOff.entries()) {
         if (tick >= offTick) { fxBridge.noteOff(n); activeOff.delete(n); }
@@ -68,7 +72,16 @@ export function createD50ToolsController(bridge, getLocale) {
       }
       tick = next >= totalTicks ? 0 : next;
       pr?.setPlayhead?.(tick);
-    }, Math.max(8, Math.round(msPerTick * 4)));
+    };
+    const schedule = () => {
+      if (timer === null) return;
+      const now = nowMs();
+      let guard = 0;
+      while (nextAt <= now && guard++ < 256) { advance(); nextAt += stepMs(); }
+      if (nextAt < now) nextAt = now;
+      timer = setTimeout(schedule, Math.max(1, Math.round(nextAt - now)));
+    };
+    timer = setTimeout(schedule, stepMs());
   }
 
   function openArpeggiator() {
@@ -118,10 +131,19 @@ export function createD50ToolsController(bridge, getLocale) {
     midiModal.toggle(0, algoId, midiModalBridge);
   }
 
+  function openMidiMonitor() {
+    if (!midiMon) {
+      midiMon = new MidiMonitorModal({ id: 'd50-midi-monitor', title: 'ABDRD50 — MIDI Monitor', locale: getLocale() });
+      midiMon.wrapBridge(bridge, { dir: 'int', source: 'ABDRD50' });
+    }
+    midiMon.toggle();
+  }
+
   return {
     openArpeggiator,
     openChordMemory: () => chordCtrl.open(),
     openMidiEffects,
+    openMidiMonitor,
     recordChordNote: (n, on) => chordCtrl.recordNote(n, on),
     handleKeyboardNote: (n, on, vel = 0.85) => {
       chordCtrl.recordNote(n, on);
@@ -132,7 +154,7 @@ export function createD50ToolsController(bridge, getLocale) {
     },
     openPianoRoll,
     openMpcPads,
-    setLocale: (loc) => { chordCtrl.setLocale(loc); padModal?.setLocale?.(loc); },
+    setLocale: (loc) => { chordCtrl.setLocale(loc); padModal?.setLocale?.(loc); midiMon?.setLocale?.(loc); },
     destroy() {
       unsubBridge?.();
       stopPlayback();
@@ -143,6 +165,7 @@ export function createD50ToolsController(bridge, getLocale) {
       pr?.destroy?.(); pr = null;
       padModal?.destroy?.(); padModal = null;
       midiModal?.close?.(); midiModal = null;
+      midiMon?.destroy?.(); midiMon = null;
     },
   };
 }

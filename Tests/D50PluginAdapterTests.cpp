@@ -28,6 +28,18 @@ int main()
     check(std::filesystem::exists(bankPath), "Roland_D50.abdbank sidecar resolves");
     check(plugin.mountBankFromFile(bankPath) && plugin.isBankMounted(), "Mounts 100 PCM waves from Roland_D50.abdbank");
 
+    const std::string badBase64 = plugin.handleCustomBridgeCall("mountBankFromMemory", "{\"dataBase64\":\"@@@\"}");
+    check(badBase64.find("\"ok\":false") != std::string::npos && badBase64.find("invalid_base64") != std::string::npos,
+          "RPC mountBankFromMemory rejects invalid base64 with clear error");
+    const std::string emptyBase64 = plugin.handleCustomBridgeCall("mountBankFromMemory", "{\"dataBase64\":\"\"}");
+    check(emptyBase64.find("invalid_base64") != std::string::npos, "RPC mountBankFromMemory rejects empty base64");
+    const std::size_t maxB64Chars = ((abd::d50::plugin::Abdrd50PluginEngine::kMaxBankMemoryBytes + 2u) / 3u) * 4u;
+    const std::string hugeB64(maxB64Chars + 4u, 'A');
+    const std::string tooLarge = plugin.handleCustomBridgeCall("mountBankFromMemory",
+        "{\"dataBase64\":\"" + hugeB64 + "\"}");
+    check(tooLarge.find("\"ok\":false") != std::string::npos && tooLarge.find("bank_too_large") != std::string::npos,
+          "RPC mountBankFromMemory rejects oversized bank payloads");
+
     // Multi-sample-rate & multi-block-size render stability (NaN/Inf-free)
     bool allFinite = true;
     for (const double sr : { 44100.0, 48000.0, 96000.0 })

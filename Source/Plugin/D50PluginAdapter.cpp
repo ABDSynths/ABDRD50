@@ -1,5 +1,8 @@
 #include "D50PluginAdapter.h"
 #include "D50ParamBridge.h"
+#include "SynthEngines/LinearArithmetic/La50FactoryPresets.h"
+
+#include <algorithm>
 
 namespace abd::d50::plugin
 {
@@ -28,28 +31,63 @@ Abdrd50PluginEngine::Abdrd50PluginEngine()
         groups_.assignParam(s.index, groupIdForName(s.group));
     }
 
+    for (std::size_t i = 0; i < kParamCount; ++i)
+    {
+        engineKeys_[i].fill('\0');
+        char buf[48];
+        const std::string_view ek = toEngineKey(ABDRD50::Registry::kParameters[i].id, buf);
+        for (std::size_t c = 0; c < ek.size() && c + 1 < engineKeys_[i].size(); ++c) engineKeys_[i][c] = ek[c];
+        slotAtomics_[i] = paramStore_.getAtomicPtr(ABDRD50::Registry::kParameters[i].id);
+    }
+
+    static constexpr const char* kMirrorIds[6] = {
+        "u_partialMute", "u_p1_enabled", "u_p2_enabled",
+        "l_partialMute", "l_p1_enabled", "l_p2_enabled"
+    };
+    mirrorSlotIndices_.fill(kParamCount);
+    for (std::size_t m = 0; m < 6; ++m)
+    {
+        for (std::size_t i = 0; i < kParamCount; ++i)
+        {
+            if (std::string_view(ABDRD50::Registry::kParameters[i].id) == kMirrorIds[m])
+            {
+                mirrorSlotIndices_[m] = i;
+                break;
+            }
+        }
+    }
+
+    activePool_ = std::make_unique<abd::rompler::RomplerWavePool>();
     auto& eng = standaloneEngine_.engine();
+    eng.attachWavePool(activePool_.get());
     eng.setPreferredBankId("roland_d50");
     eng.prepare(48000.0, 512);
     probe_.prepare(48000.0);
+
+    la50::loadFactoryPresetPatch(0, mirrorPatch_);
+    copyFixedName(mirrorPresetName_.data(), mirrorPresetName_.size(), la50::getFactoryPresetMeta(0).name);
+    syncStoreFromMirrorLocked();
+    for (std::size_t i = 0; i < kParamCount; ++i) appliedParams_[i] = paramStore_.getSlot(i);
+
     (void)bootstrapWorkspaceAndMountBank();
-    syncStoreFromEngine();
 }
 
 void Abdrd50PluginEngine::prepare(double sampleRate, int maxBlockSize) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    sampleRate_ = (sampleRate > 1000.0) ? sampleRate : 48000.0;
-    standaloneEngine_.engine().prepare(sampleRate_, maxBlockSize);
-    probe_.setSampleRate(sampleRate_);
+    const double sr = (sampleRate > 1000.0) ? sampleRate : 48000.0;
+    sampleRate_.store(sr, std::memory_order_relaxed);
+    standaloneEngine_.engine().prepare(sr, maxBlockSize);
+    probe_.setSampleRate(sr);
 }
 
 void Abdrd50PluginEngine::reset() noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     standaloneEngine_.engine().reset();
     probe_.reset();
     midiRouter_.reset();
+    uiCmdQueue_.clear();
+    rawMidiQueue_.clear();
+    sysexInbox_.clear();
     liveTransport_.pitchBendSemitones = 0.0f;
     liveTransport_.modWheel01 = 0.0f;
     liveTransport_.aftertouch01 = 0.0f;
@@ -67,19 +105,16 @@ Abdrd50PluginEngine::getControlInputDescriptors(std::size_t& outCount) const noe
 
 void Abdrd50PluginEngine::setControlInputs(const float* v, std::size_t n) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     standaloneEngine_.engine().setControlInputs(v, n);
 }
 
 void Abdrd50PluginEngine::clearControlInputs() noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     standaloneEngine_.engine().clearControlInputs();
 }
 
 void Abdrd50PluginEngine::setTransportContext(const abd::engines::EngineTransportContext& ctx) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     if (ctx.bpm > 10.0) liveTransport_.bpm = ctx.bpm;
     liveTransport_.masterTuneSemitones = ctx.masterTuneSemitones;
     standaloneEngine_.engine().setTransportContext(liveTransport_);
@@ -87,39 +122,34 @@ void Abdrd50PluginEngine::setTransportContext(const abd::engines::EngineTranspor
 
 int Abdrd50PluginEngine::getFactoryPresetCount() const noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     return standaloneEngine_.engine().getFactoryPresetCount();
 }
 
 const char* Abdrd50PluginEngine::getFactoryPresetName(int i) const noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     return standaloneEngine_.engine().getFactoryPresetName(i);
 }
 
 int Abdrd50PluginEngine::getFactoryPresetCategory(int i) const noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
     return standaloneEngine_.engine().getFactoryPresetCategory(i);
 }
 
 bool Abdrd50PluginEngine::loadFactoryPreset(int index) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    pendingProgramChange_.store(-1, std::memory_order_relaxed);
-    const bool ok = standaloneEngine_.engine().loadFactoryPreset(index);
-    if (ok)
-    {
-        currentPresetIndex_.store(index, std::memory_order_relaxed);
-        syncStoreFromEngine();
-    }
-    return ok;
+    if (index < 0 || index >= static_cast<int>(la50::kFactoryPresetCount)) return false;
+
+    const auto idx = static_cast<std::size_t>(index);
+    la50::La50Patch patch {};
+    la50::loadFactoryPresetPatch(idx, patch);
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    publishPatchFromControl(patch, la50::getFactoryPresetMeta(idx).name, index);
+    return true;
 }
 
 const char* Abdrd50PluginEngine::getCurrentPresetName() const noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    return standaloneEngine_.engine().getCurrentPresetName();
+    return mirrorPresetName_.data();
 }
 
 std::size_t Abdrd50PluginEngine::getParamCount() const noexcept { return descriptors_.size(); }

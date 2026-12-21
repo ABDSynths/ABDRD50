@@ -69,10 +69,30 @@ build CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plug
   OBJECT_FILE_DIR = CMakeFiles\abdrd50_engine.dir\D_\desarrollos\ABDSynths\ABDRD50\Source\Plugin
   TARGET_SUPPORT_DIR = CMakeFiles\abdrd50_engine.dir
 
+build CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAudioSync.cpp.o: CXX_COMPILER__abdrd50_engine_unscanned_Release D$:/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAudioSync.cpp || cmake_object_order_depends_target_abdrd50_engine
+  CONFIG = Release
+  DEFINES = -D__EMSCRIPTEN__=1
+  DEP_FILE = CMakeFiles\abdrd50_engine.dir\D_\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAudioSync.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -ffp-contract=off
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../Source -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../../ABDShared/Code -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../../ABDShared/Code/../SDKs/choc -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/StructuredRompler
+  OBJECT_DIR = CMakeFiles\abdrd50_engine.dir
+  OBJECT_FILE_DIR = CMakeFiles\abdrd50_engine.dir\D_\desarrollos\ABDSynths\ABDRD50\Source\Plugin
+  TARGET_SUPPORT_DIR = CMakeFiles\abdrd50_engine.dir
+
 build CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginBootstrap.cpp.o: CXX_COMPILER__abdrd50_engine_unscanned_Release D$:/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginBootstrap.cpp || cmake_object_order_depends_target_abdrd50_engine
   CONFIG = Release
   DEFINES = -D__EMSCRIPTEN__=1
   DEP_FILE = CMakeFiles\abdrd50_engine.dir\D_\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginBootstrap.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -ffp-contract=off
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../Source -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../../ABDShared/Code -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../../ABDShared/Code/../SDKs/choc -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/StructuredRompler
+  OBJECT_DIR = CMakeFiles\abdrd50_engine.dir
+  OBJECT_FILE_DIR = CMakeFiles\abdrd50_engine.dir\D_\desarrollos\ABDSynths\ABDRD50\Source\Plugin
+  TARGET_SUPPORT_DIR = CMakeFiles\abdrd50_engine.dir
+
+build CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginStateSync.cpp.o: CXX_COMPILER__abdrd50_engine_unscanned_Release D$:/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginStateSync.cpp || cmake_object_order_depends_target_abdrd50_engine
+  CONFIG = Release
+  DEFINES = -D__EMSCRIPTEN__=1
+  DEP_FILE = CMakeFiles\abdrd50_engine.dir\D_\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginStateSync.cpp.o.d
   FLAGS = -O2 -DNDEBUG -std=c++20 -ffp-contract=off
   INCLUDES = -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../Source -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../../ABDShared/Code -ID:/desarrollos/ABDSynths/ABDRD50/wasm/../../ABDShared/Code/../SDKs/choc -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/StructuredRompler
   OBJECT_DIR = CMakeFiles\abdrd50_engine.dir
@@ -107,7 +127,7 @@ build CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plug
 #############################################
 # Link the static library libabdrd50_engine.a
 
-build libabdrd50_engine.a: CXX_STATIC_LIBRARY_LINKER__abdrd50_engine_Release CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAdapter.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAudio.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginBootstrap.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginState.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginRpc.cpp.o || ABDShared_build/SynthEngines/libABDShared_LinearArithmetic.a ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a ABDShared_build/libABDShared_SynthCore.a
+build libabdrd50_engine.a: CXX_STATIC_LIBRARY_LINKER__abdrd50_engine_Release CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAdapter.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAudio.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginAudioSync.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginBootstrap.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginStateSync.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginState.cpp.o CMakeFiles/abdrd50_engine.dir/D_/desarrollos/ABDSynths/ABDRD50/Source/Plugin/D50PluginRpc.cpp.o || ABDShared_build/SynthEngines/libABDShared_LinearArithmetic.a ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a ABDShared_build/libABDShared_SynthCore.a
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O2 -DNDEBUG
   OBJECT_DIR = CMakeFiles\abdrd50_engine.dir

@@ -1,14 +1,17 @@
 #include "D50PluginAdapter.h"
+#include "SynthEngines/LinearArithmetic/La50SysexCodec.h"
 
 #include <choc/text/choc_JSON.h>
 
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstring>
 #include <locale>
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace abd::d50::plugin
 {
@@ -21,15 +24,43 @@ int hexVal(char c) noexcept
     if (c >= 'A' && c <= 'F') return c - 'A' + 10;
     return -1;
 }
+constexpr std::size_t kMaxBase64Chars = ((Abdrd50PluginEngine::kMaxBankMemoryBytes + 2u) / 3u) * 4u;
+
+bool isBase64Space(char c) noexcept { return c == '\r' || c == '\n' || c == ' '; }
+
+bool base64Decode(std::string_view in, std::vector<std::uint8_t>& out)
+{
+    static constexpr const char* kAlpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    out.clear();
+    std::size_t chars = 0;
+    std::size_t padding = 0;
+    bool sawPadding = false;
+    for (const char c : in)
+    {
+        if (isBase64Space(c)) continue;
+        ++chars;
+        if (c == '=') { sawPadding = true; if (++padding > 2u) return false; continue; }
+        if (sawPadding) return false;
+        if (std::strchr(kAlpha, c) == nullptr) return false;
+    }
+    if (chars == 0 || (chars & 3u) != 0u) return false;
+    out.reserve((chars / 4u) * 3u);
+    int val = 0, bits = -8;
+    for (const char c : in)
+    {
+        if (isBase64Space(c)) continue;
+        if (c == '=') break;
+        const char* p = std::strchr(kAlpha, c);
+        val = (val << 6) + static_cast<int>(p - kAlpha);
+        bits += 6;
+        if (bits >= 0) { out.push_back(static_cast<std::uint8_t>((val >> bits) & 0xFF)); bits -= 8; }
+    }
+    return !out.empty();
+}
 } // namespace
 
 std::string Abdrd50PluginEngine::handleCustomBridgeCall(std::string_view method, std::string_view argsJson)
 {
-    {
-        std::lock_guard<std::mutex> lk(engineMutex_);
-        applyPendingProgramChangeLocked();
-    }
-
     choc::value::Value args;
     bool parsed = false;
     try
@@ -66,8 +97,7 @@ std::string Abdrd50PluginEngine::handleCustomBridgeCall(std::string_view method,
         if (!parsed || !args.isObject()) return "{\"ok\":false}";
         const std::string key = args["key"].getWithDefault<std::string>("");
         const float val = static_cast<float>(args["value"].getWithDefault<double>(0.0));
-        const bool ok = (method == "setEngineParamByKey") ? setEngineParamByKey(key, val) : setParamByKey(key, val);
-        return ok ? "{\"ok\":true}" : "{\"ok\":false}";
+        return setParamByKey(key, val) ? "{\"ok\":true}" : "{\"ok\":false}";
     }
 
     if (method == "getParamByKey")
@@ -92,61 +122,71 @@ std::string Abdrd50PluginEngine::handleCustomBridgeCall(std::string_view method,
             if (hi < 0 || lo < 0) return "{\"ok\":false}";
             raw[i] = static_cast<std::uint8_t>((hi << 4) | lo);
         }
-        std::lock_guard<std::mutex> lk(engineMutex_);
-        const bool ok = standaloneEngine_.engine().loadRawPatch448(raw.data());
-        if (ok) syncStoreFromEngine();
-        return ok ? serializeStateJson() : "{\"ok\":false}";
+        la50::La50Patch patch {};
+        la50::decodeD50Patch448(raw.data(), patch);
+        {
+            std::lock_guard<std::mutex> lk(controlMutex_);
+            publishPatchFromControl(patch, patch.name.data(), -1);
+        }
+        return serializeStateJson();
     }
 
     if (method == "noteOn" && parsed && args.isObject())
     {
         const int note = std::clamp(static_cast<int>(args["note"].getWithDefault<double>(60)), 0, 127);
         const float vel = std::clamp(static_cast<float>(args["velocity"].getWithDefault<double>(0.85)), 0.0f, 1.0f);
-        uiCmdQueue_.push({ 0, vel, true, note });
+        uiCmdQueue_.push({ UiCommand::Type::NoteOn, vel, true, note });
         return "{\"ok\":true}";
     }
     if (method == "noteOff" && parsed && args.isObject())
     {
         const int note = std::clamp(static_cast<int>(args["note"].getWithDefault<double>(60)), 0, 127);
-        uiCmdQueue_.push({ 1, 0.0f, false, note });
+        uiCmdQueue_.push({ UiCommand::Type::NoteOff, 0.0f, false, note });
         return "{\"ok\":true}";
     }
     if (method == "allNotesOff")
     {
-        uiCmdQueue_.push({ 2, 0.0f, false, 0 });
+        uiCmdQueue_.push({ UiCommand::Type::AllNotesOff, 0.0f, false, 0 });
         return "{\"ok\":true}";
     }
     if (method == "setPitchBend" && parsed && args.isObject())
     {
         const auto sVal = args["semitones"];
-        const float semis = (sVal.isFloat() || sVal.isInt())
-            ? static_cast<float>(sVal.getWithDefault<double>(0.0))
-            : static_cast<float>(args["value"].getWithDefault<double>(0.0))
-                * static_cast<float>(std::max<std::uint8_t>(1u, standaloneEngine_.engine().patch().bendRange));
-        uiCmdQueue_.push({ 3, std::clamp(semis, -24.0f, 24.0f), false, 0 });
+        float semis = 0.0f;
+        if (sVal.isFloat() || sVal.isInt())
+        {
+            semis = static_cast<float>(sVal.getWithDefault<double>(0.0));
+        }
+        else
+        {
+            float bendRange = 2.0f;
+            (void)getParamByKey("bendRange", bendRange);
+            const float range = std::clamp(bendRange, 1.0f, 12.0f);
+            semis = static_cast<float>(args["value"].getWithDefault<double>(0.0)) * range;
+        }
+        uiCmdQueue_.push({ UiCommand::Type::PitchBend, std::clamp(semis, -24.0f, 24.0f), false, 0 });
         return "{\"ok\":true}";
     }
     if (method == "setModWheel" && parsed && args.isObject())
     {
         const float mw = std::clamp(static_cast<float>(args["value"].getWithDefault<double>(0.0)), 0.0f, 1.0f);
-        uiCmdQueue_.push({ 4, mw, false, 0 });
+        uiCmdQueue_.push({ UiCommand::Type::ModWheel, mw, false, 0 });
         return "{\"ok\":true}";
     }
     if (method == "setSustainPedal" && parsed && args.isObject())
     {
-        uiCmdQueue_.push({ 5, 0.0f, args["down"].getWithDefault<bool>(false), 0 });
+        uiCmdQueue_.push({ UiCommand::Type::SustainPedal, 0.0f, args["down"].getWithDefault<bool>(false), 0 });
         return "{\"ok\":true}";
     }
     if (method == "setAftertouch" && parsed && args.isObject())
     {
         const float at = std::clamp(static_cast<float>(args["value"].getWithDefault<double>(0.0)), 0.0f, 1.0f);
-        uiCmdQueue_.push({ 6, at, false, 0 });
+        uiCmdQueue_.push({ UiCommand::Type::Aftertouch, at, false, 0 });
         return "{\"ok\":true}";
     }
 
     if ((method == "setDiagnosticProbe" || method == "setProbe") && parsed && args.isObject())
     {
-        std::lock_guard<std::mutex> lk(engineMutex_);
         probe_.setInjectionPoint(args["enabled"].getWithDefault<bool>(false) ? 1 : 0);
         probe_.setFrequencyHz(static_cast<float>(args["freqHz"].getWithDefault<double>(440.0)));
         probe_.setLevel(static_cast<float>(args["level"].getWithDefault<double>(0.25)));
@@ -159,6 +199,16 @@ std::string Abdrd50PluginEngine::handleCustomBridgeCall(std::string_view method,
     {
         const std::string fp = args["filePath"].getWithDefault<std::string>("");
         return mountBankFromFile(fp) ? "{\"ok\":true}" : "{\"ok\":false}";
+    }
+
+    if (method == "mountBankFromMemory" && parsed && args.isObject())
+    {
+        const std::string encoded = args["dataBase64"].getWithDefault<std::string>("");
+        if (encoded.size() > kMaxBase64Chars) return "{\"ok\":false,\"error\":\"bank_too_large\"}";
+        std::vector<std::uint8_t> bytes;
+        if (!base64Decode(encoded, bytes)) return "{\"ok\":false,\"error\":\"invalid_base64\"}";
+        if (bytes.size() > Abdrd50PluginEngine::kMaxBankMemoryBytes) return "{\"ok\":false,\"error\":\"bank_too_large\"}";
+        return mountBankFromMemory(bytes.data(), bytes.size()) ? "{\"ok\":true}" : "{\"ok\":false,\"error\":\"mount_failed\"}";
     }
 
     if (method == "getBankStatus")
@@ -175,17 +225,17 @@ std::string Abdrd50PluginEngine::handleCustomBridgeCall(std::string_view method,
     {
         const auto bytesVal = args["bytes"];
         if (!bytesVal.isArray()) return "{\"ok\":false}";
-        std::array<std::uint8_t, 512> buf {};
-        const std::size_t count = std::min<std::size_t>(bytesVal.size(), buf.size());
+        RawMidiChunk chunk {};
+        const std::size_t count = bytesVal.size();
+        if (count == 0 || count > chunk.bytes.size()) return "{\"ok\":false}";
+        chunk.size = static_cast<std::uint16_t>(count);
         for (std::size_t i = 0; i < count; ++i)
-            buf[i] = static_cast<std::uint8_t>(std::clamp(static_cast<int>(bytesVal[static_cast<uint32_t>(i)].getWithDefault<double>(0.0)), 0, 255));
-        if (count > 0) handleRawMidi(buf.data(), count);
-        return "{\"ok\":true}";
+            chunk.bytes[i] = static_cast<std::uint8_t>(std::clamp(static_cast<int>(bytesVal[static_cast<uint32_t>(i)].getWithDefault<double>(0.0)), 0, 255));
+        return rawMidiQueue_.push(chunk) ? "{\"ok\":true}" : "{\"ok\":false}";
     }
 
     if (method == "getFactoryPresets")
     {
-        std::lock_guard<std::mutex> lk(engineMutex_);
         auto& eng = standaloneEngine_.engine();
         const int count = eng.getFactoryPresetCount();
         std::ostringstream os;

@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const WASM_PATH = path.resolve(__dirname, '..', 'WebUI', 'src', 'wasm', 'abdrd50_dsp.wasm');
-const BANK_PATH = path.resolve(__dirname, '..', '..', 'ABDMCX0X', 'WebUI', 'dist', 'banks', 'Roland_D50.abdbank');
+const ROOT = path.resolve(__dirname, '..');
+const WASM_PATH = path.join(ROOT, 'WebUI', 'src', 'wasm', 'abdrd50_dsp.wasm');
+const BANK_PATH = path.resolve(ROOT, '..', 'ABDMCX0X', 'WebUI', 'dist', 'banks', 'Roland_D50.abdbank');
+const BLOCK = 256;
+const BLOCKS = 16;
+const SAMPLE_COUNT = BLOCK * BLOCKS * 2;
 
 async function loadWasmEngine() {
   const bytes = fs.readFileSync(WASM_PATH);
@@ -34,66 +39,114 @@ async function loadWasmEngine() {
   return w;
 }
 
-function renderRms(w, h, blocks = 12, blockSize = 128) {
-  const outL = w.malloc(blockSize * 4);
-  const outR = w.malloc(blockSize * 4);
-  let sumSq = 0;
-  let allFinite = true;
-  for (let b = 0; b < blocks; ++b) {
-    w.abd_wasm_process(h, outL, outR, blockSize);
-    const f32 = new Float32Array(w.memory.buffer);
-    const baseL = outL >> 2;
-    const baseR = outR >> 2;
-    for (let i = 0; i < blockSize; ++i) {
-      const l = f32[baseL + i];
-      const r = f32[baseR + i];
-      if (!Number.isFinite(l) || !Number.isFinite(r)) allFinite = false;
-      sumSq += 0.5 * (l * l + r * r);
-    }
+function wasmScenario(w) {
+  const h = w.abd_wasm_create(48000, BLOCK);
+  expect(h).toBeGreaterThan(0);
+  if (fs.existsSync(BANK_PATH)) {
+    const bank = fs.readFileSync(BANK_PATH);
+    const ptr = w.malloc(bank.length);
+    new Uint8Array(w.memory.buffer).set(bank, ptr);
+    expect(w.abd_wasm_mount_bank(h, ptr, bank.length)).toBe(1);
+    w.free(ptr);
   }
-  w.free(outL);
-  w.free(outR);
-  return { rms: Math.sqrt(sumSq / (blocks * blockSize)), allFinite };
+  const midiPtr = w.malloc(32);
+  const send = (...bytes) => {
+    new Uint8Array(w.memory.buffer).set(bytes, midiPtr);
+    w.abd_wasm_handle_raw_midi(h, midiPtr, bytes.length);
+  };
+  const outPtr = w.malloc(BLOCK * 4);
+  const outRPtr = w.malloc(BLOCK * 4);
+  send(0xC0, 0);
+  send(0xB0, 74, 64);
+  w.abd_wasm_note_on(h, 60, 0.9);
+  const out = [];
+  for (let b = 0; b < BLOCKS; ++b) {
+    if (b === 8) send(0xE0, 0x40, 0x60);
+    if (b === 10) send(0xD0, 0x50);
+    if (b === 12) w.abd_wasm_note_off(h, 60);
+    expect(w.abd_wasm_process(h, outPtr, outRPtr, BLOCK)).toBe(1);
+    const l = new Float32Array(w.memory.buffer, outPtr, BLOCK);
+    const r = new Float32Array(w.memory.buffer, outRPtr, BLOCK);
+    for (let i = 0; i < BLOCK; ++i) out.push(l[i], r[i]);
+  }
+  w.free(midiPtr);
+  w.free(outPtr);
+  w.free(outRPtr);
+  w.abd_wasm_destroy(h);
+  return out;
 }
 
-describe('ABDRD50 WASM DSP Parity', () => {
-  it('renders finite non-silent audio and responds to Program Change & MIDI CC', async () => {
+function findNativeParity() {
+  const names = process.platform === 'win32'
+    ? ['Build/Release/ABDRD50_NativeParity.exe']
+    : ['build/Release/ABDRD50_NativeParity', 'build/ABDRD50_NativeParity'];
+  const candidates = [
+    process.env.ABDRD50_NATIVE_PARITY,
+    ...['build_headless', 'build-dry', 'build'].flatMap((dir) =>
+      names.flatMap((name) => [
+        path.join(ROOT, dir, path.dirname(name) === 'Build/Release' ? 'Release' : path.dirname(name), path.basename(name)),
+        path.join(ROOT, dir, path.basename(name)),
+      ])),
+  ].filter(Boolean);
+  return candidates.find((candidate) => fs.existsSync(candidate));
+}
+
+function nativeScenario(nativeExe) {
+  const stdout = execFileSync(nativeExe, [], { cwd: ROOT, encoding: 'utf8', maxBuffer: 5 * 1024 * 1024 });
+  const line = stdout.split(/\r?\n/).find((row) => row.startsWith('SAMPLES_HEX '));
+  expect(line, 'native parity binary must print SAMPLES_HEX').toBeTruthy();
+  const hex = line.slice('SAMPLES_HEX '.length).trim();
+  expect(hex.length).toBe(SAMPLE_COUNT * 8);
+  const bytes = Buffer.from(hex, 'hex');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const out = new Array(SAMPLE_COUNT);
+  for (let i = 0; i < SAMPLE_COUNT; ++i) out[i] = view.getFloat32(i * 4, false);
+  return out;
+}
+
+function compareSamples(wasm, native) {
+  let maxDiff = 0;
+  let sumW = 0;
+  let sumN = 0;
+  let sumDiff = 0;
+  let dot = 0;
+  for (let i = 0; i < wasm.length; ++i) {
+    const x = wasm[i];
+    const y = native[i];
+    expect(Number.isFinite(x)).toBe(true);
+    expect(Number.isFinite(y)).toBe(true);
+    const d = Math.abs(x - y);
+    if (d > maxDiff) maxDiff = d;
+    sumW += x * x;
+    sumN += y * y;
+    sumDiff += d * d;
+    dot += x * y;
+  }
+  return {
+    rmsWasm: Math.sqrt(sumW / wasm.length),
+    rmsNative: Math.sqrt(sumN / native.length),
+    maxDiff,
+    rmsDiff: Math.sqrt(sumDiff / wasm.length),
+    correlation: dot / Math.sqrt((sumW * sumN) || 1),
+  };
+}
+
+describe('ABDRD50 WASM/Native DSP Parity', () => {
+  it('matches native audio for the same MIDI and bank scenario', async () => {
     expect(fs.existsSync(WASM_PATH), 'abdrd50_dsp.wasm must exist before running parity test').toBe(true);
-    const w = await loadWasmEngine();
-    const h = w.abd_wasm_create(48000, 128);
-    expect(h).toBeGreaterThan(0);
+    const nativeExe = findNativeParity();
+    expect(nativeExe, 'ABDRD50_NativeParity must exist; build it with CMake first').toBeTruthy();
 
-    w.abd_wasm_note_on(h, 60, 0.9);
-    const res1 = renderRms(w, h, 16, 128);
-    expect(res1.allFinite).toBe(true);
-    expect(res1.rms).toBeGreaterThan(1e-4);
+    const native = nativeScenario(nativeExe);
+    const wasm = wasmScenario(await loadWasmEngine());
+    expect(wasm.length).toBe(SAMPLE_COUNT);
+    expect(native.length).toBe(SAMPLE_COUNT);
 
-    // Program Change to Preset 1 + TVF Cutoff sweep via MIDI
-    const midiPtr = w.malloc(16);
-    const u8 = new Uint8Array(w.memory.buffer);
-    u8[midiPtr] = 0xc0; u8[midiPtr + 1] = 1;
-    w.abd_wasm_handle_raw_midi(h, midiPtr, 2);
-    u8[midiPtr] = 0xb0; u8[midiPtr + 1] = 74; u8[midiPtr + 2] = 20;
-    w.abd_wasm_handle_raw_midi(h, midiPtr, 3);
-    w.abd_wasm_note_on(h, 64, 0.85);
-    const res2 = renderRms(w, h, 16, 128);
-    expect(res2.allFinite).toBe(true);
-    expect(res2.rms).toBeGreaterThan(1e-4);
-
-    if (fs.existsSync(BANK_PATH)) {
-      const bankBytes = fs.readFileSync(BANK_PATH);
-      const bPtr = w.malloc(bankBytes.length);
-      new Uint8Array(w.memory.buffer).set(bankBytes, bPtr);
-      expect(w.abd_wasm_mount_bank(h, bPtr, bankBytes.length)).toBe(1);
-      w.free(bPtr);
-      w.abd_wasm_note_on(h, 60, 0.9);
-      const resPcm = renderRms(w, h, 16, 128);
-      expect(resPcm.allFinite).toBe(true);
-      expect(resPcm.rms).toBeGreaterThan(1e-4);
-    }
-
-    w.free(midiPtr);
-    w.abd_wasm_all_notes_off(h);
-    w.abd_wasm_destroy(h);
+    const stats = compareSamples(wasm, native);
+    expect(stats.rmsWasm).toBeGreaterThan(1e-4);
+    expect(stats.rmsNative).toBeGreaterThan(1e-4);
+    expect(stats.correlation).toBeGreaterThan(0.99999);
+    expect(stats.rmsDiff).toBeLessThan(1e-5);
+    expect(stats.maxDiff).toBeLessThan(1e-4);
   });
 });

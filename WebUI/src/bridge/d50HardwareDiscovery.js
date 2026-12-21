@@ -23,13 +23,14 @@ export function createD50HardwareDiscovery(bridge) {
       const results = await discovery.scan(timeoutMs);
       const found = results.find((r) => r.hardwareId === 'roland_d50') || results[0] || null;
       if (found) {
+        const outIdx = Number(found.outPortIndex);
         status = {
           connected: true,
           scanning: false,
           displayName: found.displayName || 'Roland D-50',
           portName: found.portName || '',
           deviceId: Number.isFinite(Number(found.deviceId)) ? Number(found.deviceId) : 0x00,
-          outPortIndex: Number(found.outPortIndex) || 1,
+          outPortIndex: found.outPortIndex == null || found.outPortIndex === '' || !Number.isFinite(outIdx) ? 1 : outIdx,
         };
         bridge?.setHardwareDeviceId?.(status.deviceId);
         if (status.outPortIndex > 0) {

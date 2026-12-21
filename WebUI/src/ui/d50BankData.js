@@ -69,6 +69,13 @@ export function buildD50BuiltInBanks(meta = [], wsBanks = []) {
   }];
 }
 
+export async function readD50FileBytes(storageDriver, rel) {
+  const res = await Promise.resolve(storageDriver?.readFile?.(rel, 'base64')).catch(() => null);
+  if (res instanceof Uint8Array) return res;
+  const rawB64 = typeof res === 'string' ? res : (res?.content || res?.data || '');
+  return rawB64 ? base64ToBytes(rawB64) : null;
+}
+
 export async function loadD50BankPresets({ bank, meta = [], storageDriver }) {
   if (Array.isArray(bank?.presets) && bank.presets.length > 0) return bank.presets;
   const rel = String(bank?.relPath || '');
@@ -77,10 +84,8 @@ export async function loadD50BankPresets({ bank, meta = [], storageDriver }) {
     if (bank) bank.presets = list;
     return list;
   }
-  if (rel && typeof storageDriver?.readFile === 'function') {
-    const res = await storageDriver.readFile(rel, 'base64').catch(() => null);
-    const rawB64 = typeof res === 'string' ? res : (res?.content || res?.data || '');
-    const bytes = res instanceof Uint8Array ? res : (rawB64 ? base64ToBytes(rawB64) : null);
+  if (rel) {
+    const bytes = await readD50FileBytes(storageDriver, rel);
     if (bytes && /\.syx$/i.test(rel)) {
       const list = parseD50SyxBuffer(bytes).map((p, idx) => ({
         index: idx,

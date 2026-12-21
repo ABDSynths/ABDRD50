@@ -1,4 +1,5 @@
 #include "D50PluginAdapter.h"
+#include "SynthEngines/LinearArithmetic/La50SysexCodec.h"
 
 #include <algorithm>
 #include <cmath>
@@ -6,56 +7,102 @@
 
 namespace abd::d50::plugin
 {
-
-void Abdrd50PluginEngine::applyPendingProgramChangeLocked() noexcept
+namespace
 {
-    const int pc = pendingProgramChange_.exchange(-1, std::memory_order_relaxed);
-    if (pc >= 0 && pc < standaloneEngine_.engine().getFactoryPresetCount())
+std::uint8_t rolandChecksum(const std::uint8_t* body, std::size_t len) noexcept
+{
+    int sum = 0;
+    for (std::size_t i = 0; i < len; ++i) sum += body[i] & 0x7F;
+    return static_cast<std::uint8_t>((128 - (sum % 128)) & 0x7F);
+}
+} // namespace
+
+void Abdrd50PluginEngine::drainUiCommandsAudio() noexcept
+{
+    auto& eng = standaloneEngine_.engine();
+    UiCommand cmd {};
+    while (uiCmdQueue_.pop(cmd))
     {
-        if (standaloneEngine_.engine().loadFactoryPreset(pc))
+        if (cmd.type == UiCommand::Type::NoteOn) eng.noteOn(cmd.note, cmd.value, 0.0f);
+        else if (cmd.type == UiCommand::Type::NoteOff) eng.noteOff(cmd.note);
+        else if (cmd.type == UiCommand::Type::AllNotesOff) eng.allNotesOff();
+        else if (cmd.type == UiCommand::Type::PitchBend)
         {
-            currentPresetIndex_.store(pc, std::memory_order_relaxed);
-            syncStoreFromEngine();
+            liveTransport_.pitchBendSemitones = cmd.value;
+            eng.setTransportContext(liveTransport_);
+        }
+        else if (cmd.type == UiCommand::Type::ModWheel)
+        {
+            liveTransport_.modWheel01 = std::clamp(cmd.value, 0.0f, 1.0f);
+            eng.setTransportContext(liveTransport_);
+        }
+        else if (cmd.type == UiCommand::Type::SustainPedal) eng.setSustainPedal(cmd.down);
+        else if (cmd.type == UiCommand::Type::Aftertouch)
+        {
+            liveTransport_.aftertouch01 = std::clamp(cmd.value, 0.0f, 1.0f);
+            eng.setTransportContext(liveTransport_);
         }
     }
 }
 
-void Abdrd50PluginEngine::noteOn(int midiNote, float velocity01, float accent01) noexcept
+bool Abdrd50PluginEngine::applySysExAudio(const std::uint8_t* data, std::size_t size, bool& deferred) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().noteOn(std::clamp(midiNote, 0, 127), std::clamp(velocity01, 0.0f, 1.0f), accent01);
+    deferred = false;
+    std::array<std::uint8_t, 448> raw {};
+    la50::encodeD50Patch448(standaloneEngine_.engine().patch(), raw.data());
+    bool touched = false;
+
+    for (std::size_t i = 0; i < size;)
+    {
+        if (data[i] != 0xF0u) { ++i; continue; }
+        std::size_t j = i + 1;
+        while (j < size && data[j] != 0xF7u) ++j;
+        if (j >= size) break;
+        const std::size_t len = j - i + 1;
+        const std::uint8_t* frame = data + i;
+        i = j + 1;
+        if (len < 11 || frame[1] != 0x41u) continue;
+        const bool isD50 = (frame[3] == 0x14u && frame[4] == 0x12u);
+        const bool isMt32 = (frame[3] == 0x16u && frame[4] == 0x12u);
+        if (!isD50 && !isMt32) continue;
+        if (frame[len - 2] != rolandChecksum(frame + 5, len - 7)) continue;
+        const std::size_t addr = (static_cast<std::size_t>(frame[5]) << 14)
+                               | (static_cast<std::size_t>(frame[6]) << 7)
+                               | static_cast<std::size_t>(frame[7]);
+        if (!isD50 || addr >= 448u) { deferred = true; return false; }
+        const std::size_t plen = len - 10;
+        for (std::size_t k = 0; k < plen && addr + k < 448u; ++k) raw[addr + k] = frame[8 + k] & 0x7Fu;
+        touched = true;
+    }
+
+    if (!touched) return false;
+    la50::La50Patch patch {};
+    la50::decodeD50Patch448(raw.data(), patch);
+    standaloneEngine_.engine().applyPatch(patch, nullptr);
+    return true;
 }
 
-void Abdrd50PluginEngine::noteOff(int midiNote) noexcept
+bool Abdrd50PluginEngine::processRawMidiAudio(const std::uint8_t* data, std::size_t size) noexcept
 {
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().noteOff(std::clamp(midiNote, 0, 127));
-}
-
-void Abdrd50PluginEngine::allNotesOff() noexcept
-{
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().allNotesOff();
-}
-
-void Abdrd50PluginEngine::setSustainPedal(bool down) noexcept
-{
-    std::lock_guard<std::mutex> lk(engineMutex_);
-    standaloneEngine_.engine().setSustainPedal(down);
-}
-
-void Abdrd50PluginEngine::handleRawMidi(const std::uint8_t* data, std::size_t size) noexcept
-{
-    if (!data || size == 0) return;
-    std::lock_guard<std::mutex> lk(engineMutex_);
+    if (data == nullptr || size == 0) return false;
     auto& eng = standaloneEngine_.engine();
 
-    // Roland D-50 (0x14) or MT-32 (0x16) SysEx DT1 / bulk dump
     if (size >= 6 && data[0] == 0xF0u && data[1] == 0x41u && (data[3] == 0x14u || data[3] == 0x16u))
     {
-        if (eng.loadSysexBytes(data, size, 0))
-            syncStoreFromEngine();
-        return;
+        bool deferred = false;
+        if (applySysExAudio(data, size, deferred))
+        {
+            syncStoreAndCacheFromEngineAudio();
+            return true;
+        }
+        if (deferred && size <= sizeof(SysExChunk::bytes))
+        {
+            SysExChunk chunk {};
+            std::memcpy(chunk.bytes.data(), data, size);
+            chunk.size = static_cast<std::uint16_t>(size);
+            (void)sysexInbox_.push(chunk);
+        }
+        return false;
     }
 
     const std::uint8_t status = data[0] & 0xF0u;
@@ -75,6 +122,9 @@ void Abdrd50PluginEngine::handleRawMidi(const std::uint8_t* data, std::size_t si
         const int cc = static_cast<int>(data[1] & 0x7Fu);
         const int val = static_cast<int>(data[2] & 0x7Fu);
         midiRouter_.handleControlChange(cc, val, eng, paramStore_, descriptors_.data(), liveTransport_);
+        (void)syncParamsFromStoreAudio();
+        refreshStoreMirrorsFromEngineAudio();
+        return true;
     }
     else if (status == 0xD0u && size >= 2)
     {
@@ -93,13 +143,51 @@ void Abdrd50PluginEngine::handleRawMidi(const std::uint8_t* data, std::size_t si
     {
         const int prog = static_cast<int>(data[1] & 0x7Fu);
         if (prog >= 0 && prog < eng.getFactoryPresetCount())
-            pendingProgramChange_.store(prog, std::memory_order_relaxed);
+        {
+            eng.loadFactoryPreset(prog);
+            currentPresetIndex_.store(prog, std::memory_order_relaxed);
+            syncStoreAndCacheFromEngineAudio();
+            return true;
+        }
     }
+    return false;
+}
+
+void Abdrd50PluginEngine::handleRawMidi(const std::uint8_t* data, std::size_t size) noexcept
+{
+    if (data == nullptr || size == 0) return;
+    const std::uint32_t rev = prepareAudioState();
+    if (processRawMidiAudio(data, size)) publishMailboxFromEngineAudio(rev);
+}
+
+void Abdrd50PluginEngine::noteOn(int midiNote, float velocity01, float accent01) noexcept
+{
+    (void)prepareAudioState();
+    standaloneEngine_.engine().noteOn(std::clamp(midiNote, 0, 127), std::clamp(velocity01, 0.0f, 1.0f), accent01);
+}
+
+void Abdrd50PluginEngine::noteOff(int midiNote) noexcept
+{
+    (void)prepareAudioState();
+    standaloneEngine_.engine().noteOff(std::clamp(midiNote, 0, 127));
+}
+
+void Abdrd50PluginEngine::allNotesOff() noexcept
+{
+    (void)prepareAudioState();
+    standaloneEngine_.engine().allNotesOff();
+}
+
+void Abdrd50PluginEngine::setSustainPedal(bool down) noexcept
+{
+    (void)prepareAudioState();
+    standaloneEngine_.engine().setSustainPedal(down);
 }
 
 std::uint32_t Abdrd50PluginEngine::getTailSamples() const noexcept
 {
-    return static_cast<std::uint32_t>(std::max(1.0, sampleRate_) * 2.5);
+    const double sr = sampleRate_.load(std::memory_order_relaxed);
+    return static_cast<std::uint32_t>(std::max(1.0, sr) * 2.5);
 }
 
 bool Abdrd50PluginEngine::renderBlock(float* outL, float* outR, int numSamples) noexcept
@@ -107,42 +195,10 @@ bool Abdrd50PluginEngine::renderBlock(float* outL, float* outR, int numSamples) 
     if (!outL || numSamples <= 0) return false;
     float* right = outR ? outR : outL;
 
-    std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
-    if (!lk.owns_lock())
-    {
-        std::memset(outL, 0, static_cast<std::size_t>(numSamples) * sizeof(float));
-        if (right != outL) std::memset(right, 0, static_cast<std::size_t>(numSamples) * sizeof(float));
-        peakL_.store(0.0f, std::memory_order_relaxed);
-        peakR_.store(0.0f, std::memory_order_relaxed);
-        return false;
-    }
-
+    (void)prepareAudioState();
     auto& eng = standaloneEngine_.engine();
-    UiCommand cmd {};
-    while (uiCmdQueue_.pop(cmd))
-    {
-        if (cmd.type == 0) eng.noteOn(cmd.note, cmd.value, 0.0f);
-        else if (cmd.type == 1) eng.noteOff(cmd.note);
-        else if (cmd.type == 2) eng.allNotesOff();
-        else if (cmd.type == 3)
-        {
-            liveTransport_.pitchBendSemitones = cmd.value;
-            eng.setTransportContext(liveTransport_);
-        }
-        else if (cmd.type == 4)
-        {
-            liveTransport_.modWheel01 = std::clamp(cmd.value, 0.0f, 1.0f);
-            eng.setTransportContext(liveTransport_);
-        }
-        else if (cmd.type == 5) eng.setSustainPedal(cmd.down);
-        else if (cmd.type == 6)
-        {
-            liveTransport_.aftertouch01 = std::clamp(cmd.value, 0.0f, 1.0f);
-            eng.setTransportContext(liveTransport_);
-        }
-    }
-
     bool active = eng.renderBlock(outL, right, numSamples);
+
     if (probe_.isEnabled())
     {
         for (int i = 0; i < numSamples; ++i)
@@ -179,12 +235,10 @@ void Abdrd50PluginEngine::processBlockBypassed(float* outL, float* outR, int num
 {
     if (!outL || numSamples <= 0) return;
     float* right = outR ? outR : outL;
-    std::unique_lock<std::mutex> lk(engineMutex_, std::try_to_lock);
-    if (lk.owns_lock())
-    {
-        standaloneEngine_.engine().allNotesOff();
-        (void)standaloneEngine_.engine().renderBlock(outL, right, numSamples);
-    }
+    (void)prepareAudioState();
+    auto& eng = standaloneEngine_.engine();
+    eng.allNotesOff();
+    (void)eng.renderBlock(outL, right, numSamples);
     std::memset(outL, 0, static_cast<std::size_t>(numSamples) * sizeof(float));
     if (right != outL) std::memset(right, 0, static_cast<std::size_t>(numSamples) * sizeof(float));
     peakL_.store(0.0f, std::memory_order_relaxed);

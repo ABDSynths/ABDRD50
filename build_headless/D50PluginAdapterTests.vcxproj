@@ -367,7 +367,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Tests\D50PluginAdapterTests.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAdapter.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAudio.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginAudioSync.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginBootstrap.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginStateSync.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginState.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDRD50\Source\Plugin\D50PluginRpc.cpp" />
     <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\ISoundEngine.h" />

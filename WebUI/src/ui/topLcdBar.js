@@ -3,6 +3,45 @@ import { LA50_PARAM_SPECS, mountLa50HeaderControls } from '@abdsynths/shared/com
 import { formatDisplayLines, formatKitValue, kitNormToRaw, kitSpecToNorm } from '@abdsynths/shared/components/unit-kit';
 import { t } from '../i18n/index.js';
 
+const LCD_MENU_LABEL_KEYS = ['lcd.presets', 'lcd.upperTvf', 'lcd.upperTva', 'lcd.chorusRev', 'lcd.panicAll'];
+
+function localizeLcdMenu(menuModel) {
+  LCD_MENU_LABEL_KEYS.forEach((key, i) => { if (menuModel[i]) menuModel[i].label = t(key); });
+  return menuModel;
+}
+
+function buildLcdMenu(bridge) {
+  const presets = bridge?.listFactoryPresets?.() || [];
+  return localizeLcdMenu([
+    { label: '', sub: presets.map((name, idx) => ({ label: name.slice(0, 18), type: 'action', paramId: `PRESET:${idx}` })) },
+    {
+      label: '',
+      sub: [
+        { label: t('lcd.cutoff'), paramId: 'u.p1.tvfCutoff' },
+        { label: t('lcd.reso'), paramId: 'u.p1.tvfResonance' },
+        { label: t('lcd.envDepth'), paramId: 'u.p1.tvfEnvDepth' },
+      ],
+    },
+    {
+      label: '',
+      sub: [
+        { label: t('lcd.attack'), paramId: 'u.p1.tvaEnv.t0' },
+        { label: t('lcd.release'), paramId: 'u.p1.tvaEnv.t4' },
+        { label: t('lcd.ulBalance'), paramId: 'upperBalance' },
+      ],
+    },
+    {
+      label: '',
+      sub: [
+        { label: t('lcd.chorus'), paramId: 'u.chorusBalance' },
+        { label: t('lcd.reverb'), paramId: 'reverbBalance' },
+        { label: t('lcd.volume'), paramId: 'totalVolume' },
+      ],
+    },
+    { label: '', type: 'action', paramId: 'PANIC' },
+  ]);
+}
+
 function resolveLcdSpec(paramId) {
   const id = String(paramId || '');
   const base = id.replace(/^(?:u|l)\./, '').replace(/^(?:p1|p2)\./, '');
@@ -10,17 +49,6 @@ function resolveLcdSpec(paramId) {
   if (LA50_PARAM_SPECS[id]) return LA50_PARAM_SPECS[id];
   if (base === 'tvaEnv.t0' || base === 'tvaEnv.t4') return { min: 0, max: 100, defaultValue: 0, intStep: true };
   return null;
-}
-
-function buildLcdMenu(bridge) {
-  const presets = bridge?.listFactoryPresets?.() || [];
-  return [
-    { label: 'PRESETS', sub: presets.map((name, idx) => ({ label: name.slice(0, 18), type: 'action', paramId: `PRESET:${idx}` })) },
-    { label: 'UPPER TVF', sub: [{ label: 'CUTOFF', paramId: 'u.p1.tvfCutoff' }, { label: 'RESO', paramId: 'u.p1.tvfResonance' }, { label: 'ENV DEPTH', paramId: 'u.p1.tvfEnvDepth' }] },
-    { label: 'UPPER TVA', sub: [{ label: 'Attack', paramId: 'u.p1.tvaEnv.t0' }, { label: 'Release', paramId: 'u.p1.tvaEnv.t4' }, { label: 'U/L Bal', paramId: 'upperBalance' }] },
-    { label: 'CHORUS & REV', sub: [{ label: 'Chorus', paramId: 'u.chorusBalance' }, { label: 'Reverb', paramId: 'reverbBalance' }, { label: 'Volume', paramId: 'totalVolume' }] },
-    { label: 'PANIC (ALL OFF)', type: 'action', paramId: 'PANIC' },
-  ];
 }
 
 export function mountTopLcdBar(hostEl, bridge, callbacks = {}) {
@@ -125,14 +153,14 @@ export function mountTopLcdBar(hostEl, bridge, callbacks = {}) {
   };
   mkBtn('<', t('lcd.prev'), () => stepPreset(-1));
   mkBtn('>', t('lcd.next'), () => stepPreset(1));
-  const initBtn = mkBtn(t('lcd.init'), 'Init', () => callbacks.onAction?.('initPatch'));
-  const upperBtn = mkBtn('UPPER', 'Upper Tone', () => callbacks.onAction?.('toneUpper'));
-  const lowerBtn = mkBtn('LOWER', 'Lower Tone', () => callbacks.onAction?.('toneLower'));
-  mkBtn('FX', 'Effects', () => callbacks.onAction?.('tabFx'));
-  mkBtn('VEC', 'Vector Joystick', () => callbacks.onAction?.('tabVector'));
-  mkBtn('SYX', 'Bank Manager (CAS)', () => callbacks.onAction?.('openUnifiedBankManager'));
-  const panicBtn = mkBtn(t('lcd.panic'), 'Panic', () => bridge.allNotesOff?.());
-  mkBtn('RND', 'Randomize Patch', () => callbacks.onAction?.('randomize'));
+  const initBtn = mkBtn(t('lcd.init'), t('navbar.initPatch'), () => callbacks.onAction?.('initPatch'));
+  const upperBtn = mkBtn(t('lcd.upper'), t('lcd.upper'), () => callbacks.onAction?.('toneUpper'));
+  const lowerBtn = mkBtn(t('lcd.lower'), t('lcd.lower'), () => callbacks.onAction?.('toneLower'));
+  mkBtn(t('lcd.fx'), t('lcd.fx'), () => callbacks.onAction?.('tabFx'));
+  mkBtn(t('lcd.vector'), t('lcd.vector'), () => callbacks.onAction?.('tabVector'));
+  mkBtn(t('lcd.syx'), t('lcd.syx'), () => callbacks.onAction?.('openUnifiedBankManager'));
+  const panicBtn = mkBtn(t('lcd.panic'), t('lcd.panic'), () => bridge.allNotesOff?.());
+  mkBtn(t('lcd.rnd'), t('lcd.rnd'), () => callbacks.onAction?.('randomize'));
 
   const syncToneButtons = (activeTone = 'u') => {
     upperBtn.setAttribute('aria-pressed', String(activeTone !== 'l'));
@@ -156,6 +184,8 @@ export function mountTopLcdBar(hostEl, bridge, callbacks = {}) {
     },
     sync() { syncMenuPresets(); lcd?.repaint?.(); hdrCtrls?.sync(); },
     setLocale() {
+      localizeLcdMenu(menuModel);
+      lcd?.machine?.setMenu?.(menuModel);
       initBtn.textContent = t('lcd.init');
       panicBtn.textContent = t('lcd.panic');
       lcd?.repaint?.();

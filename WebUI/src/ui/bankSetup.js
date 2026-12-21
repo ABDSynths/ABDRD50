@@ -8,16 +8,27 @@ import {
 import { createWorkspaceStorageDriver } from '@abdsynths/shared/utils/BanksStorage/index.js';
 import {
   applyWorkspaceBackup,
-  base64ToBytes,
   createWorkspaceBackup,
   encodeCoverToWebpDataUrl,
   inspectBackupRestorePlan,
   scanWorkspace,
   storeCoverDataUrl,
 } from '@abdsynths/bank-manager-workspace';
+import { encodeD50HexToDt1Syx } from '@abdsynths/shared/components/synth-engines';
 import { t } from '../i18n/index.js';
 import { bootstrapAndRefreshWorkspace } from './workspaceFlow.js';
-import { D50_CATALOG, D50_SCOPE_MODELS, buildD50BuiltInBanks, d50Registry, loadD50BankPresets } from './d50BankData.js';
+import { D50_CATALOG, D50_SCOPE_MODELS, buildD50BuiltInBanks, d50Registry, loadD50BankPresets, readD50FileBytes } from './d50BankData.js';
+import { isRpcOk } from '../bridge/rpcResult.js';
+
+async function importSyxBytes(bridge, bytes) {
+  const patches = await Promise.resolve(bridge?.importSyxBuffer?.(bytes)).catch(() => []);
+  return Array.isArray(patches) && patches.length > 0;
+}
+
+export async function importD50SlotSyx(bridge, syxHex) {
+  const dt1 = encodeD50HexToDt1Syx(syxHex);
+  return dt1?.length ? importSyxBytes(bridge, dt1) : false;
+}
 
 export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {}) {
   const storageDriver = createWorkspaceStorageDriver({});
@@ -62,14 +73,14 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
 
   const mountWorkspaceBank = async (bank) => {
     const rel = String(bank?.relPath || '');
-    if (!bank || bank.isBuiltIn || !rel || rel.startsWith('builtin:')) return false;
+    if (!bank || bank.isBuiltIn || !rel || rel.startsWith('builtin:') || /\.syx$/i.test(rel)) return false;
+    if (mountedBankRel === rel) return true;
     const filePath = resolveBankFilePath(bank);
     if (!filePath) return false;
     const res = await bridge?.rpc?.('mountBankFromFile', { filePath }).catch(() => null);
-    let obj = res;
-    if (typeof res === 'string') { try { obj = JSON.parse(res); } catch { obj = null; } }
-    if (!obj?.ok) return false;
+    if (!isRpcOk(res)) return false;
     mountedBankRel = rel;
+    await bridge?.refreshNativePresets?.().catch(() => {});
     return true;
   };
 
@@ -107,15 +118,8 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
     getBankPresets: async (bank) => loadD50BankPresets({ bank, meta: bridge?.getFactoryPresetMeta?.() || [], storageDriver }),
     onLoadSlot: async (slot, slotIdx, bank) => {
       if (!slot) return false;
-      if (slot?.syxHex && bridge?.rpc) {
-        await bridge.rpc('loadSysexHex', { syxHex: slot.syxHex }).catch(() => {});
-        return true;
-      }
-      const rel = String(bank?.relPath || '');
-      if (bank && !bank.isBuiltIn && rel && !rel.startsWith('builtin:') && !/\.syx$/i.test(rel) && mountedBankRel !== rel) {
-        const mounted = await mountWorkspaceBank(bank);
-        if (mounted) await bridge?.refreshNativePresets?.().catch(() => {});
-      }
+      if (slot?.syxHex) return importD50SlotSyx(bridge, slot.syxHex);
+      await mountWorkspaceBank(bank);
       const idx = Number.isFinite(Number(slot?.programIndex)) ? Number(slot.programIndex) : Number(slot?.index ?? slotIdx);
       if (Number.isFinite(idx)) {
         await bridge?.loadFactoryPreset?.(idx);
@@ -125,21 +129,12 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
     },
     onLoadBank: async (bank) => {
       const rel = String(bank?.relPath || '');
-      if (/\.syx$/i.test(rel) && typeof storageDriver?.readFile === 'function') {
-        const res = await storageDriver.readFile(rel, 'base64').catch(() => null);
-        const rawB64 = typeof res === 'string' ? res : (res?.content || res?.data || '');
-        const bytes = res instanceof Uint8Array ? res : (rawB64 ? base64ToBytes(rawB64) : null);
-        if (bytes?.length) {
-          const patches = await bridge?.importSyxBuffer?.(bytes).catch(() => []);
-          return Array.isArray(patches) && patches.length > 0;
-        }
-        return false;
+      if (/\.syx$/i.test(rel)) {
+        const bytes = await readD50FileBytes(storageDriver, rel);
+        return bytes?.length ? importSyxBytes(bridge, bytes) : false;
       }
       const ok = await mountWorkspaceBank(bank);
-      if (ok) {
-        await bridge?.refreshNativePresets?.().catch(() => {});
-        await bridge?.loadFactoryPreset?.(0);
-      }
+      if (ok) await bridge?.loadFactoryPreset?.(0);
       return ok;
     },
     hardwareActions: [

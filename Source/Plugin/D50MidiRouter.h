@@ -1,7 +1,6 @@
 #pragma once
 // D50MidiRouter.h — Aseptic MIDI CC & 14-bit NRPN router for ABDRD50.
 
-#include "D50ParamBridge.h"
 #include "../Generated/ParameterRegistry.gen.h"
 #include "PluginWrapper/IPluginEngine.h"
 #include "SynthCore/FlatParamStore.h"
@@ -51,13 +50,13 @@ public:
         if (cc == 6 && nrpnActive_)
         {
             dataMsb_ = val;
-            applyNrpn(static_cast<float>(val) / 127.0f, eng, store, descs);
+            applyNrpn(static_cast<float>(val) / 127.0f, store, descs);
             return;
         }
         if (cc == 38 && nrpnActive_)
         {
             const int raw14 = (dataMsb_ << 7) | (val & 0x7F);
-            applyNrpn(static_cast<float>(raw14) / 16383.0f, eng, store, descs);
+            applyNrpn(static_cast<float>(raw14) / 16383.0f, store, descs);
             return;
         }
 
@@ -65,40 +64,29 @@ public:
         {
             const auto& s = ABDRD50::Registry::kParameters[i];
             if (s.cc != cc) continue;
-            const float norm = static_cast<float>(val) / 127.0f;
-            applyIndex(i, norm, eng, store, descs);
+            applyIndex(i, static_cast<float>(val) / 127.0f, store, descs);
             break;
         }
     }
 
 private:
     template <std::size_t N>
-    void applyNrpn(float norm01,
-                   abd::engines::La50SoundEngine& eng,
-                   abd::synth::FlatParamStore<N>& store,
+    void applyNrpn(float norm01, abd::synth::FlatParamStore<N>& store,
                    const abd::plugin::ParamDescriptor* descs) noexcept
     {
         if (nrpnMsb_ > 127 || nrpnLsb_ > 127) return;
         const std::size_t idx = (static_cast<std::size_t>(nrpnMsb_) << 7) | static_cast<std::size_t>(nrpnLsb_);
-        if (idx < ABDRD50::Registry::kParameterCount)
-            applyIndex(idx, norm01, eng, store, descs);
+        if (idx < ABDRD50::Registry::kParameterCount) applyIndex(idx, norm01, store, descs);
     }
 
     template <std::size_t N>
-    static void applyIndex(std::size_t idx, float norm01,
-                           abd::engines::La50SoundEngine& eng,
-                           abd::synth::FlatParamStore<N>& store,
+    static void applyIndex(std::size_t idx, float norm01, abd::synth::FlatParamStore<N>& store,
                            const abd::plugin::ParamDescriptor* descs) noexcept
     {
         const auto& d = descs[idx];
-        const float n = std::clamp(norm01, 0.0f, 1.0f);
-        float plain = d.minValue + n * (d.maxValue - d.minValue);
-        if (ABDRD50::Registry::kParameters[idx].isDiscrete)
-            plain = std::round(plain);
-        plain = std::clamp(plain, d.minValue, d.maxValue);
-        store.setSlot(idx, plain);
-        char buf[48];
-        (void)eng.setParamByKey(toEngineKey(d.key, buf), plain);
+        float plain = d.minValue + std::clamp(norm01, 0.0f, 1.0f) * (d.maxValue - d.minValue);
+        if (ABDRD50::Registry::kParameters[idx].isDiscrete) plain = std::round(plain);
+        store.setSlot(idx, std::clamp(plain, d.minValue, d.maxValue));
     }
 
     int nrpnMsb_ { 127 };

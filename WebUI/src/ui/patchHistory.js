@@ -17,6 +17,7 @@ export function createD50PatchHistory(bridge, { onRestored, onStatus } = {}) {
   });
 
   let applying = false;
+  let applyChain = Promise.resolve(false);
   let lastSnap = capture();
   history.init(lastSnap);
 
@@ -31,12 +32,12 @@ export function createD50PatchHistory(bridge, { onRestored, onStatus } = {}) {
     lastSnap = next;
   });
 
-  const applySnapshot = (snap) => {
+  const applyNow = async (snap) => {
     if (!snap) return false;
     applying = true;
     try {
       if (Number.isFinite(snap.presetIndex) && snap.presetIndex !== bridge.getPresetIndex?.()) {
-        void bridge.loadFactoryPreset?.(snap.presetIndex);
+        try { await bridge.loadFactoryPreset?.(snap.presetIndex); } catch { /* keep applying stored params */ }
       }
       for (const [k, v] of Object.entries(snap.params || {})) {
         if (bridge.getParam?.(k) !== v) safeSetBridgeParam(bridge, k, v);
@@ -49,20 +50,36 @@ export function createD50PatchHistory(bridge, { onRestored, onStatus } = {}) {
     return true;
   };
 
+  const applySnapshot = (snap) => {
+    applyChain = applyChain.then(() => applyNow(snap), () => applyNow(snap));
+    return applyChain;
+  };
+  const step = (method) => { const r = history[method](); return r ? applySnapshot(r.state) : Promise.resolve(false); };
+  const undo = () => step('undo');
+  const redo = () => step('redo');
+
   const onKeyDown = (e) => {
     const tag = e.target?.tagName?.toUpperCase();
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toUpperCase() === 'Z') {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const key = String(e.key || '').toUpperCase();
+    if (key === 'Z') {
       e.preventDefault();
-      const res = history.redo();
-      if (res) applySnapshot(res.state);
+      if (e.shiftKey) void redo(); else void undo();
+    } else if (key === 'Y') {
+      e.preventDefault();
+      void redo();
     }
   };
   if (typeof document !== 'undefined') document.addEventListener('keydown', onKeyDown);
 
+  const reset = () => {
+    lastSnap = capture();
+    history.init(lastSnap, { resetBaseline: true });
+  };
+
   return {
-    undo: () => { const r = history.undo(); return r ? applySnapshot(r.state) : false; },
-    redo: () => { const r = history.redo(); return r ? applySnapshot(r.state) : false; },
+    undo, redo, reset,
     getStatus: () => history.getStatus(),
     destroy: () => {
       unsubStatus?.();
