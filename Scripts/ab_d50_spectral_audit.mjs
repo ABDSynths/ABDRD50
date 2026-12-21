@@ -9,10 +9,11 @@ const CLI_DRY = path.join(ROOT, 'ABDAudioLab', 'build-dry', 'Release', 'ABDAudio
 const CLI_STD = path.join(ROOT, 'ABDAudioLab', 'build', 'ABDAudioLab_Cli_artefacts', 'Release', 'ABDAudioLab_Cli.exe');
 const CLI = fs.existsSync(CLI_DRY) ? CLI_DRY : CLI_STD;
 const CONTRACT = path.join(ROOT, 'ABDShared', 'Contracts', 'roland_d50.json');
-const REF_VST3 = path.join(ROOT, 'ABDRD50', 'build_ref_vst', 'out', 'D-50 Emulator.vst3');
+// const REF_VST3 = path.join(ROOT, 'ABDRD50', 'build_ref_vst', 'out', 'D-50 Emulator.vst3');
+// ELIMINADO: build_ref_vst/ borrado del repo (ADR-010). No hay VST3 de referencia JUCE.
 const CAND_VST3 = path.join(ROOT, 'ABDRD50', 'build-dry', 'Release', 'ABDRD50.vst3');
 const DEFAULT_BANK = path.join(ROOT, '_RESOURCES', 'roland', 'D-50', 'banks docs', 'Roland D50', 'PND50-00.syx');
-const FALLBACK_BANK = path.join(ROOT, 'ABDRD50', 'build_ref_vst', 'out', 'd50-roms', 'FactoryPatches.syx');
+const FALLBACK_BANK = path.join(ROOT, 'ABDRD50', 'Tests', 'fixtures', 'Roland_D50.abdbank');
 
 const ISOLATE_MASKS = {
   full: '',
@@ -32,7 +33,7 @@ const ISOLATE_MASKS = {
 
 function parseArgs(argv) {
   const bank = fs.existsSync(DEFAULT_BANK) ? DEFAULT_BANK : FALLBACK_BANK;
-  const out = { presets: [0], isolate: ['full'], bank, note: 60, vel: 100, dur: 2.2, noteOff: 1.2, outDir: path.join(ROOT, 'ABDRD50', 'build_ref_vst', 'ab_audit') };
+  const out = { presets: [0], isolate: ['full'], bank, note: 60, vel: 100, dur: 2.2, noteOff: 1.2, outDir: path.join(ROOT, 'ABDRD50', 'build-dry', 'ab_audit') };
   for (let i = 0; i < argv.length; ++i) {
     const a = argv[i];
     if (a === '--presets' && argv[i + 1]) out.presets = argv[++i].split(',').map((s) => Number(s.trim())).filter(Number.isInteger);
