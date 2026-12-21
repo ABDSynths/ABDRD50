@@ -74,6 +74,14 @@ export function createD50MenuActionHandler(ctx) {
       void openHardwareMidiModal({ contracts: [rolandD50Contract], locale: getLocale() });
       void hwDiscovery.scan();
     }
+    else if (action === 'sendBulkDump') {
+      bridge.sendD50PatchDumpSysEx?.();
+      void openHardwareMidiModal({ contracts: [rolandD50Contract], locale: getLocale() });
+    }
+    else if (action === 'fetchBulkDump') {
+      hwDiscovery.requestPatchDump?.();
+      void openHardwareMidiModal({ contracts: [rolandD50Contract], locale: getLocale() });
+    }
     else if (action === 'sendD50Dt1') { bridge.sendD50PatchDumpSysEx?.(); tools.openSysExInspector(); }
     else if (action === 'requestD50Rq1') { hwDiscovery.requestPatchDump?.(); tools.openSysExInspector(); }
     else if (action === 'diagnosticProbe') tools.openDiagnosticProbe();
