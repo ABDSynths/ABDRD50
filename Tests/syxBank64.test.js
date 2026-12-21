@@ -69,6 +69,73 @@ describe('ABDRD50 complete 64-patch .syx bank', () => {
     bridge.destroy();
   });
 
+  it('writes UI parameter edits of the active patch into the exported full bank', async () => {
+    window.__ABD_BRIDGE__ = { isNative: true };
+    const customRpc = vi.fn(async () => JSON.stringify({ ok: true }));
+    const bridge = createD50Bridge({ autoStart: false, customRpc });
+    const patches = await bridge.importSyxBuffer(buildBank64());
+    await bridge.loadFactoryPreset(37);
+    const originalHex = bridge.getFactoryPresetMeta()[37].syxHex;
+
+    bridge.setParam('u.p1.tvfCutoff', 88);
+    bridge.setParam('u.p1.tvfResonance', 17);
+    bridge.setParam('totalVolume', 73);
+    bridge.setParam('u.p1.tvfEnv.t0', 42);
+    bridge.setParam('u.lowEqGain', -6);
+    bridge.setParam('splitPoint', 72);
+    bridge.setParam('u.p1.waveform', 0);
+    bridge.setParam('u.p1.enabled', 0);
+
+    const round = parseD50SyxBuffer(bridge.exportBankSyxBytes());
+    expect(round.length).toBe(64);
+    const active = round[37];
+    expect(active.name).toBe('B37 PATCH');
+    expect(active.params['u.p1.tvfCutoff']).toBe(88);
+    expect(active.params['u.p1.tvfResonance']).toBe(17);
+    expect(active.params.totalVolume).toBe(73);
+    expect(active.params['u.p1.tvfEnv.t0']).toBe(42);
+    expect(active.params['u.lowEqGain']).toBe(-6);
+    expect(active.params.splitPoint).toBe(72);
+    expect(active.params['u.p1.waveform']).toBe(0);
+    expect(active.params['u.p1.enabled']).toBe(0);
+    expect(round[0].syxHex).toBe(patches[0].syxHex);
+    expect(round[63].syxHex).toBe(patches[63].syxHex);
+    expect(bridge.getFactoryPresetMeta()[37].syxHex).toBe(originalHex);
+
+    const current = parseD50SyxBuffer(bridge.exportCurrentPatchSyxBytes());
+    expect(current[0].params['u.p1.tvfCutoff']).toBe(88);
+    expect(current[0].params.totalVolume).toBe(73);
+    bridge.destroy();
+  });
+
+  it('round-trips tvfBiasPoint and tvaBiasPoint1 at 127 between state and codec', () => {
+    window.__ABD_BRIDGE__ = { isNative: true };
+    const bridge = createD50Bridge({ autoStart: false, customRpc: vi.fn(async () => JSON.stringify({ ok: true })) });
+    bridge.setParam('u.p1.tvfBiasPoint', 127);
+    bridge.setParam('u.p1.tvaBiasPoint1', 127);
+    bridge.setParam('l.p2.tvfBiasPoint', 127);
+    bridge.setParam('l.p2.tvaBiasPoint1', 127);
+    const exported = parseD50SyxBuffer(bridge.exportCurrentPatchSyxBytes())[0].params;
+    expect(exported['u.p1.tvfBiasPoint']).toBe(127);
+    expect(exported['u.p1.tvaBiasPoint1']).toBe(127);
+    expect(exported['l.p2.tvfBiasPoint']).toBe(127);
+    expect(exported['l.p2.tvaBiasPoint1']).toBe(127);
+
+    bridge.setParam('u.p1.tvfBiasPoint', 200);
+    bridge.setParam('u.p1.tvaBiasPoint1', 200);
+    expect(parseD50SyxBuffer(bridge.exportCurrentPatchSyxBytes())[0].params['u.p1.tvfBiasPoint']).toBe(127);
+    expect(parseD50SyxBuffer(bridge.exportCurrentPatchSyxBytes())[0].params['u.p1.tvaBiasPoint1']).toBe(127);
+
+    const raw = new Uint8Array(448);
+    raw[16] = 200; raw[37] = 200; raw[192 + 16] = 255; raw[192 + 37] = 255;
+    const decoded = parseD50SyxBuffer(raw)[0].params;
+    expect(decoded['u.p1.tvfBiasPoint']).toBe(127);
+    expect(decoded['u.p1.tvaBiasPoint1']).toBe(127);
+    expect(decoded['l.p1.tvfBiasPoint']).toBe(127);
+    expect(decoded['l.p1.tvaBiasPoint1']).toBe(127);
+    bridge.destroy();
+  });
+
   it('downloads the full bank from the export menu action', () => {
     initI18n('es');
     const bankBytes = new Uint8Array(64 * 468);

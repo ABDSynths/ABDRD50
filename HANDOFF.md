@@ -1,4 +1,6 @@
-# HANDOFF — ABDRD50
+# HANDOFF — ABDRD50 (v0.1.1)
+
+> **Auditoría (2026-12-21):** Corregido `aboutDialog.repo`, localización de `Compare A/B`, portada `_covers/Roland_D50.webp` en `WORKING FOLDER`, `.gitignore` (`build_headless/`), `build.bat` completo.
 
 ## 1. Arquitectura Dual-Host Zero-Fork
 - **Motor DSP compartido (`ABDShared`):** `ABDShared/Code/SynthEngines/LinearArithmetic/La50SoundEngine.{h,cpp}` envuelto por `ABDRD50/Source/Plugin/D50PluginAdapter.{h,cpp}` y `D50Plugin{Audio,Bootstrap,State,Rpc}.cpp`.

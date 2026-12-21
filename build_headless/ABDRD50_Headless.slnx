@@ -155,6 +155,7 @@
 		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_Tb303Synth.vcxproj"/>
 		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_TrDrumsSynth.vcxproj"/>
 		<BuildDependency Project="D50AudioThreadSafetyTests.vcxproj"/>
+		<BuildDependency Project="D50Mt32DeferredSysexTests.vcxproj"/>
 		<BuildDependency Project="D50PluginAdapterTests.vcxproj"/>
 		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
 	</Project>
@@ -166,6 +167,12 @@
 		<Build Solution="RelWithDebInfo|*" Project="false"/>
 	</Project>
 	<Project Path="D50AudioThreadSafetyTests.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="82f95325-2409-3cfa-8f4f-379c72697072">
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_LinearArithmetic.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
+		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="D50Mt32DeferredSysexTests.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="ee9b27bc-0b68-3f01-8f14-92c5be00d555">
 		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_LinearArithmetic.vcxproj"/>
 		<BuildDependency Project="ABDShared_build/SynthEngines/ABDShared_StructuredRompler.vcxproj"/>
 		<BuildDependency Project="ABDShared_build/ABDShared_SynthCore.vcxproj"/>

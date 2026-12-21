@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '..');
 const WASM_PATH = path.join(ROOT, 'WebUI', 'src', 'wasm', 'abdrd50_dsp.wasm');
-const BANK_PATH = path.resolve(ROOT, '..', 'ABDMCX0X', 'WebUI', 'dist', 'banks', 'Roland_D50.abdbank');
+const BANK_PATH = path.join(ROOT, 'Tests', 'fixtures', 'Roland_D50.abdbank');
 const BLOCK = 256;
 const BLOCKS = 16;
 const SAMPLE_COUNT = BLOCK * BLOCKS * 2;

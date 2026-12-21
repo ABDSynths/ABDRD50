@@ -86,12 +86,16 @@ if(EXISTS "${D50_ROM_BANK_SIDECAR}")
     endforeach()
 endif()
 
+set(ABDRD50_TEST_BANK_PATH "${D50_ROOT}/Tests/fixtures/Roland_D50.abdbank"
+    CACHE FILEPATH "Local Roland_D50.abdbank fixture for C++ tests; bank checks skip when missing")
+file(TO_CMAKE_PATH "${ABDRD50_TEST_BANK_PATH}" ABDRD50_TEST_BANK_PATH_CMAKE)
+
 add_executable(ABDRD50_DrySmoke
     "${D50_ROOT}/Tests/D50DrySmoke.cpp"
 )
 target_link_libraries(ABDRD50_DrySmoke PRIVATE abdrd50_engine)
 target_compile_definitions(ABDRD50_DrySmoke PRIVATE
-    ABDRD50_TEST_BANK_PATH="${D50_ROM_BANK_SIDECAR}"
+    ABDRD50_TEST_BANK_PATH="${ABDRD50_TEST_BANK_PATH_CMAKE}"
 )
 if(MSVC)
     target_compile_options(ABDRD50_DrySmoke PRIVATE /W4 /wd4324 /permissive- /Zc:__cplusplus /Zc:inline)

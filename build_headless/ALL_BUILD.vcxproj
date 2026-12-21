@@ -286,6 +286,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <Project>{82F95325-2409-3CFA-8F4F-379C72697072}</Project>
       <Name>D50AudioThreadSafetyTests</Name>
     </ProjectReference>
+    <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50Mt32DeferredSysexTests.vcxproj">
+      <Project>{EE9B27BC-0B68-3F01-8F14-92C5BE00D555}</Project>
+      <Name>D50Mt32DeferredSysexTests</Name>
+    </ProjectReference>
     <ProjectReference Include="D:\desarrollos\ABDSynths\ABDRD50\build_headless\D50PluginAdapterTests.vcxproj">
       <Project>{811B604C-3AE7-3780-B2E5-6801ABC322B4}</Project>
       <Name>D50PluginAdapterTests</Name>

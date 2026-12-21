@@ -32,6 +32,10 @@ ABDRD50_Headless_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 ABDRD50_Headless_SOURCE_DIR:STATIC=D:/desarrollos/ABDSynths/ABDRD50
 
+//Local Roland_D50.abdbank fixture for C++ tests; bank checks skip
+// when missing
+ABDRD50_TEST_BANK_PATH:FILEPATH=D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank
+
 //Build Akai S2000 delay standalone tests
 ABDSHARED_BUILD_AKAI_S2000_TESTS:BOOL=OFF
 

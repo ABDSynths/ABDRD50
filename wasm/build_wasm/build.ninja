@@ -167,7 +167,7 @@ build CMakeFiles/abdrd50_dsp.dir/D_/desarrollos/ABDSynths/ABDShared/Code/PluginW
 build abdrd50_dsp.js: CXX_EXECUTABLE_LINKER__abdrd50_dsp_Release CMakeFiles/abdrd50_dsp.dir/D_/desarrollos/ABDSynths/ABDShared/Code/PluginWrapper/WasmPluginBridge.cpp.o | libabdrd50_engine.a ABDShared_build/SynthEngines/libABDShared_LinearArithmetic.a ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a ABDShared_build/libABDShared_SynthCore.a || ABDShared_build/SynthEngines/libABDShared_LinearArithmetic.a ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a ABDShared_build/libABDShared_SynthCore.a libabdrd50_engine.a
   CONFIG = Release
   FLAGS = -O2 -DNDEBUG
-  LINK_FLAGS = -s WASM=1 -s MALLOC=emmalloc -s ALLOW_MEMORY_GROWTH=1 -s INITIAL_MEMORY=33554432 -s FILESYSTEM=0 -s EXPORTED_RUNTIME_METHODS=['ccall','cwrap','getValue','setValue','HEAPF32','HEAPU8'] -s EXPORTED_FUNCTIONS=['_abd_wasm_create','_abd_wasm_destroy','_abd_wasm_prepare','_abd_wasm_reset','_abd_wasm_process','_abd_wasm_note_on','_abd_wasm_note_off','_abd_wasm_all_notes_off','_abd_wasm_param_count','_abd_wasm_set_param','_abd_wasm_get_param','_abd_wasm_handle_raw_midi','_abd_wasm_get_state_json','_abd_wasm_get_telemetry_json','_abd_wasm_set_state_json','_abd_wasm_mount_bank','_malloc','_free'] -O2
+  LINK_FLAGS = -s WASM=1 -s MALLOC=emmalloc -s ALLOW_MEMORY_GROWTH=1 -s INITIAL_MEMORY=33554432 -s FILESYSTEM=0 -s EXPORTED_RUNTIME_METHODS=['ccall','cwrap','getValue','setValue','HEAPF32','HEAPU8'] -s EXPORTED_FUNCTIONS=['_abd_wasm_create','_abd_wasm_destroy','_abd_wasm_prepare','_abd_wasm_reset','_abd_wasm_process','_abd_wasm_note_on','_abd_wasm_note_off','_abd_wasm_all_notes_off','_abd_wasm_param_count','_abd_wasm_set_param','_abd_wasm_set_param_by_key','_abd_wasm_get_param','_abd_wasm_handle_raw_midi','_abd_wasm_get_state_json','_abd_wasm_get_telemetry_json','_abd_wasm_set_state_json','_abd_wasm_mount_bank','_malloc','_free'] -O2
   LINK_LIBRARIES = libabdrd50_engine.a  ABDShared_build/SynthEngines/libABDShared_LinearArithmetic.a  ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a  ABDShared_build/libABDShared_SynthCore.a
   OBJECT_DIR = CMakeFiles\abdrd50_dsp.dir
   POST_BUILD = cd .
@@ -2871,6 +2871,15 @@ build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/Mikro
   OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius
   TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
 
+build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceFilterSetup.cpp.o: CXX_COMPILER__ABDShared_MikroViusSynth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius/MikroViusVoiceFilterSetup.cpp || cmake_object_order_depends_target_ABDShared_MikroViusSynth
+  CONFIG = Release
+  DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius\MikroViusVoiceFilterSetup.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code
+  OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
+  OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius
+  TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
+
 build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFx.cpp.o: CXX_COMPILER__ABDShared_MikroViusSynth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius/MikroViusFx.cpp || cmake_object_order_depends_target_ABDShared_MikroViusSynth
   CONFIG = Release
   DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius\MikroViusFx.cpp.o.d
@@ -2880,9 +2889,27 @@ build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/Mikro
   OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius
   TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
 
+build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxLifecycle.cpp.o: CXX_COMPILER__ABDShared_MikroViusSynth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius/MikroViusFxLifecycle.cpp || cmake_object_order_depends_target_ABDShared_MikroViusSynth
+  CONFIG = Release
+  DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius\MikroViusFxLifecycle.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code
+  OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
+  OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius
+  TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
+
 build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxSpace.cpp.o: CXX_COMPILER__ABDShared_MikroViusSynth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius/MikroViusFxSpace.cpp || cmake_object_order_depends_target_ABDShared_MikroViusSynth
   CONFIG = Release
   DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius\MikroViusFxSpace.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code
+  OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
+  OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius
+  TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
+
+build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxPhaser.cpp.o: CXX_COMPILER__ABDShared_MikroViusSynth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius/MikroViusFxPhaser.cpp || cmake_object_order_depends_target_ABDShared_MikroViusSynth
+  CONFIG = Release
+  DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir\MikroVius\MikroViusFxPhaser.cpp.o.d
   FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
   INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/MikroVius -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code
   OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
@@ -2933,7 +2960,7 @@ build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/Mikro
 #############################################
 # Link the static library ABDShared_build\SynthEngines\libABDShared_MikroViusSynth.a
 
-build ABDShared_build/SynthEngines/libABDShared_MikroViusSynth.a: CXX_STATIC_LIBRARY_LINKER__ABDShared_MikroViusSynth_Release ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusPatch.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFactoryPresets.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusPatchJson.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusSysEx.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusTables.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusTablesWaves.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoice.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceMod.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceRender.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceRenderSetup.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFx.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxSpace.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusReverb.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusCore.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusCoreNotes.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusSoundEngine.cpp.o || ABDShared_build/libABDShared_SynthCore.a
+build ABDShared_build/SynthEngines/libABDShared_MikroViusSynth.a: CXX_STATIC_LIBRARY_LINKER__ABDShared_MikroViusSynth_Release ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusPatch.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFactoryPresets.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusPatchJson.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusSysEx.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusTables.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusTablesWaves.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoice.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceMod.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceRender.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceRenderSetup.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusVoiceFilterSetup.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFx.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxLifecycle.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxSpace.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusFxPhaser.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusReverb.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusCore.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusCoreNotes.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_MikroViusSynth.dir/MikroVius/MikroViusSoundEngine.cpp.o || ABDShared_build/libABDShared_SynthCore.a
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O2 -DNDEBUG
   OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_MikroViusSynth.dir
@@ -3069,6 +3096,15 @@ build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc3
   OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303
   TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
 
+build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineBankPresets.cpp.o: CXX_COMPILER__ABDShared_Mc303Synth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303/Mc303SoundEngineBankPresets.cpp || cmake_object_order_depends_target_ABDShared_Mc303Synth
+  CONFIG = Release
+  DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303\Mc303SoundEngineBankPresets.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303 -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/StructuredRompler
+  OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
+  OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303
+  TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
+
 build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineParams.cpp.o: CXX_COMPILER__ABDShared_Mc303Synth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303/Mc303SoundEngineParams.cpp || cmake_object_order_depends_target_ABDShared_Mc303Synth
   CONFIG = Release
   DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303\Mc303SoundEngineParams.cpp.o.d
@@ -3087,6 +3123,24 @@ build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc3
   OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303
   TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
 
+build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineState.cpp.o: CXX_COMPILER__ABDShared_Mc303Synth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303/Mc303SoundEngineState.cpp || cmake_object_order_depends_target_ABDShared_Mc303Synth
+  CONFIG = Release
+  DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303\Mc303SoundEngineState.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303 -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/StructuredRompler
+  OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
+  OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303
+  TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
+
+build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineVoices.cpp.o: CXX_COMPILER__ABDShared_Mc303Synth_unscanned_Release D$:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303/Mc303SoundEngineVoices.cpp || cmake_object_order_depends_target_ABDShared_Mc303Synth
+  CONFIG = Release
+  DEP_FILE = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303\Mc303SoundEngineVoices.cpp.o.d
+  FLAGS = -O2 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/Mc303 -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/.. -ID:/desarrollos/ABDSynths/ABDShared/Code -ID:/desarrollos/ABDSynths/ABDShared/Code/SynthEngines/StructuredRompler
+  OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
+  OBJECT_FILE_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir\Mc303
+  TARGET_SUPPORT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir
+
 
 # =============================================================================
 # Link build statements for STATIC_LIBRARY target ABDShared_Mc303Synth
@@ -3095,7 +3149,7 @@ build ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc3
 #############################################
 # Link the static library ABDShared_build\SynthEngines\libABDShared_Mc303Synth.a
 
-build ABDShared_build/SynthEngines/libABDShared_Mc303Synth.a: CXX_STATIC_LIBRARY_LINKER__ABDShared_Mc303Synth_Release ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngine.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineParams.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineRender.cpp.o || ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a ABDShared_build/libABDShared_SynthCore.a
+build ABDShared_build/SynthEngines/libABDShared_Mc303Synth.a: CXX_STATIC_LIBRARY_LINKER__ABDShared_Mc303Synth_Release ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngine.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineBankPresets.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineParams.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineRender.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineState.cpp.o ABDShared_build/SynthEngines/CMakeFiles/ABDShared_Mc303Synth.dir/Mc303/Mc303SoundEngineVoices.cpp.o || ABDShared_build/SynthEngines/libABDShared_StructuredRompler.a ABDShared_build/libABDShared_SynthCore.a
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O2 -DNDEBUG
   OBJECT_DIR = ABDShared_build\SynthEngines\CMakeFiles\ABDShared_Mc303Synth.dir

@@ -1,5 +1,10 @@
 # Changelog — ABDRD50
 
+## [0.1.1] — 2026-12-21
+
+### Fixed
+- **Audit Remediation & Packaging**: Corrected `aboutDialog.repo` (`ajabadia/ABDRD50`), localized `Compare A/B` button across `setLocaleAll()`, seeded `_covers/Roland_D50.webp` in `WORKING FOLDER`, ignored `build_headless/` in `.gitignore`, and verified `pnpm test` (`59/59`) + full `build.bat`.
+
 ## [0.1.0] — 2026-12-20
 
 ### Added

@@ -4,10 +4,19 @@
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngine.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineBankPresets.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineParams.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineRender.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineState.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineVoices.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

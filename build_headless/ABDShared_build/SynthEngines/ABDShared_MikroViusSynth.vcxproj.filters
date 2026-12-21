@@ -31,10 +31,19 @@
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusVoiceRenderSetup.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusVoiceFilterSetup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFx.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFxLifecycle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFxSpace.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFxPhaser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusReverb.cpp">

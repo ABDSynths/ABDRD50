@@ -1,3 +1,5 @@
+import { encodeUtf8, decodeUtf8 } from './utf8.js';
+
 const MIDI_BUF_BYTES = 1024;
 const JSON_BUF_BYTES = 16384;
 
@@ -36,13 +38,13 @@ class D50WorkletProcessor extends AudioWorkletProcessor {
     if (this.HEAPU8.buffer !== this.wasm.memory.buffer) this._syncViews();
     let end = ptr;
     while (end < this.HEAPU8.length && this.HEAPU8[end] !== 0) ++end;
-    return new TextDecoder().decode(this.HEAPU8.subarray(ptr, end));
+    return decodeUtf8(this.HEAPU8.subarray(ptr, end));
   }
 
   _writeText(ptr, maxBytes, txt) {
     if (!ptr) return 0;
     if (this.HEAPU8.buffer !== this.wasm.memory.buffer) this._syncViews();
-    const bytes = new TextEncoder().encode(String(txt || ''));
+    const bytes = encodeUtf8(txt);
     let len = Math.min(Math.max(0, maxBytes - 1), bytes.length);
     while (len > 0 && (bytes[len] & 0xc0) === 0x80) --len;
     this.HEAPU8.set(bytes.subarray(0, len), ptr);
@@ -121,7 +123,7 @@ class D50WorkletProcessor extends AudioWorkletProcessor {
       this.port.postMessage({ type: 'STATE_JSON', stateJson });
     } else if (d.type === 'SET_STATE_JSON') {
       const txt = String(d.stateJson || '');
-      const byteLen = new TextEncoder().encode(txt).length;
+      const byteLen = encodeUtf8(txt).length;
       const ptr = byteLen + 1 > JSON_BUF_BYTES ? w.malloc(byteLen + 1) : this.jsonPtr;
       if (ptr) {
         w.abd_wasm_set_state_json(this.handle, this._writeText(ptr, ptr === this.jsonPtr ? JSON_BUF_BYTES : byteLen + 1, txt));

@@ -11912,3 +11912,72 @@ events:
         - "/"
       CMAKE_FIND_ROOT_PATH: "D:/desarrollos/emsdk/upstream/emscripten/cache/sysroot"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/desarrollos/cmake/share/cmake-4.4/Modules/Platform/Emscripten.cmake:6 (find_file)"
+      - "D:/desarrollos/cmake/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake:32 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "_EMSCRIPTEN_PLATFORM_MODULE"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "Platform/Emscripten.cmake"
+    candidate_directories:
+      - "D:/desarrollos/emsdk/upstream/emscripten/cmake/Modules/"
+    found: "D:/desarrollos/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+    search_context:
+      ENV{PATH}:
+        - "D:\\desarrollos\\emsdk"
+        - "D:\\desarrollos\\emsdk\\upstream\\emscripten"
+        - "C:/Users/ajaba/.gemini/antigravity/bin"
+        - "C:\\Users\\ajaba\\AppData\\Roaming\\Antigravity\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin"
+        - "C:\\Python314\\Scripts\\"
+        - "C:\\Python314\\"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\ProgramData\\chocolatey\\bin"
+        - "D:\\desarrollos\\cmake\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\GitHub CLI\\"
+        - "C:\\Users\\ajaba\\AppData\\Local\\nvm"
+        - "C:\\nvm4w\\nodejs"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Users\\ajaba\\.cargo\\bin"
+        - "C:\\Users\\ajaba\\AppData\\Local\\qwen-code\\bin"
+        - "C:\\Users\\ajaba\\nodejs-24.22.1\\node-v24.22.1-win-x64"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Users\\ajaba\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\ajaba\\AppData\\Local\\Programs\\Ollama"
+        - "C:\\Users\\ajaba\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\Users\\ajaba\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\tools\\jadx-1.5.6\\bin"
+        - "D:\\Android\\Sdk\\cmdline-tools\\latest\\bin"
+        - "D:\\Android\\Sdk\\platform-tools"
+        - "C:\\Users\\ajaba\\AppData\\Roaming\\npm"
+        - "C:\\Users\\ajaba\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\ajaba\\.dotnet\\tools"
+        - "C:\\Users\\ajaba\\AppData\\Local\\Python\\bin"
+      CMAKE_INSTALL_PREFIX: "D:/desarrollos/emsdk/upstream/emscripten/cache/sysroot"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/"
+      CMAKE_FIND_ROOT_PATH: "D:/desarrollos/emsdk/upstream/emscripten/cache/sysroot"
+...

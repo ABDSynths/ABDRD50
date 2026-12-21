@@ -33,6 +33,8 @@ int main()
     const std::string bankPath = ABDRD50_TEST_BANK_PATH;
     if (std::filesystem::exists(bankPath))
         (void)plugin.mountBankFromFile(bankPath);
+    else
+        std::printf("[SKIP] Roland_D50.abdbank fixture not found at %s; parity run without bank\n", bankPath.c_str());
 
     const std::uint8_t programChange[2] = { 0xC0u, 0u };
     plugin.handleRawMidi(programChange, 2u);

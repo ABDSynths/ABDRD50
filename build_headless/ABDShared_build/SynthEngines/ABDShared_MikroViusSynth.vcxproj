@@ -326,8 +326,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusVoiceMod.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusVoiceRender.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusVoiceRenderSetup.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusVoiceFilterSetup.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFx.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFxLifecycle.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFxSpace.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusFxPhaser.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusReverb.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusCore.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\MikroVius\MikroViusCoreNotes.cpp" />

@@ -8,13 +8,16 @@ import {
   createKitStatusPill,
   createMidiActivityLed,
 } from '@abdsynths/shared/components';
-import { t } from '../i18n/index.js';
+import { EN, ES, t } from '../i18n/index.js';
+
+const readKey = (dict, key) => key.split('.').reduce((cur, part) => cur?.[part], dict);
 
 export function buildD50NavMenus({ bulkEnabled = false } = {}) {
-  const pair = (key) => ({ label: t(key), labelEs: t(key) });
+  const pair = (key) => ({ label: t(key), labelEs: readKey(ES, key), labelEn: readKey(EN, key) });
+  const menuNames = (key) => ({ name: t(key), nameEs: readKey(ES, key), nameEn: readKey(EN, key) });
   return [
     {
-      name: t('navbar.menuFile'), nameEs: t('navbar.menuFile'),
+      ...menuNames('navbar.menuFile'),
       items: [
         { ...pair('navbar.initPatch'), action: 'initPatch', shortcut: 'Ctrl+N' },
         {
@@ -36,7 +39,7 @@ export function buildD50NavMenus({ bulkEnabled = false } = {}) {
       ],
     },
     {
-      name: t('navbar.menuEdit'), nameEs: t('navbar.menuEdit'),
+      ...menuNames('navbar.menuEdit'),
       items: [
         { ...pair('navbar.undo'), action: 'undo', shortcut: 'Ctrl+Z' },
         { ...pair('navbar.redo'), action: 'redo', shortcut: 'Ctrl+Y' },
@@ -49,7 +52,7 @@ export function buildD50NavMenus({ bulkEnabled = false } = {}) {
       ],
     },
     {
-      name: t('navbar.menuTools'), nameEs: t('navbar.menuTools'),
+      ...menuNames('navbar.menuTools'),
       items: [
         buildStandardHardwareSubmenu({
           deviceLabel: 'D-50',
@@ -76,7 +79,7 @@ export function buildD50NavMenus({ bulkEnabled = false } = {}) {
       ],
     },
     buildStandardViewMenu({ toggleKeyboard: true }),
-    buildStandardHelpMenu({ aboutLabel: t('navbar.aboutTitle'), aboutLabelEs: t('navbar.aboutTitle') }),
+    buildStandardHelpMenu({ aboutLabel: readKey(EN, 'navbar.aboutTitle'), aboutLabelEs: readKey(ES, 'navbar.aboutTitle') }),
   ];
 }
 

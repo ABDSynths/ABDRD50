@@ -1,4 +1,5 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { decodeUtf8, encodeUtf8 } from '../WebUI/src/wasm/utf8.js';
 
 let Processor = null;
 
@@ -69,6 +70,49 @@ describe('D50 Worklet', () => {
 
     p._writeText(160, 3, 'Añ');
     expect(p._readCStr(160)).toBe('A');
+  });
+
+  it('works without TextEncoder and TextDecoder in AudioWorkletGlobalScope', () => {
+    const buffer = new ArrayBuffer(512);
+    const { p } = makeProcessor(buffer);
+    p.jsonPtr = 128;
+    let capturedState = null;
+    p.wasm.abd_wasm_set_state_json = (_h, ptr) => { capturedState = p._readCStr(ptr); };
+    const savedEncoder = globalThis.TextEncoder;
+    const savedDecoder = globalThis.TextDecoder;
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    globalThis.TextEncoder = undefined;
+    globalThis.TextDecoder = undefined;
+    try {
+      expect(() => p._writeText(8, 128, 'D-50 — ñ')).not.toThrow();
+      expect(p._readCStr(8)).toBe('D-50 — ñ');
+      const json = '{"presetName":"Órgano — ñ"}';
+      expect(() => p.handleMessage({ type: 'SET_STATE_JSON', stateJson: json })).not.toThrow();
+      expect(capturedState).toBe(json);
+      new Uint8Array(buffer).set(encodeUtf8(json), 16);
+      p.wasm.abd_wasm_get_state_json = () => 16;
+      expect(() => p.handleMessage({ type: 'GET_STATE_JSON' })).not.toThrow();
+      expect(p.port.messages.at(-1)).toEqual({ type: 'STATE_JSON', stateJson: json });
+    } finally {
+      globalThis.TextEncoder = savedEncoder;
+      globalThis.TextDecoder = savedDecoder;
+      errorSpy.mockRestore();
+    }
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('rejects invalid UTF-8 and lone surrogates with U+FFFD', () => {
+    expect(Array.from(encodeUtf8('\ud800'))).toEqual([0xef, 0xbf, 0xbd]);
+    expect(Array.from(encodeUtf8('a\udc00b'))).toEqual([0x61, 0xef, 0xbf, 0xbd, 0x62]);
+    expect(Array.from(encodeUtf8('Árbol — 😀'))).toEqual(Array.from(new TextEncoder().encode('Árbol — 😀')));
+    expect(decodeUtf8(new TextEncoder().encode('Árbol — 😀'))).toBe('Árbol — 😀');
+    expect(decodeUtf8(new Uint8Array([0x80]))).toBe('\ufffd');
+    expect(decodeUtf8(new Uint8Array([0xc3]))).toBe('\ufffd');
+    expect(decodeUtf8(new Uint8Array([0xc3, 0x28]))).toBe('\ufffd(');
+    expect(decodeUtf8(new Uint8Array([0xc0, 0xaf]))).toBe('\ufffd');
+    expect(decodeUtf8(new Uint8Array([0xe2, 0x82]))).toBe('\ufffd');
+    expect(decodeUtf8(new Uint8Array([0xed, 0xa0, 0x80]))).toBe('\ufffd');
+    expect(decodeUtf8(new Uint8Array([0xf4, 0x90, 0x80, 0x80]))).toBe('\ufffd');
   });
 
   it('preserves UTF-8 in STATE_JSON messages from WASM', () => {

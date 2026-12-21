@@ -1,5 +1,6 @@
 D:/desarrollos/ABDSynths/ABDRD50/build_headless/CMakeFiles/D50PluginAdapterTests.dir
 D:/desarrollos/ABDSynths/ABDRD50/build_headless/CMakeFiles/D50AudioThreadSafetyTests.dir
+D:/desarrollos/ABDSynths/ABDRD50/build_headless/CMakeFiles/D50Mt32DeferredSysexTests.dir
 D:/desarrollos/ABDSynths/ABDRD50/build_headless/CMakeFiles/ABDRD50_DrySmoke.dir
 D:/desarrollos/ABDSynths/ABDRD50/build_headless/CMakeFiles/ABDRD50_NativeParity.dir
 D:/desarrollos/ABDSynths/ABDRD50/build_headless/CMakeFiles/RUN_TESTS.dir

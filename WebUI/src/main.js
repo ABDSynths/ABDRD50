@@ -85,6 +85,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
   function setLocaleAll(nextLoc) {
     locale = initI18n(nextLoc);
     hud.setLocale(locale); panel?.setLocale(locale); topLcd?.setLocale(locale); blockDrawer.setLocale(locale); kbd?.setLocale?.(locale); toolsModals.setLocale?.(locale); fxRack.setLocale?.(locale);
+    if (compareBtn) compareBtn.textContent = t('navbar.compare');
     if (shell?.navBar) {
       shell.navBar.setLocale(locale); setNavMenus();
       shell.navBar.setActiveValues?.({ ...(shell.navBar.options.activeValues || {}), setThemeFamily: activeFamily, switchLocale: locale });
@@ -107,7 +108,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
       brand: BRAND, brandPosition: 'tabs',
       locale, menus: buildD50NavMenus(), rightSlot: hud.el, enableGlobalShortcuts: true,
       activeValues: { setThemeFamily: activeFamily, switchLocale: locale },
-      aboutDialog: { appName: t('navbar.aboutTitle'), subtitle: t('navbar.aboutSubtitle'), version: '0.1.0', repo: 'ajabadia/ABDD50', imageSrc: './assets/models/roland-d50.webp' },
+      aboutDialog: { appName: t('navbar.aboutTitle'), subtitle: t('navbar.aboutSubtitle'), version: '0.1.0', repo: 'ajabadia/ABDRD50', imageSrc: './assets/models/roland-d50.webp' },
       onAction: handleMenuAction,
     },
     onThemeChange: (id, pol) => { document.body?.setAttribute('data-theme', id); hud.setPolarity(pol); },
@@ -123,7 +124,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
   });
   compareBtn = document.createElement('button');
   compareBtn.type = 'button'; compareBtn.className = 'abd-engine-btn'; compareBtn.dataset.el = 'compare-btn';
-  compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = 'Compare';
+  compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = t('navbar.compare');
   compareBtn.addEventListener('click', () => compareCtrl.toggle(compareBtn));
   topLcd?.mountTelemetry({ gateEl: panel?.gatePill?.pillEl, compareBtn });
   const te = panel?.el?.querySelector('[role="tablist"]');

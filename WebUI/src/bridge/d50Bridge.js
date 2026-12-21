@@ -1,6 +1,5 @@
 import { createWebViewBridgeClient, detectHostKind } from '@abdsynths/shared/utils/WebViewBridgeClient.js';
 import { BaseWasmAudioBridge } from '@abdsynths/shared/utils/wasm/BaseWasmAudioBridge.js';
-import { createGestureTracker } from '@abdsynths/shared/components';
 import {
   LA50_PARAM_SPECS,
   encodeD50HexToDt1Syx,
@@ -11,6 +10,7 @@ import { encodeD50NameDt1Frame, encodeD50ParamMidiMessages, getD50ParamIndex } f
 import { createD50BridgeState } from './d50BridgeState.js';
 import { createBankMountHelper, createD50MidiRouter, encodeD50BankSyx } from './d50BridgeMidi.js';
 import { createNativeMidiInput } from './d50BridgeNativeMidi.js';
+import { buildD50PatchFromState } from './d50PatchState.js';
 
 export function createD50Bridge(options = {}) {
   const win = typeof window !== 'undefined' ? window : null;
@@ -47,11 +47,6 @@ export function createD50Bridge(options = {}) {
     if (isNative) await rpc('loadSysexHex', { syxHex: hex });
     else if (wasmBridge && hex) { const dt1 = encodeD50HexToDt1Syx(hex, router.getHardwareDeviceId()); if (dt1.length) wasmBridge.post({ type: 'RAW_MIDI', bytes: Array.from(dt1) }); }
   }
-  const gestures = createGestureTracker({
-    beginGesture: (k) => { if (isNative) client.beginGesture?.(k); },
-    endGesture: (k) => { if (isNative) client.endGesture?.(k); },
-  }, { win });
-
   const applyParamLocal = (key, value) => {
     const num = Number(value);
     if (!Number.isFinite(num)) return;
@@ -102,7 +97,7 @@ export function createD50Bridge(options = {}) {
   };
 
   const destroy = () => {
-    gestures.destroy?.(); nativeMidi?.destroy(); st.stop(); wasmBridge?.destroy?.();
+    client.dispose?.(); nativeMidi?.destroy(); st.stop(); wasmBridge?.destroy?.();
     stateCbs.clear(); presetsCbs.clear(); telCbs.clear(); audioCbs.clear(); midiCbs.clear(); sysexCbs.clear();
   };
   return {
@@ -110,9 +105,9 @@ export function createD50Bridge(options = {}) {
     getState: () => ({ ...st.state, presetIndex: st.getPresetIndex(), presetName: st.getPresetName(), syxHex: st.getSyxHex() }),
     getParam: (k) => st.state[k],
     setParam: applyParamLocal,
-    beginGesture: (k) => gestures.beginGesture(k),
-    endGesture: (k) => gestures.endGesture(k),
-    endAllGestures: () => gestures.endAllGestures(),
+    beginGesture: (k) => client.beginGesture(k),
+    endGesture: (k) => client.endGesture(k),
+    endAllGestures: () => client.endAllGestures(),
     setChordConfig: (cfg = {}) => {
       chordCfg.enabled = Boolean(cfg.enabled);
       chordCfg.intervals = Array.isArray(cfg.intervals) && cfg.intervals.length ? cfg.intervals.slice() : [0];
@@ -159,11 +154,11 @@ export function createD50Bridge(options = {}) {
       if (first?.syxHex) { st.setSyxHex(first.syxHex); st.setPresetName(first.name); Object.assign(st.state, unpackLa50SyxHexToFlatParams(first.syxHex)); await loadPatchHex(first.syxHex); st.emitState(); }
       return patches;
     },
-    exportCurrentPatchSyxBytes: () => encodeD50HexToDt1Syx(st.getSyxHex(), router.getHardwareDeviceId()),
+    exportCurrentPatchSyxBytes: () => encodeD50HexToDt1Syx(buildD50PatchFromState(st.state, st.getSyxHex()).syxHex, router.getHardwareDeviceId()),
     exportBankSyxBytes: () => {
       const bank = st.getBankPatches?.();
-      if (bank?.length > 1) return encodeD50BankSyx(bank.map((p, i) => (i === st.getPresetIndex() && st.getSyxHex() ? { ...p, syxHex: st.getSyxHex() } : p)), router.getHardwareDeviceId());
-      return encodeD50HexToDt1Syx(st.getSyxHex(), router.getHardwareDeviceId());
+      if (bank?.length > 1) return encodeD50BankSyx(bank.map((p, i) => (i === st.getPresetIndex() ? { ...p, ...buildD50PatchFromState(st.state, st.getSyxHex() || p.syxHex) } : p)), router.getHardwareDeviceId());
+      return encodeD50HexToDt1Syx(buildD50PatchFromState(st.state, st.getSyxHex()).syxHex, router.getHardwareDeviceId());
     },
     setPatchOrToneName: (target, text) => {
       const clean = String(text ?? '').slice(0, target === 'patch' ? 18 : 10);

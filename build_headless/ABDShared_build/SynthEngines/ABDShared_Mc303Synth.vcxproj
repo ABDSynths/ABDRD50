@@ -317,8 +317,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngine.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineBankPresets.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineParams.cpp" />
     <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineRender.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineState.cpp" />
+    <ClCompile Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngineVoices.cpp" />
     <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303Types.h" />
     <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303Voice.h" />
     <ClInclude Include="D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\Mc303\Mc303SoundEngine.h" />

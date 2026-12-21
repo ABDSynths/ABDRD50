@@ -20,6 +20,10 @@ set(ABDSHARED_BUILD_PLUGINWRAPPER OFF CACHE BOOL "" FORCE)
 add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
 include("${CMAKE_CURRENT_LIST_DIR}/DspSources.cmake")
 
+set(ABDRD50_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/Tests/fixtures/Roland_D50.abdbank"
+    CACHE FILEPATH "Local Roland_D50.abdbank fixture for C++ tests; bank checks skip when missing")
+file(TO_CMAKE_PATH "${ABDRD50_TEST_BANK_PATH}" ABDRD50_TEST_BANK_PATH_CMAKE)
+
 function(abdrd50_add_test target)
     add_executable(${target} ${ARGN} ${ABDRD50_ADAPTER_SOURCES})
     target_include_directories(${target} PRIVATE
@@ -28,7 +32,7 @@ function(abdrd50_add_test target)
         "${ABDSHARED_CODE_DIR}/../SDKs/choc"
     )
     target_compile_definitions(${target} PRIVATE
-        ABDRD50_TEST_BANK_PATH="${CMAKE_CURRENT_LIST_DIR}/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank"
+        ABDRD50_TEST_BANK_PATH="${ABDRD50_TEST_BANK_PATH_CMAKE}"
     )
     target_link_libraries(${target} PRIVATE
         ABDShared::LinearArithmetic
@@ -45,5 +49,6 @@ endfunction()
 
 abdrd50_add_test(D50PluginAdapterTests Tests/D50PluginAdapterTests.cpp)
 abdrd50_add_test(D50AudioThreadSafetyTests Tests/D50AudioThreadSafetyTests.cpp)
+abdrd50_add_test(D50Mt32DeferredSysexTests Tests/D50Mt32DeferredSysexTests.cpp)
 abdrd50_add_test(ABDRD50_DrySmoke Tests/D50DrySmoke.cpp)
 abdrd50_add_test(ABDRD50_NativeParity Tests/D50NativeParity.cpp)

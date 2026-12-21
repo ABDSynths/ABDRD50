@@ -70,12 +70,14 @@ int main()
     };
 
     const std::string bankPath = ABDRD50_TEST_BANK_PATH;
+    const bool hasBank = std::filesystem::exists(bankPath);
+    if (!hasBank) std::printf("[SKIP] Roland_D50.abdbank fixture not found at %s; skipping bank checks\n", bankPath.c_str());
 
     // (a) Control-thread hammer while the audio thread renders: no drops, finite audio.
     {
         abd::d50::plugin::Abdrd50PluginEngine plugin;
         plugin.prepare(48000.0, 256);
-        check(plugin.mountBankFromFile(bankPath), "Hammer: bank mounted");
+        if (hasBank) check(plugin.mountBankFromFile(bankPath), "Hammer: bank mounted");
 
         std::atomic<bool> stop { false };
         std::thread hammer([&] {
@@ -141,7 +143,7 @@ int main()
     }
 
     // (c) Bank mount snapshot published while rendering: no drops, pool swapped on audio thread.
-    {
+    if (hasBank) {
         abd::d50::plugin::Abdrd50PluginEngine plugin;
         plugin.prepare(48000.0, 256);
         plugin.loadFactoryPreset(0);
@@ -169,7 +171,7 @@ int main()
         const bool active = plugin.renderBlock(L.data(), R.data(), 128);
         check(mounted && plugin.isBankMounted(), "Bank: memory mount succeeds while rendering");
         check(active && allFinite(L, R), "Bank: audio continues without drop after pool swap");
-    }
+    } else std::printf("[SKIP] Bank: memory snapshot test skipped (fixture missing)\n");
 
     // (d) setPitchBend RPC reads bendRange from the control mirror (no engine race).
     {

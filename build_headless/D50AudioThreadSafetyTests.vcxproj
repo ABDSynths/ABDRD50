@@ -105,12 +105,12 @@
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank";CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank";CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank\";CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank\";CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDRD50\Source;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code\..\SDKs\choc;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
@@ -159,14 +159,14 @@
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank";CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank";CMAKE_INTDIR="Release"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank\";CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank\";CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDRD50\Source;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code\..\SDKs\choc;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
@@ -215,14 +215,14 @@
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank";CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank";CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank\";CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank\";CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDRD50\Source;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code\..\SDKs\choc;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
@@ -272,12 +272,12 @@
       <SupportJustMyCode></SupportJustMyCode>
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank";CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH="D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank";CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank\";CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;ABDRD50_TEST_BANK_PATH=\"D:/desarrollos/ABDSynths/ABDRD50/Tests/fixtures/Roland_D50.abdbank\";CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>D:\desarrollos\ABDSynths\ABDRD50\Source;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code;D:\desarrollos\ABDSynths\ABDRD50\..\ABDShared\Code\..\SDKs\choc;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\..;D:\desarrollos\ABDSynths\ABDShared\Code;D:\desarrollos\ABDSynths\ABDShared\Code\SynthEngines\StructuredRompler;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
