@@ -96,6 +96,14 @@ int main()
 
     const std::string presetsJson = plugin.handleCustomBridgeCall("getFactoryPresets", "{}");
     check(presetsJson.find("Fantasia") != std::string::npos, "RPC getFactoryPresets returns Fantasia");
+    const std::string rpcBank = plugin.handleCustomBridgeCall("getBankStatus", "");
+    const std::string rpcTelemetry = plugin.handleCustomBridgeCall("getTelemetryJson", "");
+    const std::string rpcState = plugin.handleCustomBridgeCall("getStateJson", "");
+    const std::string rpcUnknown = plugin.handleCustomBridgeCall("noSuchMethod", "");
+    check(rpcBank.find("\"presetCount\":") != std::string::npos, "RPC getBankStatus reports presetCount");
+    check(rpcTelemetry.find("\"peakL\"") != std::string::npos, "RPC getTelemetryJson returns telemetry");
+    check(!rpcState.empty() && rpcState.front() == '{', "RPC getStateJson returns JSON state");
+    check(rpcUnknown.find("unknown_method") != std::string::npos, "RPC unknown method reports unknown_method");
 
     // Verify MidiChaseDelay produces delayed echo audio after noteOff
     plugin.allNotesOff();
