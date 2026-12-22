@@ -1,6 +1,7 @@
 {
   "name": "abdrd50",
   "version": "0.1.0",
+  "private": true,
   "description": "ABDRD50 — Roland D-50 / D-550 Linear Arithmetic Synthesizer (ABDShared::LinearArithmetic)",
   "type": "module",
   "scripts": {
@@ -12,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ajabadia/ABDD50.git"
+    "url": "git+https://github.com/ajabadia/ABDRD50.git"
   },
   "author": "ajabadia",
   "license": "UNLICENSED",

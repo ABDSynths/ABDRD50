@@ -112,6 +112,8 @@ public:
     [[nodiscard]] const char* getEngineTypeId() const noexcept override { return "la50_synth"; }
     [[nodiscard]] const char* getEngineDisplayName() const noexcept override { return "ABDRD50"; }
     [[nodiscard]] bool supportsDrumMode() const noexcept override { return false; }
+    [[nodiscard]] abd::engines::EngineDescriptor getDescriptor() const noexcept override
+    { return { "la50_synth", "ABDRD50 (Roland D-50)", false, true, 16 }; }
 
     [[nodiscard]] const abd::engines::EngineControlInputDescriptor* getControlInputDescriptors(
         std::size_t& outCount) const noexcept override;

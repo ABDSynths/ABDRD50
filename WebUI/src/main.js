@@ -119,7 +119,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
   notices = createNoticeService({ host: shell.topStripEl, t });
   const cleanupDrop = attachD50FileDrop(shell.bodyEl, bridge, notices);
   panel = createLa50EnginePanel(shell.bodyEl, bridge, {
-    unitId: D50_STANDALONE_UNIT_ID, brand: BRAND, locale, showHeaderBar: false, showPresetsTab: false, externalTelemetry: true, displayBus,
+    unitId: D50_STANDALONE_UNIT_ID, brand: BRAND, locale, showHeaderBar: false, showTabBar: false, externalTelemetry: true, displayBus,
     onOpenDrawer: (spec, api, inst) => blockDrawer.openBlock(spec, api, inst),
   });
   compareBtn = document.createElement('button');

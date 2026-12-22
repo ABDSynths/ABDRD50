@@ -9,8 +9,6 @@ const CLI_DRY = path.join(ROOT, 'ABDAudioLab', 'build-dry', 'Release', 'ABDAudio
 const CLI_STD = path.join(ROOT, 'ABDAudioLab', 'build', 'ABDAudioLab_Cli_artefacts', 'Release', 'ABDAudioLab_Cli.exe');
 const CLI = fs.existsSync(CLI_DRY) ? CLI_DRY : CLI_STD;
 const CONTRACT = path.join(ROOT, 'ABDShared', 'Contracts', 'roland_d50.json');
-// const REF_VST3 = path.join(ROOT, 'ABDRD50', 'build_ref_vst', 'out', 'D-50 Emulator.vst3');
-// ELIMINADO: build_ref_vst/ borrado del repo (ADR-010). No hay VST3 de referencia JUCE.
 const CAND_VST3 = path.join(ROOT, 'ABDRD50', 'build-dry', 'Release', 'ABDRD50.vst3');
 const DEFAULT_BANK = path.join(ROOT, '_RESOURCES', 'roland', 'D-50', 'banks docs', 'Roland D50', 'PND50-00.syx');
 const FALLBACK_BANK = path.join(ROOT, 'ABDRD50', 'Tests', 'fixtures', 'Roland_D50.abdbank');
@@ -33,12 +31,13 @@ const ISOLATE_MASKS = {
 
 function parseArgs(argv) {
   const bank = fs.existsSync(DEFAULT_BANK) ? DEFAULT_BANK : FALLBACK_BANK;
-  const out = { presets: [0], isolate: ['full'], bank, note: 60, vel: 100, dur: 2.2, noteOff: 1.2, outDir: path.join(ROOT, 'ABDRD50', 'build-dry', 'ab_audit') };
+  const out = { presets: [0], isolate: ['full'], bank, refVst3: null, note: 60, vel: 100, dur: 2.2, noteOff: 1.2, outDir: path.join(ROOT, 'ABDRD50', 'build-dry', 'ab_audit') };
   for (let i = 0; i < argv.length; ++i) {
     const a = argv[i];
     if (a === '--presets' && argv[i + 1]) out.presets = argv[++i].split(',').map((s) => Number(s.trim())).filter(Number.isInteger);
     else if (a === '--isolate' && argv[i + 1]) out.isolate = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--bank' && argv[i + 1]) out.bank = path.resolve(argv[++i]);
+    else if (a === '--ref-vst3' && argv[i + 1]) out.refVst3 = path.resolve(argv[++i]);
     else if (a === '--note' && argv[i + 1]) out.note = Number(argv[++i]) || 60;
     else if (a === '--dur' && argv[i + 1]) out.dur = Number(argv[++i]) || 2.2;
     else if (a === '--note-off' && argv[i + 1]) out.noteOff = Number(argv[++i]) || 1.2;
@@ -63,7 +62,7 @@ function auditCase({ preset, mode, bank, note, vel, dur, noteOff, outDir }) {
   const syxArgs = ['--contract', CONTRACT, '--sysex-bank', bank, '--sysex-index', String(preset), ...(mask ? ['--sysex-patch', mask] : [])];
   const renderCommon = ['--sr', '48000', '--midi-note', String(note), '--velocity', String(vel), '--note-off-sec', String(noteOff), '--dur-sec', String(dur), '--warmup-sec', '0.5', ...syxArgs, '--format', 'json'];
 
-  runCli(['vst3', 'render', '--plugin', REF_VST3, '--out', refWav, ...renderCommon]);
+  runCli(['vst3', 'render', '--plugin', cfg.refVst3, '--out', refWav, ...renderCommon]);
   runCli(['vst3', 'render', '--plugin', CAND_VST3, '--out', candWav, ...renderCommon]);
   const cmp = runCli(['compare', '--ref', refWav, '--cand', candWav, '--align', '--normalize-gain', '--format', 'json']);
   const specEnv = runCli(['--mode', 'spectral_envelope', '--wav', candWav, '--ref-wav', refWav, '--hop-ms', '20', '--format', 'json']);
@@ -108,6 +107,10 @@ function auditCase({ preset, mode, bank, note, vel, dur, noteOff, outDir }) {
 }
 
 const cfg = parseArgs(process.argv.slice(2));
+if (!cfg.refVst3) {
+  console.error('Falta --ref-vst3: el VST3 de referencia JUCE ya no está en el repo (ADR-010).');
+  process.exit(1);
+}
 fs.mkdirSync(cfg.outDir, { recursive: true });
 const rows = [];
 for (const preset of cfg.presets) {
@@ -117,7 +120,7 @@ for (const preset of cfg.presets) {
 }
 
 const mdLines = [
-  `# ABDRD50 vs D-50 Reference VST3 — Spectral A/B Report (${path.basename(cfg.bank)})`,
+  `# ABDRD50 vs ${path.basename(cfg.refVst3)} — Spectral A/B Report (${path.basename(cfg.bank)})`,
   '',
   '| Case | SpecCorr | RMS ΔdB | Sub/Low/Mid/High/Air (dB) | Centroid Δ | Pitch Δ (ct) | Atk/Rel (ms) | StCorr (C vs R) | Issue |',
   '|---|---:|---:|---|---:|---:|---|---|---|',

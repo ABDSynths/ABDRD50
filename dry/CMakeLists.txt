@@ -20,7 +20,15 @@ set(ABDSHARED_BUILD_BANKMANAGER OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_AUDIOCOMPARATOR OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_PLUGINWRAPPER ON CACHE BOOL "" FORCE)
 
-add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code" "${CMAKE_BINARY_DIR}/ABDShared_build")
+if(DEFINED ENV{ABDSHARED_CODE_DIR} AND NOT DEFINED ABDSHARED_CODE_DIR)
+    set(ABDSHARED_CODE_DIR "$ENV{ABDSHARED_CODE_DIR}")
+endif()
+if(NOT DEFINED ABDSHARED_CODE_DIR)
+    set(ABDSHARED_CODE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code")
+endif()
+set(ABDSHARED_CODE_DIR "${ABDSHARED_CODE_DIR}" CACHE PATH "Path to ABDShared Code directory")
+get_filename_component(ABDSHARED_SOURCE_ROOT "${ABDSHARED_CODE_DIR}" DIRECTORY)
+add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
 
 set(D50_ROOT "${CMAKE_CURRENT_LIST_DIR}/..")
 include("${D50_ROOT}/DspSources.cmake")
@@ -29,8 +37,8 @@ add_library(abdrd50_engine STATIC ${ABDRD50_ADAPTER_SOURCES})
 target_compile_definitions(abdrd50_engine PRIVATE ABDRD50_HAS_WORKSPACE_SEEDER=1)
 target_include_directories(abdrd50_engine PUBLIC
     "${D50_ROOT}/Source"
-    "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code"
-    "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/SDKs/choc"
+    "${ABDSHARED_CODE_DIR}"
+    "${ABDSHARED_SOURCE_ROOT}/SDKs/choc"
 )
 if(MSVC)
     target_compile_options(abdrd50_engine PRIVATE /W4 /wd4324 /permissive- /Zc:__cplusplus /Zc:inline)
@@ -72,6 +80,9 @@ endif()
 
 set(D50_ROM_BANK_SIDECAR "${D50_ROOT}/Roland_D50.abdbank")
 if(NOT EXISTS "${D50_ROM_BANK_SIDECAR}")
+    set(D50_ROM_BANK_SIDECAR "${D50_ROOT}/Tests/fixtures/Roland_D50.abdbank")
+endif()
+if(NOT EXISTS "${D50_ROM_BANK_SIDECAR}")
     set(D50_ROM_BANK_SIDECAR "${D50_ROOT}/../ABDMCX0X/WebUI/dist/banks/Roland_D50.abdbank")
 endif()
 if(EXISTS "${D50_ROM_BANK_SIDECAR}")
@@ -88,7 +99,8 @@ endif()
 
 set(ABDRD50_TEST_BANK_PATH "${D50_ROOT}/Tests/fixtures/Roland_D50.abdbank"
     CACHE FILEPATH "Local Roland_D50.abdbank fixture for C++ tests; bank checks skip when missing")
-file(TO_CMAKE_PATH "${ABDRD50_TEST_BANK_PATH}" ABDRD50_TEST_BANK_PATH_CMAKE)
+get_filename_component(ABDRD50_TEST_BANK_PATH_ABS "${ABDRD50_TEST_BANK_PATH}" ABSOLUTE BASE_DIR "${D50_ROOT}")
+file(TO_CMAKE_PATH "${ABDRD50_TEST_BANK_PATH_ABS}" ABDRD50_TEST_BANK_PATH_CMAKE)
 
 add_executable(ABDRD50_DrySmoke
     "${D50_ROOT}/Tests/D50DrySmoke.cpp"

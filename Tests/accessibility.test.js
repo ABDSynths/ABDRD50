@@ -46,10 +46,9 @@ describe('ABDRD50 Accessibility, Themes (L/D) and Lifecycle', () => {
   });
 
   it('updates Upper/Lower balance from the Vector Joystick', () => {
-    const vecTab = root.querySelector('[data-tab-id="vector"]');
-    expect(vecTab).not.toBeNull();
-    vecTab.click();
-    expect(root.querySelector('.abd-trajectory-stick.is-nuke-orb')).not.toBeNull();
+    expect(root.querySelector('[data-tab-id="vector"]')).toBeNull();
+    expect(app.panel.vectorView).not.toBeNull();
+    expect(app.panel.vectorView.stick).not.toBeNull();
     app.panel.vectorView.stick.setPosition(0, 0.8, 0.25, true);
     expect(bridge.getParam('upperBalance')).toBe(80);
     expect(bridge.getParam('u.balance')).toBe(25);
