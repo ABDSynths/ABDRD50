@@ -2,6 +2,53 @@
 export const PARAMETERS_SPEC = {
   "synth": "ABDRD50",
   "version": "1.0.0",
+  "topology": "multi_part",
+  "performanceDeck": {
+    "macros": [
+      {
+        "paramId": "u_p1_tvfCutoff",
+        "label": "CUTOFF"
+      },
+      {
+        "paramId": "u_p1_tvfResonance",
+        "label": "RESO"
+      },
+      {
+        "paramId": "u_p1_tvaEnv_t0",
+        "label": "ATTACK"
+      },
+      {
+        "paramId": "u_p1_tvaEnv_t4",
+        "label": "RELEASE"
+      },
+      {
+        "paramId": "upperBalance",
+        "label": "U/L BAL"
+      },
+      {
+        "paramId": "u_balance",
+        "label": "P1/P2 BAL"
+      },
+      {
+        "paramId": "u_chorusBalance",
+        "label": "CHORUS"
+      },
+      {
+        "paramId": "reverbBalance",
+        "label": "REVERB"
+      }
+    ],
+    "xyPad": {
+      "x": "upperBalance",
+      "y": "u_balance",
+      "labels": [
+        "PART 1",
+        "UPPER",
+        "PART 2",
+        "LOWER"
+      ]
+    }
+  },
   "parameters": [
     {
       "id": "modelProfile",
@@ -33,6 +80,8 @@ export const PARAMETERS_SPEC = {
         "D-10/20",
         "GR-50"
       ],
+      "clapId": 873437271,
+      "aliases": [],
       "index": 0,
       "cc": -1,
       "sysexOffset": -1,
@@ -67,6 +116,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 685460975,
+      "aliases": [],
       "index": 1,
       "cc": -1,
       "sysexOffset": 0,
@@ -106,6 +157,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1532288255,
+      "aliases": [],
       "index": 2,
       "cc": -1,
       "sysexOffset": 1,
@@ -121,6 +174,9 @@ export const PARAMETERS_SPEC = {
       "min": 36,
       "max": 96,
       "default": 60,
+      "hostMin": 36,
+      "hostMax": 96,
+      "hostDefault": 60,
       "domainMin": 36,
       "domainMax": 96,
       "unit": "midi_note",
@@ -138,6 +194,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 60,
       "wireDefault": 24,
+      "clapId": 975895371,
+      "aliases": [],
       "index": 3,
       "cc": -1,
       "sysexOffset": 2,
@@ -171,6 +229,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1366884530,
+      "aliases": [],
       "index": 4,
       "cc": -1,
       "sysexOffset": 3,
@@ -204,6 +264,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1049028203,
+      "aliases": [],
       "index": 5,
       "cc": -1,
       "sysexOffset": 4,
@@ -233,6 +295,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 952968919,
+      "aliases": [],
       "index": 6,
       "cc": -1,
       "sysexOffset": 5,
@@ -247,6 +311,9 @@ export const PARAMETERS_SPEC = {
       "min": -12,
       "max": 12,
       "default": 0,
+      "hostMin": -12,
+      "hostMax": 12,
+      "hostDefault": 0,
       "domainMin": -12,
       "domainMax": 12,
       "unit": "st",
@@ -265,6 +332,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 24,
       "wireDefault": 12,
+      "clapId": 1184191126,
+      "aliases": [],
       "index": 7,
       "cc": -1,
       "sysexOffset": 6,
@@ -295,6 +364,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1578069380,
+      "aliases": [],
       "index": 8,
       "sysexOffset": 7,
       "isDiscrete": false
@@ -329,6 +400,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 757158311,
+      "aliases": [],
       "index": 9,
       "cc": -1,
       "sysexOffset": 8,
@@ -358,6 +431,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 574764653,
+      "aliases": [],
       "index": 10,
       "cc": -1,
       "sysexOffset": 9,
@@ -388,6 +463,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1879988875,
+      "aliases": [],
       "index": 11,
       "sysexOffset": 10,
       "isDiscrete": false
@@ -417,6 +494,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 690232279,
+      "aliases": [],
       "index": 12,
       "sysexOffset": 11,
       "isDiscrete": false
@@ -445,6 +524,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 277188773,
+      "aliases": [],
       "index": 13,
       "cc": -1,
       "sysexOffset": 12,
@@ -468,6 +549,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 0,
       "nrpnLsb": 14,
       "sysex": false,
+      "clapId": 993016617,
+      "aliases": [],
       "index": 14,
       "cc": -1,
       "sysexOffset": -1,
@@ -501,6 +584,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 924531594,
+      "aliases": [],
       "index": 15,
       "cc": -1,
       "sysexOffset": 13,
@@ -529,6 +614,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1402400549,
+      "aliases": [],
       "index": 16,
       "cc": -1,
       "sysexOffset": 14,
@@ -557,6 +644,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1996069628,
+      "aliases": [],
       "index": 17,
       "cc": -1,
       "sysexOffset": 15,
@@ -586,6 +675,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1911373585,
+      "aliases": [],
       "index": 18,
       "sysexOffset": 16,
       "isDiscrete": true
@@ -613,6 +704,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1468751950,
+      "aliases": [],
       "index": 19,
       "cc": -1,
       "sysexOffset": 17,
@@ -647,6 +740,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 356792754,
+      "aliases": [],
       "index": 20,
       "cc": -1,
       "sysexOffset": 18,
@@ -675,6 +770,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 654491281,
+      "aliases": [],
       "index": 21,
       "cc": -1,
       "sysexOffset": 19,
@@ -703,6 +800,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1696864793,
+      "aliases": [],
       "index": 22,
       "cc": -1,
       "sysexOffset": 20,
@@ -731,6 +830,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1680087174,
+      "aliases": [],
       "index": 23,
       "cc": -1,
       "sysexOffset": 21,
@@ -759,6 +860,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1663309555,
+      "aliases": [],
       "index": 24,
       "cc": -1,
       "sysexOffset": 22,
@@ -787,6 +890,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1646531936,
+      "aliases": [],
       "index": 25,
       "cc": -1,
       "sysexOffset": 23,
@@ -816,6 +921,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1969198065,
+      "aliases": [],
       "index": 26,
       "cc": -1,
       "sysexOffset": 24,
@@ -845,6 +952,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1952420446,
+      "aliases": [],
       "index": 27,
       "cc": -1,
       "sysexOffset": 25,
@@ -874,6 +983,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1935642827,
+      "aliases": [],
       "index": 28,
       "cc": -1,
       "sysexOffset": 26,
@@ -903,6 +1014,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1918865208,
+      "aliases": [],
       "index": 29,
       "cc": -1,
       "sysexOffset": 27,
@@ -932,6 +1045,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2036308541,
+      "aliases": [],
       "index": 30,
       "cc": -1,
       "sysexOffset": 28,
@@ -960,6 +1075,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 353796701,
+      "aliases": [],
       "index": 31,
       "cc": -1,
       "sysexOffset": 29,
@@ -988,6 +1105,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2051133299,
+      "aliases": [],
       "index": 32,
       "cc": -1,
       "sysexOffset": 30,
@@ -1016,6 +1135,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 24693644,
+      "aliases": [],
       "index": 33,
       "cc": -1,
       "sysexOffset": 31,
@@ -1050,6 +1171,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 497462140,
+      "aliases": [],
       "index": 34,
       "cc": -1,
       "sysexOffset": 32,
@@ -1078,6 +1201,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 527542319,
+      "aliases": [],
       "index": 35,
       "cc": -1,
       "sysexOffset": 33,
@@ -1106,6 +1231,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1201266064,
+      "aliases": [],
       "index": 36,
       "cc": -1,
       "sysexOffset": 34,
@@ -1139,6 +1266,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1214061666,
+      "aliases": [],
       "index": 37,
       "cc": -1,
       "sysexOffset": 35,
@@ -1173,6 +1302,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2136898045,
+      "aliases": [],
       "index": 38,
       "cc": -1,
       "sysexOffset": 36,
@@ -1201,6 +1332,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 619796342,
+      "aliases": [],
       "index": 39,
       "cc": -1,
       "sysexOffset": 37,
@@ -1229,6 +1362,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2018982995,
+      "aliases": [],
       "index": 40,
       "cc": -1,
       "sysexOffset": 38,
@@ -1262,6 +1397,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 789185223,
+      "aliases": [],
       "index": 41,
       "cc": -1,
       "sysexOffset": 39,
@@ -1296,6 +1433,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1511295498,
+      "aliases": [],
       "index": 42,
       "cc": -1,
       "sysexOffset": 40,
@@ -1324,6 +1463,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1686342433,
+      "aliases": [],
       "index": 43,
       "cc": -1,
       "sysexOffset": 41,
@@ -1352,6 +1493,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 518788186,
+      "aliases": [],
       "index": 44,
       "cc": -1,
       "sysexOffset": 42,
@@ -1385,6 +1528,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1963208364,
+      "aliases": [],
       "index": 45,
       "cc": -1,
       "sysexOffset": 43,
@@ -1413,6 +1558,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 339041361,
+      "aliases": [],
       "index": 46,
       "cc": -1,
       "sysexOffset": 44,
@@ -1428,6 +1575,9 @@ export const PARAMETERS_SPEC = {
       "min": -12,
       "max": 12,
       "default": 0,
+      "hostMin": -12,
+      "hostMax": 12,
+      "hostDefault": 0,
       "domainMin": -12,
       "domainMax": 12,
       "unit": "dB",
@@ -1446,6 +1596,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 24,
       "wireDefault": 12,
+      "clapId": 360697160,
+      "aliases": [],
       "index": 47,
       "cc": -1,
       "sysexOffset": 45,
@@ -1474,6 +1626,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2039922821,
+      "aliases": [],
       "index": 48,
       "cc": -1,
       "sysexOffset": 46,
@@ -1502,6 +1656,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1432400790,
+      "aliases": [],
       "index": 49,
       "cc": -1,
       "sysexOffset": 47,
@@ -1517,6 +1673,9 @@ export const PARAMETERS_SPEC = {
       "min": -12,
       "max": 12,
       "default": 0,
+      "hostMin": -12,
+      "hostMax": 12,
+      "hostDefault": 0,
       "domainMin": -12,
       "domainMax": 12,
       "unit": "dB",
@@ -1535,6 +1694,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 24,
       "wireDefault": 12,
+      "clapId": 1705508828,
+      "aliases": [],
       "index": 50,
       "cc": -1,
       "sysexOffset": 48,
@@ -1564,6 +1725,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 276857139,
+      "aliases": [],
       "index": 51,
       "cc": -1,
       "sysexOffset": 49,
@@ -1593,6 +1756,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1619447793,
+      "aliases": [],
       "index": 52,
       "cc": -1,
       "sysexOffset": 50,
@@ -1622,6 +1787,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 537345748,
+      "aliases": [],
       "index": 53,
       "cc": -1,
       "sysexOffset": 51,
@@ -1652,6 +1819,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1265729657,
+      "aliases": [],
       "index": 54,
       "sysexOffset": 52,
       "isDiscrete": false
@@ -1679,6 +1848,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1996383763,
+      "aliases": [],
       "index": 55,
       "cc": -1,
       "sysexOffset": 53,
@@ -1709,6 +1880,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1032712051,
+      "aliases": [],
       "index": 56,
       "sysexOffset": 54,
       "isDiscrete": false
@@ -1722,6 +1895,9 @@ export const PARAMETERS_SPEC = {
       "min": -24,
       "max": 24,
       "default": 0,
+      "hostMin": -24,
+      "hostMax": 24,
+      "hostDefault": 0,
       "domainMin": -24,
       "domainMax": 24,
       "unit": "st",
@@ -1740,6 +1916,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 48,
       "wireDefault": 24,
+      "clapId": 143725568,
+      "aliases": [],
       "index": 57,
       "cc": -1,
       "sysexOffset": 55,
@@ -1769,6 +1947,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 476872331,
+      "aliases": [],
       "index": 58,
       "cc": -1,
       "sysexOffset": 56,
@@ -1797,6 +1977,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 83688305,
+      "aliases": [],
       "index": 59,
       "cc": -1,
       "sysexOffset": 57,
@@ -1831,6 +2013,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 337688641,
+      "aliases": [],
       "index": 60,
       "cc": -1,
       "sysexOffset": 58,
@@ -1859,6 +2043,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1175598422,
+      "aliases": [],
       "index": 61,
       "cc": -1,
       "sysexOffset": 59,
@@ -1887,6 +2073,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 949055530,
+      "aliases": [],
       "index": 62,
       "cc": -1,
       "sysexOffset": 60,
@@ -1915,6 +2103,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 965833149,
+      "aliases": [],
       "index": 63,
       "cc": -1,
       "sysexOffset": 61,
@@ -1943,6 +2133,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 915500292,
+      "aliases": [],
       "index": 64,
       "cc": -1,
       "sysexOffset": 62,
@@ -1971,6 +2163,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 932277911,
+      "aliases": [],
       "index": 65,
       "cc": -1,
       "sysexOffset": 63,
@@ -2000,6 +2194,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 681893554,
+      "aliases": [],
       "index": 66,
       "cc": -1,
       "sysexOffset": 64,
@@ -2029,6 +2225,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 698671173,
+      "aliases": [],
       "index": 67,
       "cc": -1,
       "sysexOffset": 65,
@@ -2058,6 +2256,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 648338316,
+      "aliases": [],
       "index": 68,
       "cc": -1,
       "sysexOffset": 66,
@@ -2087,6 +2287,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 665115935,
+      "aliases": [],
       "index": 69,
       "cc": -1,
       "sysexOffset": 67,
@@ -2116,6 +2318,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 614783078,
+      "aliases": [],
       "index": 70,
       "cc": -1,
       "sysexOffset": 68,
@@ -2144,6 +2348,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1496527740,
+      "aliases": [],
       "index": 71,
       "cc": -1,
       "sysexOffset": 69,
@@ -2172,6 +2378,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 849253612,
+      "aliases": [],
       "index": 72,
       "cc": -1,
       "sysexOffset": 70,
@@ -2200,6 +2408,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1480856661,
+      "aliases": [],
       "index": 73,
       "cc": -1,
       "sysexOffset": 71,
@@ -2234,6 +2444,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 230069111,
+      "aliases": [],
       "index": 74,
       "cc": -1,
       "sysexOffset": 72,
@@ -2262,6 +2474,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 282682092,
+      "aliases": [],
       "index": 75,
       "cc": -1,
       "sysexOffset": 73,
@@ -2290,6 +2504,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1018130657,
+      "aliases": [],
       "index": 76,
       "cc": -1,
       "sysexOffset": 74,
@@ -2323,6 +2539,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 607939597,
+      "aliases": [],
       "index": 77,
       "cc": -1,
       "sysexOffset": 75,
@@ -2357,6 +2575,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 375042158,
+      "aliases": [],
       "index": 78,
       "cc": -1,
       "sysexOffset": 76,
@@ -2385,6 +2605,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 820940477,
+      "aliases": [],
       "index": 79,
       "cc": -1,
       "sysexOffset": 77,
@@ -2413,6 +2635,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 746835334,
+      "aliases": [],
       "index": 80,
       "cc": -1,
       "sysexOffset": 78,
@@ -2446,6 +2670,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1113439024,
+      "aliases": [],
       "index": 81,
       "cc": -1,
       "sysexOffset": 79,
@@ -2480,6 +2706,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1337183137,
+      "aliases": [],
       "index": 82,
       "cc": -1,
       "sysexOffset": 80,
@@ -2508,6 +2736,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1032849794,
+      "aliases": [],
       "index": 83,
       "cc": -1,
       "sysexOffset": 81,
@@ -2536,6 +2766,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1296669263,
+      "aliases": [],
       "index": 84,
       "cc": -1,
       "sysexOffset": 82,
@@ -2569,6 +2801,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1004625787,
+      "aliases": [],
       "index": 85,
       "cc": -1,
       "sysexOffset": 83,
@@ -2597,6 +2831,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 461180778,
+      "aliases": [],
       "index": 86,
       "cc": -1,
       "sysexOffset": 84,
@@ -2611,6 +2847,9 @@ export const PARAMETERS_SPEC = {
       "min": -12,
       "max": 12,
       "default": 0,
+      "hostMin": -12,
+      "hostMax": 12,
+      "hostDefault": 0,
       "domainMin": -12,
       "domainMax": 12,
       "unit": "dB",
@@ -2629,6 +2868,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 24,
       "wireDefault": 12,
+      "clapId": 1523559043,
+      "aliases": [],
       "index": 87,
       "cc": -1,
       "sysexOffset": 85,
@@ -2657,6 +2898,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 768523916,
+      "aliases": [],
       "index": 88,
       "cc": -1,
       "sysexOffset": 86,
@@ -2685,6 +2928,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 474429745,
+      "aliases": [],
       "index": 89,
       "cc": -1,
       "sysexOffset": 87,
@@ -2699,6 +2944,9 @@ export const PARAMETERS_SPEC = {
       "min": -12,
       "max": 12,
       "default": 0,
+      "hostMin": -12,
+      "hostMax": 12,
+      "hostDefault": 0,
       "domainMin": -12,
       "domainMax": 12,
       "unit": "dB",
@@ -2717,6 +2965,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 24,
       "wireDefault": 12,
+      "clapId": 362707421,
+      "aliases": [],
       "index": 90,
       "cc": -1,
       "sysexOffset": 88,
@@ -2745,6 +2995,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 842980718,
+      "aliases": [],
       "index": 91,
       "cc": -1,
       "sysexOffset": 89,
@@ -2773,6 +3025,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1375414284,
+      "aliases": [],
       "index": 92,
       "cc": -1,
       "sysexOffset": 90,
@@ -2801,6 +3055,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 869392263,
+      "aliases": [],
       "index": 93,
       "cc": -1,
       "sysexOffset": 91,
@@ -2829,6 +3085,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 765164258,
+      "aliases": [],
       "index": 94,
       "cc": -1,
       "sysexOffset": 92,
@@ -2857,6 +3115,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2103599676,
+      "aliases": [],
       "index": 95,
       "cc": -1,
       "sysexOffset": 93,
@@ -2886,6 +3146,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 151364608,
+      "aliases": [],
       "index": 96,
       "cc": -1,
       "sysexOffset": 94,
@@ -2900,6 +3162,9 @@ export const PARAMETERS_SPEC = {
       "min": -24,
       "max": 24,
       "default": 0,
+      "hostMin": -24,
+      "hostMax": 24,
+      "hostDefault": 0,
       "domainMin": -24,
       "domainMax": 24,
       "unit": "st",
@@ -2918,6 +3183,8 @@ export const PARAMETERS_SPEC = {
       "wireMin": 0,
       "wireMax": 48,
       "wireDefault": 24,
+      "clapId": 171587929,
+      "aliases": [],
       "index": 97,
       "cc": -1,
       "sysexOffset": 95,
@@ -2947,6 +3214,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1068938442,
+      "aliases": [],
       "index": 98,
       "cc": -1,
       "sysexOffset": 96,
@@ -2977,6 +3246,8 @@ export const PARAMETERS_SPEC = {
         "bitShift": 0,
         "bitMask": 1
       },
+      "clapId": 206330380,
+      "aliases": [],
       "index": 99,
       "cc": -1,
       "sysexOffset": 97,
@@ -3005,6 +3276,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 941950582,
+      "aliases": [],
       "index": 100,
       "cc": -1,
       "sysexOffset": 98,
@@ -3034,6 +3307,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1314448559,
+      "aliases": [],
       "index": 101,
       "cc": -1,
       "sysexOffset": 99,
@@ -3062,6 +3337,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2053313563,
+      "aliases": [],
       "index": 102,
       "cc": -1,
       "sysexOffset": 100,
@@ -3096,6 +3373,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 274029019,
+      "aliases": [],
       "index": 103,
       "cc": -1,
       "sysexOffset": 101,
@@ -3129,6 +3408,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 278938745,
+      "aliases": [],
       "index": 104,
       "cc": -1,
       "sysexOffset": 102,
@@ -3162,6 +3443,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 988694577,
+      "aliases": [],
       "index": 105,
       "cc": -1,
       "sysexOffset": 103,
@@ -3194,6 +3477,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 564312184,
+      "aliases": [],
       "index": 106,
       "cc": -1,
       "sysexOffset": 104,
@@ -3222,6 +3507,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 249680668,
+      "aliases": [],
       "index": 107,
       "cc": -1,
       "sysexOffset": 105,
@@ -3250,6 +3537,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 682399020,
+      "aliases": [],
       "index": 108,
       "cc": -1,
       "sysexOffset": 106,
@@ -3279,6 +3568,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 128768517,
+      "aliases": [],
       "index": 109,
       "cc": -1,
       "sysexOffset": 107,
@@ -3315,6 +3606,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1124054461,
+      "aliases": [],
       "index": 110,
       "cc": -1,
       "sysexOffset": 108,
@@ -3343,6 +3636,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1284487962,
+      "aliases": [],
       "index": 111,
       "cc": -1,
       "sysexOffset": 109,
@@ -3372,6 +3667,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1877986147,
+      "aliases": [],
       "index": 112,
       "cc": -1,
       "sysexOffset": 110,
@@ -3402,6 +3699,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 213171220,
+      "aliases": [],
       "index": 113,
       "sysexOffset": 111,
       "isDiscrete": false
@@ -3431,6 +3730,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1593353835,
+      "aliases": [],
       "index": 114,
       "sysexOffset": 112,
       "isDiscrete": false
@@ -3458,6 +3759,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2038464133,
+      "aliases": [],
       "index": 115,
       "cc": -1,
       "sysexOffset": 113,
@@ -3486,6 +3789,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 147502694,
+      "aliases": [],
       "index": 116,
       "cc": -1,
       "sysexOffset": 114,
@@ -3515,6 +3820,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2085810262,
+      "aliases": [],
       "index": 117,
       "cc": -1,
       "sysexOffset": 115,
@@ -3543,6 +3850,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1518907957,
+      "aliases": [],
       "index": 118,
       "cc": -1,
       "sysexOffset": 116,
@@ -3571,6 +3880,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 67053052,
+      "aliases": [],
       "index": 119,
       "cc": -1,
       "sysexOffset": 117,
@@ -3599,6 +3910,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1109201524,
+      "aliases": [],
       "index": 120,
       "cc": -1,
       "sysexOffset": 118,
@@ -3627,6 +3940,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 432645289,
+      "aliases": [],
       "index": 121,
       "cc": -1,
       "sysexOffset": 119,
@@ -3655,6 +3970,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 241301633,
+      "aliases": [],
       "index": 122,
       "cc": -1,
       "sysexOffset": 120,
@@ -3683,6 +4000,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 224524014,
+      "aliases": [],
       "index": 123,
       "cc": -1,
       "sysexOffset": 121,
@@ -3711,6 +4030,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 207746395,
+      "aliases": [],
       "index": 124,
       "cc": -1,
       "sysexOffset": 122,
@@ -3739,6 +4060,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 190968776,
+      "aliases": [],
       "index": 125,
       "cc": -1,
       "sysexOffset": 123,
@@ -3767,6 +4090,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 308412109,
+      "aliases": [],
       "index": 126,
       "cc": -1,
       "sysexOffset": 124,
@@ -3795,6 +4120,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2121674889,
+      "aliases": [],
       "index": 127,
       "cc": -1,
       "sysexOffset": 125,
@@ -3823,6 +4150,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2104897270,
+      "aliases": [],
       "index": 128,
       "cc": -1,
       "sysexOffset": 126,
@@ -3851,6 +4180,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2088119651,
+      "aliases": [],
       "index": 129,
       "cc": -1,
       "sysexOffset": 127,
@@ -3879,6 +4210,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2071342032,
+      "aliases": [],
       "index": 130,
       "cc": -1,
       "sysexOffset": 128,
@@ -3907,6 +4240,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 210889986,
+      "aliases": [],
       "index": 131,
       "cc": -1,
       "sysexOffset": 129,
@@ -3943,6 +4278,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1244570620,
+      "aliases": [],
       "index": 132,
       "cc": -1,
       "sysexOffset": 130,
@@ -3971,6 +4308,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1652199673,
+      "aliases": [],
       "index": 133,
       "cc": -1,
       "sysexOffset": 131,
@@ -4000,6 +4339,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 908421272,
+      "aliases": [],
       "index": 134,
       "cc": -1,
       "sysexOffset": 132,
@@ -4028,6 +4369,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1038851946,
+      "aliases": [],
       "index": 135,
       "cc": -1,
       "sysexOffset": 133,
@@ -4057,6 +4400,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 462433525,
+      "aliases": [],
       "index": 136,
       "cc": -1,
       "sysexOffset": 134,
@@ -4085,6 +4430,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1010846540,
+      "aliases": [],
       "index": 137,
       "cc": -1,
       "sysexOffset": 135,
@@ -4113,6 +4460,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1246196480,
+      "aliases": [],
       "index": 138,
       "cc": -1,
       "sysexOffset": 136,
@@ -4143,6 +4492,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1570469696,
+      "aliases": [],
       "index": 139,
       "sysexOffset": 137,
       "isDiscrete": false
@@ -4170,6 +4521,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1587247315,
+      "aliases": [],
       "index": 140,
       "cc": -1,
       "sysexOffset": 138,
@@ -4198,6 +4551,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1604024934,
+      "aliases": [],
       "index": 141,
       "cc": -1,
       "sysexOffset": 139,
@@ -4226,6 +4581,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1620802553,
+      "aliases": [],
       "index": 142,
       "cc": -1,
       "sysexOffset": 140,
@@ -4256,6 +4613,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1637580172,
+      "aliases": [],
       "index": 143,
       "sysexOffset": 141,
       "isDiscrete": false
@@ -4283,6 +4642,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1837631672,
+      "aliases": [],
       "index": 144,
       "cc": -1,
       "sysexOffset": 142,
@@ -4311,6 +4672,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1854409291,
+      "aliases": [],
       "index": 145,
       "cc": -1,
       "sysexOffset": 143,
@@ -4339,6 +4702,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1871186910,
+      "aliases": [],
       "index": 146,
       "cc": -1,
       "sysexOffset": 144,
@@ -4367,6 +4732,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1887964529,
+      "aliases": [],
       "index": 147,
       "cc": -1,
       "sysexOffset": 145,
@@ -4395,6 +4762,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 611923929,
+      "aliases": [],
       "index": 148,
       "cc": -1,
       "sysexOffset": 146,
@@ -4423,6 +4792,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1346984014,
+      "aliases": [],
       "index": 149,
       "cc": -1,
       "sysexOffset": 147,
@@ -4451,6 +4822,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1753512228,
+      "aliases": [],
       "index": 150,
       "cc": -1,
       "sysexOffset": 148,
@@ -4487,6 +4860,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1820137391,
+      "aliases": [],
       "index": 151,
       "cc": -1,
       "sysexOffset": 149,
@@ -4515,6 +4890,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1291308216,
+      "aliases": [],
       "index": 152,
       "cc": -1,
       "sysexOffset": 150,
@@ -4544,6 +4921,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 924574657,
+      "aliases": [],
       "index": 153,
       "cc": -1,
       "sysexOffset": 151,
@@ -4567,6 +4946,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 26,
       "sysex": false,
+      "clapId": 1061179397,
+      "aliases": [],
       "index": 154,
       "cc": -1,
       "sysexOffset": -1,
@@ -4590,6 +4971,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 27,
       "sysex": false,
+      "clapId": 1296529337,
+      "aliases": [],
       "index": 155,
       "cc": -1,
       "sysexOffset": -1,
@@ -4613,6 +4996,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 28,
       "sysex": false,
+      "clapId": 1539453201,
+      "aliases": [],
       "index": 156,
       "cc": -1,
       "sysexOffset": -1,
@@ -4636,6 +5021,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 29,
       "sysex": false,
+      "clapId": 264803044,
+      "aliases": [],
       "index": 157,
       "cc": -1,
       "sysexOffset": -1,
@@ -4659,6 +5046,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 30,
       "sysex": false,
+      "clapId": 1584633791,
+      "aliases": [],
       "index": 158,
       "cc": -1,
       "sysexOffset": -1,
@@ -4682,6 +5071,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 31,
       "sysex": false,
+      "clapId": 615476045,
+      "aliases": [],
       "index": 159,
       "cc": -1,
       "sysexOffset": -1,
@@ -4712,6 +5103,8 @@ export const PARAMETERS_SPEC = {
         "bitShift": 1,
         "bitMask": 1
       },
+      "clapId": 1403359585,
+      "aliases": [],
       "index": 160,
       "cc": -1,
       "sysexOffset": 152,
@@ -4740,6 +5133,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1481060633,
+      "aliases": [],
       "index": 161,
       "cc": -1,
       "sysexOffset": 153,
@@ -4769,6 +5164,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 765345672,
+      "aliases": [],
       "index": 162,
       "cc": -1,
       "sysexOffset": 154,
@@ -4797,6 +5194,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 248272194,
+      "aliases": [],
       "index": 163,
       "cc": -1,
       "sysexOffset": 155,
@@ -4831,6 +5230,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2070138498,
+      "aliases": [],
       "index": 164,
       "cc": -1,
       "sysexOffset": 156,
@@ -4864,6 +5265,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 415120834,
+      "aliases": [],
       "index": 165,
       "cc": -1,
       "sysexOffset": 157,
@@ -4897,6 +5300,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1574159054,
+      "aliases": [],
       "index": 166,
       "cc": -1,
       "sysexOffset": 158,
@@ -4929,6 +5334,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 295732779,
+      "aliases": [],
       "index": 167,
       "cc": -1,
       "sysexOffset": 159,
@@ -4957,6 +5364,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1100138949,
+      "aliases": [],
       "index": 168,
       "cc": -1,
       "sysexOffset": 160,
@@ -4985,6 +5394,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 939443611,
+      "aliases": [],
       "index": 169,
       "cc": -1,
       "sysexOffset": 161,
@@ -5014,6 +5425,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1115144018,
+      "aliases": [],
       "index": 170,
       "cc": -1,
       "sysexOffset": 162,
@@ -5050,6 +5463,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 454083552,
+      "aliases": [],
       "index": 171,
       "cc": -1,
       "sysexOffset": 163,
@@ -5078,6 +5493,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 716380141,
+      "aliases": [],
       "index": 172,
       "cc": -1,
       "sysexOffset": 164,
@@ -5107,6 +5524,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 635657308,
+      "aliases": [],
       "index": 173,
       "cc": -1,
       "sysexOffset": 165,
@@ -5135,6 +5554,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 369800077,
+      "aliases": [],
       "index": 174,
       "cc": -1,
       "sysexOffset": 166,
@@ -5163,6 +5584,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1622879928,
+      "aliases": [],
       "index": 175,
       "cc": -1,
       "sysexOffset": 167,
@@ -5191,6 +5614,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 312184026,
+      "aliases": [],
       "index": 176,
       "cc": -1,
       "sysexOffset": 168,
@@ -5219,6 +5644,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1408209705,
+      "aliases": [],
       "index": 177,
       "cc": -1,
       "sysexOffset": 169,
@@ -5248,6 +5675,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1690445829,
+      "aliases": [],
       "index": 178,
       "cc": -1,
       "sysexOffset": 170,
@@ -5276,6 +5705,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 907798800,
+      "aliases": [],
       "index": 179,
       "cc": -1,
       "sysexOffset": 171,
@@ -5304,6 +5735,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 492430111,
+      "aliases": [],
       "index": 180,
       "cc": -1,
       "sysexOffset": 172,
@@ -5332,6 +5765,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 962456421,
+      "aliases": [],
       "index": 181,
       "cc": -1,
       "sysexOffset": 173,
@@ -5360,6 +5795,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 237873208,
+      "aliases": [],
       "index": 182,
       "cc": -1,
       "sysexOffset": 174,
@@ -5388,6 +5825,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 969808924,
+      "aliases": [],
       "index": 183,
       "cc": -1,
       "sysexOffset": 175,
@@ -5416,6 +5855,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 986586543,
+      "aliases": [],
       "index": 184,
       "cc": -1,
       "sysexOffset": 176,
@@ -5444,6 +5885,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1003364162,
+      "aliases": [],
       "index": 185,
       "cc": -1,
       "sysexOffset": 177,
@@ -5472,6 +5915,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1020141781,
+      "aliases": [],
       "index": 186,
       "cc": -1,
       "sysexOffset": 178,
@@ -5500,6 +5945,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 902698448,
+      "aliases": [],
       "index": 187,
       "cc": -1,
       "sysexOffset": 179,
@@ -5528,6 +5975,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1239530756,
+      "aliases": [],
       "index": 188,
       "cc": -1,
       "sysexOffset": 180,
@@ -5556,6 +6005,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1256308375,
+      "aliases": [],
       "index": 189,
       "cc": -1,
       "sysexOffset": 181,
@@ -5584,6 +6035,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1273085994,
+      "aliases": [],
       "index": 190,
       "cc": -1,
       "sysexOffset": 182,
@@ -5612,6 +6065,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1289863613,
+      "aliases": [],
       "index": 191,
       "cc": -1,
       "sysexOffset": 183,
@@ -5640,6 +6095,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 423879805,
+      "aliases": [],
       "index": 192,
       "cc": -1,
       "sysexOffset": 184,
@@ -5676,6 +6133,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1575732403,
+      "aliases": [],
       "index": 193,
       "cc": -1,
       "sysexOffset": 185,
@@ -5704,6 +6163,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1843974860,
+      "aliases": [],
       "index": 194,
       "cc": -1,
       "sysexOffset": 186,
@@ -5733,6 +6194,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1392695205,
+      "aliases": [],
       "index": 195,
       "cc": -1,
       "sysexOffset": 187,
@@ -5761,6 +6224,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1408241333,
+      "aliases": [],
       "index": 196,
       "cc": -1,
       "sysexOffset": 188,
@@ -5790,6 +6255,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 573536106,
+      "aliases": [],
       "index": 197,
       "cc": -1,
       "sysexOffset": 189,
@@ -5818,6 +6285,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1574227577,
+      "aliases": [],
       "index": 198,
       "cc": -1,
       "sysexOffset": 190,
@@ -5846,6 +6315,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1787933993,
+      "aliases": [],
       "index": 199,
       "cc": -1,
       "sysexOffset": 191,
@@ -5874,6 +6345,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 943626053,
+      "aliases": [],
       "index": 200,
       "cc": -1,
       "sysexOffset": 192,
@@ -5902,6 +6375,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 926848434,
+      "aliases": [],
       "index": 201,
       "cc": -1,
       "sysexOffset": 193,
@@ -5930,6 +6405,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 910070815,
+      "aliases": [],
       "index": 202,
       "cc": -1,
       "sysexOffset": 194,
@@ -5958,6 +6435,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 893293196,
+      "aliases": [],
       "index": 203,
       "cc": -1,
       "sysexOffset": 195,
@@ -5986,6 +6465,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 876515577,
+      "aliases": [],
       "index": 204,
       "cc": -1,
       "sysexOffset": 196,
@@ -6014,6 +6495,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1213399469,
+      "aliases": [],
       "index": 205,
       "cc": -1,
       "sysexOffset": 197,
@@ -6042,6 +6525,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1196621850,
+      "aliases": [],
       "index": 206,
       "cc": -1,
       "sysexOffset": 198,
@@ -6070,6 +6555,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1179844231,
+      "aliases": [],
       "index": 207,
       "cc": -1,
       "sysexOffset": 199,
@@ -6098,6 +6585,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1163066612,
+      "aliases": [],
       "index": 208,
       "cc": -1,
       "sysexOffset": 200,
@@ -6126,6 +6615,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 545320286,
+      "aliases": [],
       "index": 209,
       "cc": -1,
       "sysexOffset": 201,
@@ -6154,6 +6645,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2124802649,
+      "aliases": [],
       "index": 210,
       "cc": -1,
       "sysexOffset": 202,
@@ -6182,6 +6675,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1865156933,
+      "aliases": [],
       "index": 211,
       "cc": -1,
       "sysexOffset": 203,
@@ -6218,6 +6713,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1726512840,
+      "aliases": [],
       "index": 212,
       "cc": -1,
       "sysexOffset": 204,
@@ -6246,6 +6743,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 775231397,
+      "aliases": [],
       "index": 213,
       "cc": -1,
       "sysexOffset": 205,
@@ -6275,6 +6774,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 339881540,
+      "aliases": [],
       "index": 214,
       "cc": -1,
       "sysexOffset": 206,
@@ -6298,6 +6799,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 87,
       "sysex": false,
+      "clapId": 1523894720,
+      "aliases": [],
       "index": 215,
       "cc": -1,
       "sysexOffset": -1,
@@ -6321,6 +6824,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 88,
       "sysex": false,
+      "clapId": 1737601136,
+      "aliases": [],
       "index": 216,
       "cc": -1,
       "sysexOffset": -1,
@@ -6344,6 +6849,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 89,
       "sysex": false,
+      "clapId": 1560500004,
+      "aliases": [],
       "index": 217,
       "cc": -1,
       "sysexOffset": -1,
@@ -6367,6 +6874,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 90,
       "sysex": false,
+      "clapId": 614074101,
+      "aliases": [],
       "index": 218,
       "cc": -1,
       "sysexOffset": -1,
@@ -6390,6 +6899,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 91,
       "sysex": false,
+      "clapId": 226681448,
+      "aliases": [],
       "index": 219,
       "cc": -1,
       "sysexOffset": -1,
@@ -6413,6 +6924,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 1,
       "nrpnLsb": 92,
       "sysex": false,
+      "clapId": 419030254,
+      "aliases": [],
       "index": 220,
       "cc": -1,
       "sysexOffset": -1,
@@ -6443,6 +6956,8 @@ export const PARAMETERS_SPEC = {
         "bitShift": 0,
         "bitMask": 1
       },
+      "clapId": 1198018641,
+      "aliases": [],
       "index": 221,
       "cc": -1,
       "sysexOffset": 207,
@@ -6471,6 +6986,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 141059177,
+      "aliases": [],
       "index": 222,
       "cc": -1,
       "sysexOffset": 208,
@@ -6500,6 +7017,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 99519896,
+      "aliases": [],
       "index": 223,
       "cc": -1,
       "sysexOffset": 209,
@@ -6528,6 +7047,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1573319730,
+      "aliases": [],
       "index": 224,
       "cc": -1,
       "sysexOffset": 210,
@@ -6562,6 +7083,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1782392658,
+      "aliases": [],
       "index": 225,
       "cc": -1,
       "sysexOffset": 211,
@@ -6595,6 +7118,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 859393714,
+      "aliases": [],
       "index": 226,
       "cc": -1,
       "sysexOffset": 212,
@@ -6628,6 +7153,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 334882174,
+      "aliases": [],
       "index": 227,
       "cc": -1,
       "sysexOffset": 213,
@@ -6660,6 +7187,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1955108379,
+      "aliases": [],
       "index": 228,
       "cc": -1,
       "sysexOffset": 214,
@@ -6688,6 +7217,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2081967701,
+      "aliases": [],
       "index": 229,
       "cc": -1,
       "sysexOffset": 215,
@@ -6716,6 +7247,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 180373131,
+      "aliases": [],
       "index": 230,
       "cc": -1,
       "sysexOffset": 216,
@@ -6745,6 +7278,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 385414466,
+      "aliases": [],
       "index": 231,
       "cc": -1,
       "sysexOffset": 217,
@@ -6781,6 +7316,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1310851216,
+      "aliases": [],
       "index": 232,
       "cc": -1,
       "sysexOffset": 218,
@@ -6809,6 +7346,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 951342461,
+      "aliases": [],
       "index": 233,
       "cc": -1,
       "sysexOffset": 219,
@@ -6838,6 +7377,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 867910124,
+      "aliases": [],
       "index": 234,
       "cc": -1,
       "sysexOffset": 220,
@@ -6866,6 +7407,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 143947645,
+      "aliases": [],
       "index": 235,
       "cc": -1,
       "sysexOffset": 221,
@@ -6894,6 +7437,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1047070728,
+      "aliases": [],
       "index": 236,
       "cc": -1,
       "sysexOffset": 222,
@@ -6922,6 +7467,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2042392682,
+      "aliases": [],
       "index": 237,
       "cc": -1,
       "sysexOffset": 223,
@@ -6950,6 +7497,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 992858009,
+      "aliases": [],
       "index": 238,
       "cc": -1,
       "sysexOffset": 224,
@@ -6979,6 +7528,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1913848469,
+      "aliases": [],
       "index": 239,
       "cc": -1,
       "sysexOffset": 225,
@@ -7007,6 +7558,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 366160480,
+      "aliases": [],
       "index": 240,
       "cc": -1,
       "sysexOffset": 226,
@@ -7035,6 +7588,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1733542127,
+      "aliases": [],
       "index": 241,
       "cc": -1,
       "sysexOffset": 227,
@@ -7063,6 +7618,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1913324917,
+      "aliases": [],
       "index": 242,
       "cc": -1,
       "sysexOffset": 228,
@@ -7091,6 +7648,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1180319112,
+      "aliases": [],
       "index": 243,
       "cc": -1,
       "sysexOffset": 229,
@@ -7119,6 +7678,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2115067724,
+      "aliases": [],
       "index": 244,
       "cc": -1,
       "sysexOffset": 230,
@@ -7147,6 +7708,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2131845343,
+      "aliases": [],
       "index": 245,
       "cc": -1,
       "sysexOffset": 231,
@@ -7175,6 +7738,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1139314,
+      "aliases": [],
       "index": 246,
       "cc": -1,
       "sysexOffset": 232,
@@ -7203,6 +7768,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 17916933,
+      "aliases": [],
       "index": 247,
       "cc": -1,
       "sysexOffset": 233,
@@ -7231,6 +7798,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2047957248,
+      "aliases": [],
       "index": 248,
       "cc": -1,
       "sysexOffset": 234,
@@ -7259,6 +7828,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 232134612,
+      "aliases": [],
       "index": 249,
       "cc": -1,
       "sysexOffset": 235,
@@ -7287,6 +7858,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 248912231,
+      "aliases": [],
       "index": 250,
       "cc": -1,
       "sysexOffset": 236,
@@ -7315,6 +7888,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 265689850,
+      "aliases": [],
       "index": 251,
       "cc": -1,
       "sysexOffset": 237,
@@ -7343,6 +7918,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 282467469,
+      "aliases": [],
       "index": 252,
       "cc": -1,
       "sysexOffset": 238,
@@ -7371,6 +7948,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1664991821,
+      "aliases": [],
       "index": 253,
       "cc": -1,
       "sysexOffset": 239,
@@ -7407,6 +7986,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 685203395,
+      "aliases": [],
       "index": 254,
       "cc": -1,
       "sysexOffset": 240,
@@ -7435,6 +8016,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1092047740,
+      "aliases": [],
       "index": 255,
       "cc": -1,
       "sysexOffset": 241,
@@ -7464,6 +8047,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1813328981,
+      "aliases": [],
       "index": 256,
       "cc": -1,
       "sysexOffset": 242,
@@ -7492,6 +8077,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1198692581,
+      "aliases": [],
       "index": 257,
       "cc": -1,
       "sysexOffset": 243,
@@ -7521,6 +8108,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 307623866,
+      "aliases": [],
       "index": 258,
       "cc": -1,
       "sysexOffset": 244,
@@ -7549,6 +8138,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1220101737,
+      "aliases": [],
       "index": 259,
       "cc": -1,
       "sysexOffset": 245,
@@ -7577,6 +8168,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1007732153,
+      "aliases": [],
       "index": 260,
       "cc": -1,
       "sysexOffset": 246,
@@ -7605,6 +8198,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2088936437,
+      "aliases": [],
       "index": 261,
       "cc": -1,
       "sysexOffset": 247,
@@ -7633,6 +8228,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2072158818,
+      "aliases": [],
       "index": 262,
       "cc": -1,
       "sysexOffset": 248,
@@ -7661,6 +8258,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2055381199,
+      "aliases": [],
       "index": 263,
       "cc": -1,
       "sysexOffset": 249,
@@ -7689,6 +8288,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2038603580,
+      "aliases": [],
       "index": 264,
       "cc": -1,
       "sysexOffset": 250,
@@ -7717,6 +8318,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 2021825961,
+      "aliases": [],
       "index": 265,
       "cc": -1,
       "sysexOffset": 251,
@@ -7745,6 +8348,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 206003325,
+      "aliases": [],
       "index": 266,
       "cc": -1,
       "sysexOffset": 252,
@@ -7773,6 +8378,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 189225706,
+      "aliases": [],
       "index": 267,
       "cc": -1,
       "sysexOffset": 253,
@@ -7801,6 +8408,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 172448087,
+      "aliases": [],
       "index": 268,
       "cc": -1,
       "sysexOffset": 254,
@@ -7829,6 +8438,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 155670468,
+      "aliases": [],
       "index": 269,
       "cc": -1,
       "sysexOffset": 255,
@@ -7857,6 +8468,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1775986542,
+      "aliases": [],
       "index": 270,
       "cc": -1,
       "sysexOffset": 256,
@@ -7885,6 +8498,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 144891977,
+      "aliases": [],
       "index": 271,
       "cc": -1,
       "sysexOffset": 257,
@@ -7913,6 +8528,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1297287445,
+      "aliases": [],
       "index": 272,
       "cc": -1,
       "sysexOffset": 258,
@@ -7949,6 +8566,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 22033752,
+      "aliases": [],
       "index": 273,
       "cc": -1,
       "sysexOffset": 259,
@@ -7977,6 +8596,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1478403925,
+      "aliases": [],
       "index": 274,
       "cc": -1,
       "sysexOffset": 260,
@@ -8006,6 +8627,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 935027316,
+      "aliases": [],
       "index": 275,
       "cc": -1,
       "sysexOffset": 261,
@@ -8029,6 +8652,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 20,
       "sysex": false,
+      "clapId": 1169768880,
+      "aliases": [],
       "index": 276,
       "cc": -1,
       "sysexOffset": -1,
@@ -8052,6 +8677,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 21,
       "sysex": false,
+      "clapId": 957399296,
+      "aliases": [],
       "index": 277,
       "cc": -1,
       "sysexOffset": -1,
@@ -8075,6 +8702,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 22,
       "sysex": false,
+      "clapId": 1255625652,
+      "aliases": [],
       "index": 278,
       "cc": -1,
       "sysexOffset": -1,
@@ -8098,6 +8727,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 23,
       "sysex": false,
+      "clapId": 1659293061,
+      "aliases": [],
       "index": 279,
       "cc": -1,
       "sysexOffset": -1,
@@ -8121,6 +8752,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 24,
       "sysex": false,
+      "clapId": 2047173848,
+      "aliases": [],
       "index": 280,
       "cc": -1,
       "sysexOffset": -1,
@@ -8144,6 +8777,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 25,
       "sysex": false,
+      "clapId": 1865250270,
+      "aliases": [],
       "index": 281,
       "cc": -1,
       "sysexOffset": -1,
@@ -8174,6 +8809,8 @@ export const PARAMETERS_SPEC = {
         "bitShift": 1,
         "bitMask": 1
       },
+      "clapId": 402220924,
+      "aliases": [],
       "index": 282,
       "cc": -1,
       "sysexOffset": 262,
@@ -8202,6 +8839,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 398126278,
+      "aliases": [],
       "index": 283,
       "cc": -1,
       "sysexOffset": 263,
@@ -8231,6 +8870,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 653762175,
+      "aliases": [],
       "index": 284,
       "cc": -1,
       "sysexOffset": 264,
@@ -8259,6 +8900,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1773791371,
+      "aliases": [],
       "index": 285,
       "cc": -1,
       "sysexOffset": 265,
@@ -8293,6 +8936,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 291424619,
+      "aliases": [],
       "index": 286,
       "cc": -1,
       "sysexOffset": 266,
@@ -8326,6 +8971,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 523000681,
+      "aliases": [],
       "index": 287,
       "cc": -1,
       "sysexOffset": 267,
@@ -8359,6 +9006,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1952134113,
+      "aliases": [],
       "index": 288,
       "cc": -1,
       "sysexOffset": 268,
@@ -8391,6 +9040,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1098079720,
+      "aliases": [],
       "index": 289,
       "cc": -1,
       "sysexOffset": 269,
@@ -8419,6 +9070,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 361556076,
+      "aliases": [],
       "index": 290,
       "cc": -1,
       "sysexOffset": 270,
@@ -8447,6 +9100,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 519999580,
+      "aliases": [],
       "index": 291,
       "cc": -1,
       "sysexOffset": 271,
@@ -8476,6 +9131,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1174604213,
+      "aliases": [],
       "index": 292,
       "cc": -1,
       "sysexOffset": 272,
@@ -8512,6 +9169,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 610359917,
+      "aliases": [],
       "index": 293,
       "cc": -1,
       "sysexOffset": 273,
@@ -8540,6 +9199,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1046133802,
+      "aliases": [],
       "index": 294,
       "cc": -1,
       "sysexOffset": 274,
@@ -8569,6 +9230,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 690788083,
+      "aliases": [],
       "index": 295,
       "cc": -1,
       "sysexOffset": 275,
@@ -8597,6 +9260,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 642899780,
+      "aliases": [],
       "index": 296,
       "cc": -1,
       "sysexOffset": 276,
@@ -8625,6 +9290,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 688834939,
+      "aliases": [],
       "index": 297,
       "cc": -1,
       "sysexOffset": 277,
@@ -8653,6 +9320,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1433149653,
+      "aliases": [],
       "index": 298,
       "cc": -1,
       "sysexOffset": 278,
@@ -8681,6 +9350,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1324646230,
+      "aliases": [],
       "index": 299,
       "cc": -1,
       "sysexOffset": 279,
@@ -8710,6 +9381,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 317063398,
+      "aliases": [],
       "index": 300,
       "cc": -1,
       "sysexOffset": 280,
@@ -8738,6 +9411,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1136544901,
+      "aliases": [],
       "index": 301,
       "cc": -1,
       "sysexOffset": 281,
@@ -8766,6 +9441,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1782304268,
+      "aliases": [],
       "index": 302,
       "cc": -1,
       "sysexOffset": 282,
@@ -8794,6 +9471,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 155417924,
+      "aliases": [],
       "index": 303,
       "cc": -1,
       "sysexOffset": 283,
@@ -8822,6 +9501,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 890381945,
+      "aliases": [],
       "index": 304,
       "cc": -1,
       "sysexOffset": 284,
@@ -8850,6 +9531,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1808836465,
+      "aliases": [],
       "index": 305,
       "cc": -1,
       "sysexOffset": 285,
@@ -8878,6 +9561,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1792058846,
+      "aliases": [],
       "index": 306,
       "cc": -1,
       "sysexOffset": 286,
@@ -8906,6 +9591,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1775281227,
+      "aliases": [],
       "index": 307,
       "cc": -1,
       "sysexOffset": 287,
@@ -8934,6 +9621,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1758503608,
+      "aliases": [],
       "index": 308,
       "cc": -1,
       "sysexOffset": 288,
@@ -8962,6 +9651,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1875946941,
+      "aliases": [],
       "index": 309,
       "cc": -1,
       "sysexOffset": 289,
@@ -8990,6 +9681,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1536503193,
+      "aliases": [],
       "index": 310,
       "cc": -1,
       "sysexOffset": 290,
@@ -9018,6 +9711,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1519725574,
+      "aliases": [],
       "index": 311,
       "cc": -1,
       "sysexOffset": 291,
@@ -9046,6 +9741,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1502947955,
+      "aliases": [],
       "index": 312,
       "cc": -1,
       "sysexOffset": 292,
@@ -9074,6 +9771,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1486170336,
+      "aliases": [],
       "index": 313,
       "cc": -1,
       "sysexOffset": 293,
@@ -9102,6 +9801,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1978060498,
+      "aliases": [],
       "index": 314,
       "cc": -1,
       "sysexOffset": 294,
@@ -9138,6 +9839,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1417604620,
+      "aliases": [],
       "index": 315,
       "cc": -1,
       "sysexOffset": 295,
@@ -9166,6 +9869,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1963291049,
+      "aliases": [],
       "index": 316,
       "cc": -1,
       "sysexOffset": 296,
@@ -9195,6 +9900,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 601184968,
+      "aliases": [],
       "index": 317,
       "cc": -1,
       "sysexOffset": 297,
@@ -9223,6 +9930,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 501047834,
+      "aliases": [],
       "index": 318,
       "cc": -1,
       "sysexOffset": 298,
@@ -9252,6 +9961,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1293075269,
+      "aliases": [],
       "index": 319,
       "cc": -1,
       "sysexOffset": 299,
@@ -9280,6 +9991,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 653613308,
+      "aliases": [],
       "index": 320,
       "cc": -1,
       "sysexOffset": 300,
@@ -9308,6 +10021,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 243211856,
+      "aliases": [],
       "index": 321,
       "cc": -1,
       "sysexOffset": 301,
@@ -9336,6 +10051,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1414978352,
+      "aliases": [],
       "index": 322,
       "cc": -1,
       "sysexOffset": 302,
@@ -9364,6 +10081,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1431755971,
+      "aliases": [],
       "index": 323,
       "cc": -1,
       "sysexOffset": 303,
@@ -9392,6 +10111,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1448533590,
+      "aliases": [],
       "index": 324,
       "cc": -1,
       "sysexOffset": 304,
@@ -9420,6 +10141,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1465311209,
+      "aliases": [],
       "index": 325,
       "cc": -1,
       "sysexOffset": 305,
@@ -9448,6 +10171,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1482088828,
+      "aliases": [],
       "index": 326,
       "cc": -1,
       "sysexOffset": 306,
@@ -9476,6 +10201,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1687311624,
+      "aliases": [],
       "index": 327,
       "cc": -1,
       "sysexOffset": 307,
@@ -9504,6 +10231,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1704089243,
+      "aliases": [],
       "index": 328,
       "cc": -1,
       "sysexOffset": 308,
@@ -9532,6 +10261,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1720866862,
+      "aliases": [],
       "index": 329,
       "cc": -1,
       "sysexOffset": 309,
@@ -9560,6 +10291,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1737644481,
+      "aliases": [],
       "index": 330,
       "cc": -1,
       "sysexOffset": 310,
@@ -9588,6 +10321,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1499389545,
+      "aliases": [],
       "index": 331,
       "cc": -1,
       "sysexOffset": 311,
@@ -9616,6 +10351,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 793105598,
+      "aliases": [],
       "index": 332,
       "cc": -1,
       "sysexOffset": 312,
@@ -9644,6 +10381,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 477262836,
+      "aliases": [],
       "index": 333,
       "cc": -1,
       "sysexOffset": 313,
@@ -9680,6 +10419,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1310096511,
+      "aliases": [],
       "index": 334,
       "cc": -1,
       "sysexOffset": 314,
@@ -9708,6 +10449,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1408797352,
+      "aliases": [],
       "index": 335,
       "cc": -1,
       "sysexOffset": 315,
@@ -9737,6 +10480,8 @@ export const PARAMETERS_SPEC = {
         "byteSize": 1,
         "encoding": "Unsigned"
       },
+      "clapId": 1152165169,
+      "aliases": [],
       "index": 336,
       "cc": -1,
       "sysexOffset": 316,
@@ -9760,6 +10505,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 81,
       "sysex": false,
+      "clapId": 703946165,
+      "aliases": [],
       "index": 337,
       "cc": -1,
       "sysexOffset": -1,
@@ -9783,6 +10530,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 82,
       "sysex": false,
+      "clapId": 293544713,
+      "aliases": [],
       "index": 338,
       "cc": -1,
       "sysexOffset": -1,
@@ -9806,6 +10555,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 83,
       "sysex": false,
+      "clapId": 1441324961,
+      "aliases": [],
       "index": 339,
       "cc": -1,
       "sysexOffset": -1,
@@ -9829,6 +10580,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 84,
       "sysex": false,
+      "clapId": 779631476,
+      "aliases": [],
       "index": 340,
       "cc": -1,
       "sysexOffset": -1,
@@ -9852,6 +10605,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 85,
       "sysex": false,
+      "clapId": 761823919,
+      "aliases": [],
       "index": 341,
       "cc": -1,
       "sysexOffset": -1,
@@ -9875,6 +10630,8 @@ export const PARAMETERS_SPEC = {
       "nrpnMsb": 2,
       "nrpnLsb": 86,
       "sysex": false,
+      "clapId": 74902397,
+      "aliases": [],
       "index": 342,
       "cc": -1,
       "sysexOffset": -1,
