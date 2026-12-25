@@ -88,13 +88,11 @@ void Abdrd50PluginEngine::reset() noexcept
     uiCmdQueue_.clear();
     rawMidiQueue_.clear();
     sysexInbox_.clear();
+    pendingProgramChange_.store(-1, std::memory_order_relaxed);
     liveTransport_.pitchBendSemitones = 0.0f;
     liveTransport_.modWheel01 = 0.0f;
     liveTransport_.aftertouch01 = 0.0f;
-    scopeRing_.fill(0.0f);
-    scopeWritePos_ = 0u;
-    peakL_.store(0.0f, std::memory_order_relaxed);
-    peakR_.store(0.0f, std::memory_order_relaxed);
+    telemetry_.reset();
 }
 
 const abd::engines::EngineControlInputDescriptor*
@@ -143,6 +141,7 @@ bool Abdrd50PluginEngine::loadFactoryPreset(int index) noexcept
     la50::La50Patch patch {};
     la50::loadFactoryPresetPatch(idx, patch);
     std::lock_guard<std::mutex> lk(controlMutex_);
+    pendingProgramChange_.store(-1, std::memory_order_relaxed);
     publishPatchFromControl(patch, la50::getFactoryPresetMeta(idx).name, index);
     return true;
 }
@@ -167,7 +166,7 @@ const PluginDescriptor& getPluginDescriptor()
         "ABDRD50",
         "ABD Synths",
         "https://abdsynths.com",
-        "0.1.0",
+        "0.1.1",
         "Roland D-50 / D-550 Linear Arithmetic Synthesizer",
         'RD50',
         1024,

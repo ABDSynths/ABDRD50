@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "engineId": "la50_synth",
+  "rmsL": 0.04989967,
+  "rmsR": 0.04707212,
+  "peakL": 0.23359367,
+  "peakR": 0.21476206,
+  "dcL": 0.00181289,
+  "dcR": 0.00006665,
+  "lowBandRms": 0.02178743,
+  "midBandRms": 0.02952760,
+  "highBandRms": 0.01356158,
+  "zeroCrossRate": 0.06033333,
+  "nanInfCount": 0
+}

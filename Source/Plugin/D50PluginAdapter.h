@@ -13,6 +13,7 @@
 #include "PluginWrapper/PluginBridgeJson.h"
 #include "PluginWrapper/PluginEngineBase.h"
 #include "PluginWrapper/SpscQueue.h"
+#include "PluginWrapper/StandaloneSynthTelemetry.h"
 #include "SynthCore/FlatParamStore.h"
 #include "SynthEngines/LinearArithmetic/La50Types.h"
 #include "SynthEngines/LinearArithmetic/La50SoundEngine.h"
@@ -168,6 +169,7 @@ private:
     void updateToneMirrorSlotsLocked(std::size_t idx) noexcept;
     void publishPatchFromControl(const abd::engines::la50::La50Patch& patch, const char* presetName, int presetIndex) const noexcept;
     void drainDeferredSysexLocked() const noexcept;
+    void applyPendingProgramChangeLocked() const noexcept;
     void syncMirrorFromAudio() const noexcept;
     [[nodiscard]] std::size_t findDescriptorByEngineKey(std::string_view engineKey) const noexcept;
     bool publishBankFromIndex(abd::rompler::RomplerBankIndex& index);
@@ -221,14 +223,11 @@ private:
     // Audio-thread cache of the last applied parameter values.
     std::array<float, kParamCount> appliedParams_ {};
 
-    mutable std::array<float, kScopeSize> scopeRing_ {};
-    std::size_t scopeWritePos_ { 0u };
-    std::atomic<float> peakL_ { 0.0f };
-    std::atomic<float> peakR_ { 0.0f };
-    std::atomic<int> activeVoices_ { 0 };
+    abd::plugin::StandaloneSynthTelemetry<kScopeSize> telemetry_ {};
     std::atomic<bool> bankMounted_ { false };
     std::atomic<std::size_t> mountedWaveCount_ { 0u };
     std::atomic<int> currentPresetIndex_ { 0 };
+    mutable std::atomic<int> pendingProgramChange_ { -1 };
 };
 
 } // namespace abd::d50::plugin

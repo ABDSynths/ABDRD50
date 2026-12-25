@@ -1,0 +1,13 @@
+{
+  "schema": "abd.d50.state.v1",
+  "presetIndex": 0,
+  "presetName": "Fantasia",
+  "params": {
+    "u.p1.tvfCutoff": 74,
+    "u.p1.tvfResonance": 8,
+    "reverbBalance": 42,
+    "totalVolume": 90,
+    "bendRange": 4,
+    "keyMode": 1
+  }
+}

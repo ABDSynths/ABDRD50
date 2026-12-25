@@ -143,12 +143,7 @@ bool Abdrd50PluginEngine::processRawMidiAudio(const std::uint8_t* data, std::siz
     {
         const int prog = static_cast<int>(data[1] & 0x7Fu);
         if (prog >= 0 && prog < eng.getFactoryPresetCount())
-        {
-            eng.loadFactoryPreset(prog);
-            currentPresetIndex_.store(prog, std::memory_order_relaxed);
-            syncStoreAndCacheFromEngineAudio();
-            return true;
-        }
+            pendingProgramChange_.store(prog, std::memory_order_release);
     }
     return false;
 }
@@ -197,38 +192,15 @@ bool Abdrd50PluginEngine::renderBlock(float* outL, float* outR, int numSamples) 
 
     (void)prepareAudioState();
     auto& eng = standaloneEngine_.engine();
-    bool active = eng.renderBlock(outL, right, numSamples);
-
-    if (probe_.isEnabled())
+    const bool active = eng.renderBlock(outL, right, numSamples);
+    if (right == outL)
     {
-        for (int i = 0; i < numSamples; ++i)
-        {
-            const float p = probe_.nextSample();
-            outL[i] += p;
-            if (right != outL) right[i] += p;
-        }
-        active = true;
+        std::array<float, 2048> tmpR {};
+        const int n = std::min(numSamples, 2048);
+        std::memcpy(tmpR.data(), outL, static_cast<std::size_t>(n) * sizeof(float));
+        return telemetry_.processOutputAndCapture(outL, tmpR.data(), n, probe_, eng.activeVoiceCount(), active);
     }
-
-    float pkL = 0.0f;
-    float pkR = 0.0f;
-    for (int i = 0; i < numSamples; ++i)
-    {
-        float l = (std::isfinite(outL[i]) && std::abs(outL[i]) <= 16.0f) ? outL[i] : 0.0f;
-        float r = (std::isfinite(right[i]) && std::abs(right[i]) <= 16.0f) ? right[i] : 0.0f;
-        if (std::abs(l) < 1.0e-30f) l = 0.0f;
-        if (std::abs(r) < 1.0e-30f) r = 0.0f;
-        outL[i] = l;
-        if (right != outL) right[i] = r;
-        pkL = std::max(pkL, std::abs(l));
-        pkR = std::max(pkR, std::abs(r));
-        scopeRing_[scopeWritePos_] = 0.5f * (l + r);
-        scopeWritePos_ = (scopeWritePos_ + 1u) % kScopeSize;
-    }
-    peakL_.store(pkL, std::memory_order_relaxed);
-    peakR_.store(pkR, std::memory_order_relaxed);
-    activeVoices_.store(eng.activeVoiceCount(), std::memory_order_relaxed);
-    return active;
+    return telemetry_.processOutputAndCapture(outL, right, numSamples, probe_, eng.activeVoiceCount(), active);
 }
 
 void Abdrd50PluginEngine::processBlockBypassed(float* outL, float* outR, int numSamples) noexcept
@@ -239,10 +211,7 @@ void Abdrd50PluginEngine::processBlockBypassed(float* outL, float* outR, int num
     auto& eng = standaloneEngine_.engine();
     eng.allNotesOff();
     (void)eng.renderBlock(outL, right, numSamples);
-    std::memset(outL, 0, static_cast<std::size_t>(numSamples) * sizeof(float));
-    if (right != outL) std::memset(right, 0, static_cast<std::size_t>(numSamples) * sizeof(float));
-    peakL_.store(0.0f, std::memory_order_relaxed);
-    peakR_.store(0.0f, std::memory_order_relaxed);
+    telemetry_.clearOnBypass(outL, right, numSamples);
 }
 
 } // namespace abd::d50::plugin

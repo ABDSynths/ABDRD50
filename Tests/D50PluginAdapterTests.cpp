@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -97,6 +99,21 @@ int main()
     const std::string stateJson = plugin.serializeStateJson();
     check(stateJson.find("syxHex") != std::string::npos && plugin.deserializeStateJson(stateJson),
           "DAW JSON state round-trip with syxHex succeeds");
+
+#ifdef D50_GOLDEN_STATE_V1
+    {
+        std::ifstream ifs(D50_GOLDEN_STATE_V1);
+        std::ostringstream oss;
+        oss << ifs.rdbuf();
+        const std::string golden = oss.str();
+        float gCut = 0.0f, gRes = 0.0f, gRev = 0.0f;
+        const bool gOk = !golden.empty() && plugin.deserializeStateJson(golden)
+            && plugin.getParamByKey("u_p1_tvfCutoff", gCut) && std::abs(gCut - 74.0f) < 0.1f
+            && plugin.getParamByKey("u_p1_tvfResonance", gRes) && std::abs(gRes - 8.0f) < 0.1f
+            && plugin.getParamByKey("reverbBalance", gRev) && std::abs(gRev - 42.0f) < 0.1f;
+        check(gOk, "Frozen v1 golden_init_state.json deserializes with exact parameter fidelity");
+    }
+#endif
 
     int fxCount = 0;
     const auto* fxCat = abd::dsp::adapters::roland_la50::catalogue(fxCount);

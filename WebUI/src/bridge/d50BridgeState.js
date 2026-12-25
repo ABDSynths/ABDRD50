@@ -1,6 +1,6 @@
 import { LA50_FACTORY_NAMES, unpackLa50SyxHexToFlatParams } from '@abdsynths/shared/components/synth-engines';
 import { PARAMETERS_SPEC } from '../contracts/registry.gen.js';
-import { parseRpcResult } from './rpcResult.js';
+import { parseRpcResult, parsePresetList } from './rpcResult.js';
 
 export function buildInitialD50Presets() {
   return LA50_FACTORY_NAMES.map((name, index) => ({ index, name, categoryId: 0 }));
@@ -54,9 +54,9 @@ export function createD50BridgeState({ specs, rpc, isNative, wasmBridge, autoSta
   const refreshNativePresets = async () => {
     if (!isNative) return;
     try {
-      const obj = parseRpcResult(await rpc('getFactoryPresets', {}));
-      if (Array.isArray(obj?.presets) && obj.presets.length > 0) {
-        factoryPresets = obj.presets;
+      const list = parsePresetList(await rpc('getFactoryPresets', {}));
+      if (list.length > 0) {
+        factoryPresets = list;
         emitPresets();
         emitState();
       }

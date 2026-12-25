@@ -1,0 +1,53 @@
+{
+  "$schema": "../ABDShared/Contracts/synth_manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "productId": "abdrd50",
+  "archetype": "dedicated_synth",
+  "brand": {
+    "title": "ABDRD50",
+    "subtitle": "ROLAND D-50 LINEAR ARITHMETIC"
+  },
+  "theme": {
+    "defaultFamily": "d50",
+    "defaultPolarity": "dark",
+    "chassisMaterial": "anodized-dark",
+    "cheekStyle": "none"
+  },
+  "engine": {
+    "typeId": "la50_synth",
+    "contractId": "roland_d50",
+    "parameterSpecId": "roland_d50_parameter_spec",
+    "modulationMatrixId": null,
+    "panelExport": "createLa50EnginePanel",
+    "surfaceMode": "unitkit_blocks",
+    "drawerSkin": "pg1000"
+  },
+  "banks": {
+    "mode": "abdbank",
+    "abdModelFolder": "ABDRD50",
+    "brandFolder": "Roland/D-50",
+    "scopeModels": ["abdrd50", "abd-rd50", "roland-d50", "roland_d50", "abd-mcx0x"],
+    "graduatesFromBaseRompler": true,
+    "factoryBankId": "Roland_D50.abdbank",
+    "fixturePath": "Tests/fixtures/Roland_D50.abdbank"
+  },
+  "fxRack": ["roland_tone_eq", "roland_multi_chorus", "roland_boss_reverb"],
+  "hardwareBridge": {
+    "contractId": "roland_d50",
+    "defaultMode": "mirror"
+  },
+  "tools": {
+    "arpeggiator": true,
+    "chordModal": true,
+    "mpcPads": true,
+    "pianoRoll": true,
+    "controlSequencer": false,
+    "midiLearn": true,
+    "performanceDeck": true,
+    "liveSysExInspector": true
+  },
+  "custom": {
+    "cppHooks": null,
+    "webEntry": null
+  }
+}

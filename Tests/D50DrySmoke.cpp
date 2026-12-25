@@ -94,16 +94,28 @@ int main()
     check(stateJson.find("la50_synth") != std::string::npos && plugin.deserializeStateJson(stateJson),
           "State JSON round-trip succeeds");
 
-    const std::string presetsJson = plugin.handleCustomBridgeCall("getFactoryPresets", "{}");
-    check(presetsJson.find("Fantasia") != std::string::npos, "RPC getFactoryPresets returns Fantasia");
+    const std::string rpcPresets = plugin.handleCustomBridgeCall("getFactoryPresets", "");
+    check(rpcPresets.find("\"presets\":[{\"index\":0,") != std::string::npos
+          && rpcPresets.find("\"name\":\"Fantasia\"") != std::string::npos, "RPC getFactoryPresets returns canonical preset list");
     const std::string rpcBank = plugin.handleCustomBridgeCall("getBankStatus", "");
     const std::string rpcTelemetry = plugin.handleCustomBridgeCall("getTelemetryJson", "");
     const std::string rpcState = plugin.handleCustomBridgeCall("getStateJson", "");
     const std::string rpcUnknown = plugin.handleCustomBridgeCall("noSuchMethod", "");
-    check(rpcBank.find("\"presetCount\":") != std::string::npos, "RPC getBankStatus reports presetCount");
-    check(rpcTelemetry.find("\"peakL\"") != std::string::npos, "RPC getTelemetryJson returns telemetry");
-    check(!rpcState.empty() && rpcState.front() == '{', "RPC getStateJson returns JSON state");
-    check(rpcUnknown.find("unknown_method") != std::string::npos, "RPC unknown method reports unknown_method");
+    float reverbBefore = 0.0f;
+    (void)plugin.getParamByKey("reverbBalance", reverbBefore);
+    const std::string rpcSetState = plugin.handleCustomBridgeCall("setStateJson", R"({"stateJson":"{\"reverbBalance\":55}"})");
+    float reverbAfter = 0.0f;
+    check(rpcSetState == "{\"ok\":true}" && plugin.getParamByKey("reverbBalance", reverbAfter)
+          && std::abs(reverbAfter - 55.0f) < 0.5f, "RPC setStateJson applies state JSON");
+    const std::string rpcGetParam = plugin.handleCustomBridgeCall("getParamByKey", R"({"key":"reverbBalance"})");
+    check(rpcGetParam.find("\"ok\":true") != std::string::npos && rpcGetParam.find("\"value\":55") != std::string::npos,
+          "RPC getParamByKey returns reverbBalance 55");
+    (void)plugin.setParamByKey("reverbBalance", reverbBefore);
+    check(rpcBank.find("\"presetCount\":64") != std::string::npos, "RPC getBankStatus reports presetCount 64");
+    check(rpcTelemetry.find("\"peakL\":") != std::string::npos && rpcTelemetry.find("\"peakR\":") != std::string::npos,
+          "RPC getTelemetryJson returns peak telemetry");
+    check(rpcState.find("\"typeId\":\"la50_synth\"") != std::string::npos, "RPC getStateJson returns la50_synth state");
+    check(rpcUnknown == "{\"ok\":false,\"error\":\"unknown_method\"}", "RPC unknown method returns canonical error");
 
     // Verify MidiChaseDelay produces delayed echo audio after noteOff
     plugin.allNotesOff();

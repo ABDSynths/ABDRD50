@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getParameterSpec } from '@abdsynths/shared/contracts/parameter-catalog';
+import { MidiTranslationEngine } from '@abdsynths/shared/contracts/MidiTranslationEngine.ts';
 import { parseD50SyxBuffer } from '@abdsynths/shared/components/synth-engines';
 import { buildLa50ToneBlockRows } from '../../ABDShared/Components/SynthEngines/LinearArithmetic/la50Blocks.js';
 import { PARAMETERS_SPEC } from '../WebUI/src/contracts/registry.gen.js';
@@ -15,6 +16,17 @@ import {
 } from '../WebUI/src/bridge/d50HardwareMidiOut.js';
 
 const PND50_SYX = path.resolve(__dirname, '..', '..', '_RESOURCES', 'roland', 'D-50', 'banks docs', 'Roland D50', 'PND50-00.syx');
+
+const D50_WIRE_PARAMS = [
+  ['splitPoint', 0, 60, 24, 36, 96, 60],
+  ['afterBend', 0, 24, 12, -12, 12, 0],
+  ['u_lowEqGain', 0, 24, 12, -12, 12, 0],
+  ['u_highEqGain', 0, 24, 12, -12, 12, 0],
+  ['u_keyShift', 0, 48, 24, -24, 24, 0],
+  ['l_lowEqGain', 0, 24, 12, -12, 12, 0],
+  ['l_highEqGain', 0, 24, 12, -12, 12, 0],
+  ['l_keyShift', 0, 48, 24, -24, 24, 0],
+];
 
 describe('ABDRD50 Contract-Driven MIDI, NRPN & SysEx Mapping', () => {
   it('declares all 343 LA-50 parameters in ABDShared contract & ABDRD50 registry covering 100% of UI blocks', () => {
@@ -68,6 +80,57 @@ describe('ABDRD50 Contract-Driven MIDI, NRPN & SysEx Mapping', () => {
     const nm = encodeD50NameDt1Frame('patch', 'Fantasia');
     expect(Array.from(nm.slice(5, 8))).toEqual([0x00, 0x03, 0x00]);
     expect(nm.length).toBe(10 + 18);
+  });
+
+  it('converts wire/domain for the 8 D50 wireMin/wireMax params through MidiTranslationEngine', () => {
+    const engine = new MidiTranslationEngine(PARAMETERS_SPEC);
+    const wired = PARAMETERS_SPEC.parameters.filter((p) => p.wireMin !== undefined || p.wireMax !== undefined);
+    expect(wired.map((p) => p.id)).toEqual(D50_WIRE_PARAMS.map(([id]) => id));
+    for (const [id, wireMin, wireMax, wireDefault, domainMin, domainMax, hostDefault] of D50_WIRE_PARAMS) {
+      const meta = engine.getMeta(id);
+      expect(meta.wireMin).toBe(wireMin);
+      expect(meta.wireMax).toBe(wireMax);
+      expect(engine.wireToDomain(id, wireDefault)).toBeCloseTo(hostDefault, 6);
+      expect(engine.wireToDomain(id, wireMin)).toBeCloseTo(domainMin, 6);
+      expect(engine.wireToDomain(id, wireMax)).toBeCloseTo(domainMax, 6);
+      expect(engine.wireToDomain(id, (wireMin + wireMax) / 2)).toBeCloseTo((domainMin + domainMax) / 2, 6);
+      expect(engine.domainToWire(id, hostDefault)).toBe(wireDefault);
+      expect(engine.domainToWire(id, domainMin)).toBe(wireMin);
+      expect(engine.domainToWire(id, domainMax)).toBe(wireMax);
+      for (let wire = wireMin; wire <= wireMax; wire += 1) {
+        expect(engine.domainToWire(id, engine.wireToDomain(id, wire))).toBe(wire);
+      }
+    }
+  });
+
+  it('encodes wire/domain bytes for all 8 D50 wireMin/wireMax params in encodeD50ParamMidiMessages', () => {
+    const sharedSpec = getParameterSpec('roland_d50');
+    const sharedById = new Map(sharedSpec.parameters.map((p) => [p.id, p]));
+    const engine = new MidiTranslationEngine(PARAMETERS_SPEC);
+    expect(D50_WIRE_PARAMS).toHaveLength(8);
+    for (const [id, wireMin, wireMax, wireDefault, domainMin, domainMax, hostDefault] of D50_WIRE_PARAMS) {
+      const spec = sharedById.get(id);
+      expect(spec?.binaryPacking?.byteOffset).toBeTypeOf('number');
+      expect([spec.min, spec.max, spec.default]).toEqual([wireMin, wireMax, wireDefault]);
+      const { byteOffset } = spec.binaryPacking;
+      const addr = [(byteOffset >> 14) & 0x7f, (byteOffset >> 7) & 0x7f, byteOffset & 0x7f];
+      const cases = [
+        [domainMin, wireMin],
+        [hostDefault, wireDefault],
+        [domainMax, wireMax],
+        [(domainMin + hostDefault) / 2, (wireMin + wireDefault) / 2],
+        [(hostDefault + domainMax) / 2, (wireDefault + wireMax) / 2],
+      ];
+      for (const [domainValue, expectedWire] of cases) {
+        const msgs = encodeD50ParamMidiMessages(id, domainValue, { includeSysEx: true });
+        expect(msgs, `${id}@${domainValue}`).toHaveLength(1);
+        const dt1 = msgs[0];
+        expect(dt1[0], id).toBe(0xf0);
+        expect(Array.from(dt1.slice(5, 9)), `${id}@${domainValue}`).toEqual([...addr, expectedWire]);
+        expect(dt1[dt1.length - 2], id).toBe(rolandChecksum7Bit(Array.from(dt1.slice(5, -2))));
+        expect(expectedWire, `${id}@${domainValue}`).toBe(engine.domainToWire(id, domainValue));
+      }
+    }
   });
 
   it('builds valid DT1 bulk patch frame and parses PND50-00.syx 64-patch bank', () => {

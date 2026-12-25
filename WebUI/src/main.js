@@ -2,19 +2,20 @@ import '@abdsynths/midi-keyb/keyboard.css';
 import '@abdsynths/shared/styles';
 import './styles/d50-standalone.css';
 
-import { createNoticeService, createStandaloneSynthShell, createThemeManager, getThemeFamily } from '@abdsynths/shared/components';
-import { openHardwareMidiModal } from '@abdsynths/shared/components/BankManager/index.js';
+import { createNoticeService } from '@abdsynths/shared/components/NoticeService/index.js';
+import { createStandaloneSynthShell } from '@abdsynths/shared/components/UnitKit/unitStandaloneShell.js';
+import { createThemeManager } from '@abdsynths/shared/components/Theme/ThemeManager.js';
+import { getThemeFamily } from '@abdsynths/shared/components/Theme/themeCatalog.js';
 import rolandD50Contract from '@abdsynths/shared/contracts/roland_d50.json';
 import { createWorkspaceStorageDriver } from '@abdsynths/shared/utils/BanksStorage/index.js';
-import { createLa50EnginePanel } from '@abdsynths/shared/components/synth-engines';
-import { createDisplayStateBus } from '@abdsynths/shared/components/unit-kit';
+import { createLa50EnginePanel } from '@abdsynths/shared/components/SynthEngines/LinearArithmetic/La50EnginePanel.js';
+import { createDisplayStateBus } from '@abdsynths/shared/components/LcdDisplay/displayStateBus.js';
 import { createD50Bridge } from './bridge/d50Bridge.js';
 import { createD50HardwareDiscovery } from './bridge/d50HardwareDiscovery.js';
 import { getLocale, initI18n, t } from './i18n/index.js';
 import { buildD50NavMenus, createNavRightHud } from './ui/navBarSetup.js';
 import { mountTopLcdBar } from './ui/topLcdBar.js';
 import { D50_STANDALONE_UNIT_ID, createD50BlockDrawer } from './ui/drawerSetup.js';
-import { openD50UnifiedBankModal } from './ui/bankSetup.js';
 import { createD50ToolsController } from './ui/d50ToolsController.js';
 import { createD50FxRackController } from './ui/d50FxRack.js';
 import { createD50ToolsModals } from './ui/toolsModals.js';
@@ -40,7 +41,6 @@ export async function mountStandaloneD50(rootEl, options = {}) {
   if (typeof localStorage !== 'undefined' && !localStorage.getItem('abdrd50.polarity')) themeMgr.setScheme(polarity);
   else polarity = themeMgr.getRenderedScheme();
   let activeFamily = themeMgr.getFamily();
-
   const displayBus = createDisplayStateBus({ idleTitle: bridge.getPresetName?.() || 'Fantasia' });
   const compareCtrl = createD50CompareController(bridge, displayBus);
   let panel = null; let shell = null; let kbd = null; let topLcd = null; let compareBtn = null; let notices = null;
@@ -61,7 +61,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
     onInitAudio: () => { void bridge.initAudio(); }, onOpenAudioMidi: () => { void settings.open(); },
     onRouteMode: (mode) => { bridge.setRouteMode(mode); hud.setRouteMode(mode); },
     onScanHardware: () => {
-      void openHardwareMidiModal({ contracts: [rolandD50Contract], locale, onStatusChange: (st) => { hud.setHardwareStatus({ connected: Boolean(st?.connected), portName: st?.deviceName || '' }); hardwareReady = Boolean(st?.connected); setNavMenus(); } });
+      void import('@abdsynths/shared/components/BankManager/index.js').then(({ openHardwareMidiModal }) => openHardwareMidiModal({ contracts: [rolandD50Contract], locale, onStatusChange: (st) => { hud.setHardwareStatus({ connected: Boolean(st?.connected), portName: st?.deviceName || '' }); hardwareReady = Boolean(st?.connected); setNavMenus(); } }));
       void hwDiscovery.scan();
     },
     onToggleTheme: () => applyThemeFamilyAndPolarity(activeFamily, polarity === 'dark' ? 'light' : 'dark'),
@@ -71,7 +71,6 @@ export async function mountStandaloneD50(rootEl, options = {}) {
     onRestored: () => { panel?.syncFromBridge(); topLcd?.sync(); blockDrawer.sync(); },
     onStatus: (st) => hud.setHistoryStatus(st),
   });
-
   function applyThemeFamilyAndPolarity(nextFam, nextPol) {
     if (nextFam) themeMgr.setFamily(nextFam);
     if (nextPol === 'light' || nextPol === 'dark') themeMgr.setScheme(nextPol);
@@ -91,12 +90,11 @@ export async function mountStandaloneD50(rootEl, options = {}) {
       shell.navBar.setActiveValues?.({ ...(shell.navBar.options.activeValues || {}), setThemeFamily: activeFamily, switchLocale: locale });
     }
   }
-
   const handleMenuAction = createD50MenuActionHandler({
     bridge, getPanel: () => panel, getTopLcd: () => topLcd, getCompareBtn: () => compareBtn, compareCtrl,
     getActiveFamily: () => activeFamily, getPolarity: () => polarity, getLocale: () => locale,
     applyThemeFamilyAndPolarity, setLocaleAll, hwDiscovery, tools, toolsModals, fxRack, settings, patchHistory,
-    openUnifiedBankModal: openD50UnifiedBankModal, getNotices: () => notices, midiLearn,
+    openUnifiedBankModal: (opts) => import('./ui/bankSetup.js').then((m) => m.openD50UnifiedBankModal(opts)), getNotices: () => notices, midiLearn,
   });
 
   const BRAND = { title: 'ABDRD50', subtitle: 'ROLAND D-50 LINEAR ARITHMETIC' };
@@ -108,7 +106,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
       brand: BRAND, brandPosition: 'tabs',
       locale, menus: buildD50NavMenus(), rightSlot: hud.el, enableGlobalShortcuts: true,
       activeValues: { setThemeFamily: activeFamily, switchLocale: locale },
-      aboutDialog: { appName: t('navbar.aboutTitle'), subtitle: t('navbar.aboutSubtitle'), version: '0.1.0', repo: 'ajabadia/ABDRD50', imageSrc: './assets/models/roland-d50.webp' },
+      aboutDialog: { appName: t('navbar.aboutTitle'), subtitle: t('navbar.aboutSubtitle'), version: '0.1.1', repo: 'ajabadia/ABDRD50', imageSrc: './assets/models/roland-d50.webp' },
       onAction: handleMenuAction,
     },
     onThemeChange: (id, pol) => { document.body?.setAttribute('data-theme', id); hud.setPolarity(pol); },

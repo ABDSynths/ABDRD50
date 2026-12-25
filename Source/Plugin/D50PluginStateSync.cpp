@@ -121,9 +121,20 @@ void Abdrd50PluginEngine::drainDeferredSysexLocked() const noexcept
     }
 }
 
+void Abdrd50PluginEngine::applyPendingProgramChangeLocked() const noexcept
+{
+    const int pc = pendingProgramChange_.exchange(-1, std::memory_order_acq_rel);
+    if (pc < 0 || pc >= static_cast<int>(la50::kFactoryPresetCount)) return;
+    const auto idx = static_cast<std::size_t>(pc);
+    la50::La50Patch patch {};
+    la50::loadFactoryPresetPatch(idx, patch);
+    publishPatchFromControl(patch, la50::getFactoryPresetMeta(idx).name, pc);
+}
+
 void Abdrd50PluginEngine::syncMirrorFromAudio() const noexcept
 {
     std::lock_guard<std::mutex> lk(controlMutex_);
+    applyPendingProgramChangeLocked();
     drainDeferredSysexLocked();
 
     AudioPatchMailbox& mb = audioMailbox_;

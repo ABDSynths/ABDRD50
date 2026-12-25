@@ -1,6 +1,0 @@
-D50PluginAdapterTests 40 0.0181492
-D50AudioThreadSafetyTests 11 0.0253853
-ABDRD50_DrySmoke 3 0.0157237
-D50Mt32DeferredSysexTests 1 0.0435399
-ABDRD50_NativeParity 1 0.0373006
----

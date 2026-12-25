@@ -1,6 +1,6 @@
 {
   "name": "abdrd50",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "ABDRD50 — Roland D-50 / D-550 Linear Arithmetic Synthesizer (ABDShared::LinearArithmetic)",
   "type": "module",

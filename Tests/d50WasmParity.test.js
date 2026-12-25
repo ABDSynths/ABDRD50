@@ -82,7 +82,7 @@ function findNativeParity() {
     : ['build/Release/ABDRD50_NativeParity', 'build/ABDRD50_NativeParity'];
   const candidates = [
     process.env.ABDRD50_NATIVE_PARITY,
-    ...['build_headless', 'build-dry', 'build'].flatMap((dir) =>
+    ...['build-headless', 'build_headless', 'build-dry', 'build'].flatMap((dir) =>
       names.flatMap((name) => [
         path.join(ROOT, dir, path.dirname(name) === 'Build/Release' ? 'Release' : path.dirname(name), path.basename(name)),
         path.join(ROOT, dir, path.basename(name)),

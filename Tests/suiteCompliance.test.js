@@ -1,9 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { runStandaloneSynthCertification } from '@abdsynths/shared/standalone-host/certification';
+import manifest from '../synth.manifest.json';
+import { createD50Bridge } from '../WebUI/src/bridge/d50Bridge.js';
 import { PARAMETERS_SPEC } from '../WebUI/src/contracts/registry.gen.js';
 
 const ROOT = path.resolve(__dirname, '..');
+
+runStandaloneSynthCertification({
+  synthRoot: ROOT,
+  manifest,
+  createBridge: createD50Bridge,
+  sampleParamKey: 'u.p1.tvfCutoff',
+  sampleParamValue: 64,
+  expectedMinParams: 200,
+  requireWasmBinary: true,
+});
 
 function walk(dir, exts) {
   const out = [];
@@ -18,10 +31,11 @@ function walk(dir, exts) {
 }
 
 describe('ABDRD50 Suite Standards Compliance', () => {
-  it('keeps all JS/TS/CSS files under WebUI/src and Tests strictly < 200 lines and main.js < 150 lines', () => {
+  it('keeps all JS/MJS/TS/CSS files under WebUI/src, Tests, and Scripts strictly < 200 lines and main.js < 150 lines', () => {
     const files = [
       ...walk(path.join(ROOT, 'WebUI', 'src'), ['.js', '.ts', '.css']),
       ...walk(path.join(ROOT, 'Tests'), ['.js', '.ts']),
+      ...walk(path.join(ROOT, 'Scripts'), ['.js', '.mjs']),
     ];
     expect(files.length).toBeGreaterThan(0);
     for (const f of files) {
@@ -93,14 +107,18 @@ describe('ABDRD50 Suite Standards Compliance', () => {
     expect(fs.existsSync(path.join(ROOT, 'WebUI', 'src', 'wasm', 'abdrd50_dsp.js'))).toBe(false);
   });
 
-  it('aligns parameters_schema.json totalParameters with ParameterRegistry.gen.h and registry.gen.js', () => {
-    const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'Source', 'State', 'parameters_schema.json'), 'utf8'));
+  it('aligns D50 Contracts/roland_d50_parameters_schema.json with ParameterRegistry.gen.h, registry.gen.js, and synth.manifest.json', () => {
+    const schemaPath = path.join(ROOT, 'Contracts', 'roland_d50_parameters_schema.json');
+    const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'synth.manifest.json'), 'utf8'));
     const registry = fs.readFileSync(path.join(ROOT, 'Source', 'Generated', 'ParameterRegistry.gen.h'), 'utf8');
     const match = registry.match(/kParameterCount\s*=\s*(\d+)/);
     expect(match).not.toBeNull();
     expect(schema.totalParameters).toBe(schema.parameters.length);
     expect(schema.totalParameters).toBe(Number(match[1]));
     expect(PARAMETERS_SPEC.parameters.length).toBe(schema.totalParameters);
+    expect(manifest.productId).toBe('abdrd50');
+    expect(manifest.engine.parameterSpecId).toBe('roland_d50_parameter_spec');
   });
 
   it('uses canonical ABDShared LA-50 FX, PG-1000 fader skin, and zero <select> in standalone LA-50 views', () => {

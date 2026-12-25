@@ -6,6 +6,7 @@ import {
   parseD50SyxBuffer,
   unpackLa50SyxHexToFlatParams,
 } from '@abdsynths/shared/components/synth-engines';
+import { createGestureTracker } from '@abdsynths/shared/components';
 import { encodeD50NameDt1Frame, encodeD50ParamMidiMessages, getD50ParamIndex } from './d50HardwareMidiOut.js';
 import { createD50BridgeState } from './d50BridgeState.js';
 import { createBankMountHelper, createD50MidiRouter, encodeD50BankSyx } from './d50BridgeMidi.js';
@@ -25,6 +26,7 @@ export function createD50Bridge(options = {}) {
     wasmUrls: ['/wasm/abdrd50_dsp.wasm', './wasm/abdrd50_dsp.wasm'],
   }) : null;
   const client = createWebViewBridgeClient({ wasmBridge });
+  const gestures = createGestureTracker({ beginGesture: (k) => client.beginGesture(k), endGesture: (k) => client.endGesture(k) }, { win });
   const nativeMidi = isNative ? createNativeMidiInput(win) : null;
   const rpc = async (method, args = {}) => {
     if (typeof options.customRpc === 'function') return options.customRpc(method, args);
@@ -97,7 +99,7 @@ export function createD50Bridge(options = {}) {
   };
 
   const destroy = () => {
-    client.dispose?.(); nativeMidi?.destroy(); st.stop(); wasmBridge?.destroy?.();
+    gestures.destroy?.(); client.dispose?.(); nativeMidi?.destroy(); st.stop(); wasmBridge?.destroy?.();
     stateCbs.clear(); presetsCbs.clear(); telCbs.clear(); audioCbs.clear(); midiCbs.clear(); sysexCbs.clear();
   };
   return {
@@ -105,9 +107,9 @@ export function createD50Bridge(options = {}) {
     getState: () => ({ ...st.state, presetIndex: st.getPresetIndex(), presetName: st.getPresetName(), syxHex: st.getSyxHex() }),
     getParam: (k) => st.state[k],
     setParam: applyParamLocal,
-    beginGesture: (k) => client.beginGesture(k),
-    endGesture: (k) => client.endGesture(k),
-    endAllGestures: () => client.endAllGestures(),
+    beginGesture: (k) => gestures.beginGesture(k),
+    endGesture: (k) => gestures.endGesture(k),
+    endAllGestures: () => gestures.endAllGestures(),
     setChordConfig: (cfg = {}) => {
       chordCfg.enabled = Boolean(cfg.enabled);
       chordCfg.intervals = Array.isArray(cfg.intervals) && cfg.intervals.length ? cfg.intervals.slice() : [0];

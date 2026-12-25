@@ -112,14 +112,13 @@ int main()
         check(choc::json::parse(state).isObject(), "Hammer: state JSON remains valid after concurrent updates");
     }
 
-    // (b) Program Change + factory preset + RPC MIDI applied from queue on the audio thread, 0 allocs.
+    // (b) Program Change is deferred to pendingProgramChange_ on the RT thread and consumed outside it, 0 allocs.
     {
         abd::d50::plugin::Abdrd50PluginEngine plugin;
         plugin.prepare(48000.0, 256);
         plugin.loadFactoryPreset(0);
         std::vector<float> L(256, 0.0f), R(256, 0.0f);
         (void)plugin.renderBlock(L.data(), R.data(), 256);
-
         check(plugin.handleCustomBridgeCall("handleRawMidi", "{\"bytes\":[192,5]}") == "{\"ok\":true}",
               "PC: RPC handleRawMidi queues program change");
         std::uint64_t rtAllocs = 0u;
@@ -128,18 +127,20 @@ int main()
             (void)plugin.renderBlock(L.data(), R.data(), 256);
             rtAllocs = guard.allocCount();
         }
+        check(std::string(plugin.getCurrentPresetName()) == std::string(plugin.getFactoryPresetName(0)),
+              "PC: renderBlock leaves program change pending off the RT path");
         const std::string state = plugin.serializeStateJson();
         const std::string name = plugin.getCurrentPresetName();
-        const auto expected = std::string(plugin.getFactoryPresetName(5));
-        check(name == expected, "PC: program 5 applied to engine on render (preset name updated)");
+        check(name == std::string(plugin.getFactoryPresetName(5)), "PC: program 5 consumed outside RT thread (preset name updated)");
         check(state.find("\"presetIndex\":5") != std::string::npos, "PC: serialized state reports preset index 5");
-        check(rtAllocs == 0u, "PC: queued program change applies in renderBlock with 0 heap allocations");
-
+        check(rtAllocs == 0u, "PC: queued program change stays off RT with 0 heap allocations");
         std::array<std::uint8_t, 2> pc {{ 0xC0, 9 }};
         plugin.handleRawMidi(pc.data(), pc.size());
+        const std::string beforeConsume = plugin.getCurrentPresetName();
+        check(beforeConsume == name, "PC: direct handleRawMidi defers program change off RT");
         (void)plugin.serializeStateJson();
         check(std::string(plugin.getCurrentPresetName()) == std::string(plugin.getFactoryPresetName(9)),
-              "PC: direct handleRawMidi applies program change");
+              "PC: direct handleRawMidi program change consumed outside RT thread");
     }
 
     // (c) Bank mount snapshot published while rendering: no drops, pool swapped on audio thread.

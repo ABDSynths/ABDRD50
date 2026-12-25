@@ -1,10 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
-project(ABDRD50_Headless VERSION 0.1.0 LANGUAGES CXX)
+project(ABDRD50_Headless VERSION 0.1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
 enable_testing()
 
 if(NOT ABDSHARED_CODE_DIR AND DEFINED ENV{ABDSHARED_CODE_DIR})
@@ -13,6 +12,7 @@ endif()
 if(NOT ABDSHARED_CODE_DIR)
     set(ABDSHARED_CODE_DIR "${CMAKE_CURRENT_LIST_DIR}/../ABDShared/Code")
 endif()
+
 set(ABDSHARED_BUILD_SYNTHCORE_TESTS OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_SYNTHENGINES_TESTS OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_DSPCORE_TESTS OFF CACHE BOOL "" FORCE)
@@ -23,6 +23,7 @@ set(ABDSHARED_BUILD_BANKMANAGER OFF CACHE BOOL "" FORCE)
 set(ABDSHARED_BUILD_PLUGINWRAPPER OFF CACHE BOOL "" FORCE)
 
 add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
+include("${ABDSHARED_CODE_DIR}/PluginWrapper/SynthFactory.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/DspSources.cmake")
 
 set(ABDRD50_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/Tests/fixtures/Roland_D50.abdbank"
@@ -30,31 +31,11 @@ set(ABDRD50_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/Tests/fixtures/Roland_D50.
 get_filename_component(ABDRD50_TEST_BANK_PATH_ABS "${ABDRD50_TEST_BANK_PATH}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 file(TO_CMAKE_PATH "${ABDRD50_TEST_BANK_PATH_ABS}" ABDRD50_TEST_BANK_PATH_CMAKE)
 
-function(abdrd50_add_test target)
-    add_executable(${target} ${ARGN} ${ABDRD50_ADAPTER_SOURCES})
-    target_include_directories(${target} PRIVATE
-        "${CMAKE_CURRENT_LIST_DIR}/Source"
-        "${ABDSHARED_CODE_DIR}"
-        "${ABDSHARED_CODE_DIR}/../SDKs/choc"
-    )
-    target_compile_definitions(${target} PRIVATE
-        ABDRD50_TEST_BANK_PATH="${ABDRD50_TEST_BANK_PATH_CMAKE}"
-    )
-    target_link_libraries(${target} PRIVATE
-        ABDShared::LinearArithmetic
-        ABDShared::StructuredRompler
-        ABDShared::SynthEngines
-        ABDShared::SynthCore
-        ABDShared::DspCore
-        ABDShared::DspEffects
-        ABDShared::DiagnosticProbe
-        ABDShared::Testing
-    )
-    add_test(NAME ${target} COMMAND ${target})
-endfunction()
+set(_d50_libs ABDShared::LinearArithmetic ABDShared::StructuredRompler ABDShared::SynthEngines ABDShared::SynthCore ABDShared::DspCore ABDShared::DspEffects ABDShared::DiagnosticProbe ABDShared::Testing)
+set(_d50_defs ABDRD50_TEST_BANK_PATH="${ABDRD50_TEST_BANK_PATH_CMAKE}" D50_GOLDEN_STATE_V1="${CMAKE_CURRENT_LIST_DIR}/Tests/state/v1/golden_init_state.json")
 
-abdrd50_add_test(D50PluginAdapterTests Tests/D50PluginAdapterTests.cpp)
-abdrd50_add_test(D50AudioThreadSafetyTests Tests/D50AudioThreadSafetyTests.cpp)
-abdrd50_add_test(D50Mt32DeferredSysexTests Tests/D50Mt32DeferredSysexTests.cpp)
-abdrd50_add_test(ABDRD50_DrySmoke Tests/D50DrySmoke.cpp)
-abdrd50_add_test(ABDRD50_NativeParity Tests/D50NativeParity.cpp)
+abd_add_synth_headless_test(NAME D50PluginAdapterTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50PluginAdapterTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
+abd_add_synth_headless_test(NAME D50AudioThreadSafetyTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50AudioThreadSafetyTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
+abd_add_synth_headless_test(NAME D50Mt32DeferredSysexTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50Mt32DeferredSysexTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
+abd_add_synth_headless_test(NAME ABDRD50_DrySmoke ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50DrySmoke.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
+abd_add_synth_headless_test(NAME ABDRD50_NativeParity ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50NativeParity.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
