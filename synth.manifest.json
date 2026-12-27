@@ -1,6 +1,7 @@
 {
   "$schema": "../ABDShared/Contracts/synth_manifest.schema.json",
   "schemaVersion": "1.0.0",
+  "version": "0.1.1",
   "productId": "abdrd50",
   "archetype": "dedicated_synth",
   "brand": {
@@ -26,12 +27,22 @@
     "mode": "abdbank",
     "abdModelFolder": "ABDRD50",
     "brandFolder": "Roland/D-50",
-    "scopeModels": ["abdrd50", "abd-rd50", "roland-d50", "roland_d50", "abd-mcx0x"],
+    "scopeModels": [
+      "abdrd50",
+      "abd-rd50",
+      "roland-d50",
+      "roland_d50",
+      "abd-mcx0x"
+    ],
     "graduatesFromBaseRompler": true,
     "factoryBankId": "Roland_D50.abdbank",
     "fixturePath": "Tests/fixtures/Roland_D50.abdbank"
   },
-  "fxRack": ["roland_tone_eq", "roland_multi_chorus", "roland_boss_reverb"],
+  "fxRack": [
+    "roland_tone_eq",
+    "roland_multi_chorus",
+    "roland_boss_reverb"
+  ],
   "hardwareBridge": {
     "contractId": "roland_d50",
     "defaultMode": "mirror"
@@ -49,5 +60,11 @@
   "custom": {
     "cppHooks": null,
     "webEntry": null
+  },
+  "workspace": {
+    "requiredRepos": [
+      "ABDShared",
+      "ABDFactoryBanks"
+    ]
   }
 }

@@ -7,32 +7,22 @@ endif()
 if(DEFINED ENV{ABDSHARED_CODE_DIR} AND NOT DEFINED ABDSHARED_CODE_DIR)
     set(ABDSHARED_CODE_DIR "$ENV{ABDSHARED_CODE_DIR}")
 endif()
-if(NOT DEFINED ABDSHARED_CODE_DIR)
+if(NOT DEFINED ABDSHARED_CODE_DIR OR "${ABDSHARED_CODE_DIR}" STREQUAL "")
     set(ABDSHARED_CODE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../ABDShared/Code")
 endif()
-set(ABDSHARED_CODE_DIR "${ABDSHARED_CODE_DIR}" CACHE PATH "Path to ABDShared Code directory")
-
-include("${ABDSHARED_CODE_DIR}/PluginWrapper/PluginWrapper.cmake")
-abd_init_dry_project()
-add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
-include("${ABDSHARED_CODE_DIR}/PluginWrapper/SynthFactory.cmake")
+include("${ABDSHARED_CODE_DIR}/PluginWrapper/ABDRSynthTemplate.cmake")
 
 set(D50_ROOT "${CMAKE_CURRENT_LIST_DIR}/..")
 include("${D50_ROOT}/DspSources.cmake")
 
-abd_declare_synth_engine(
-    TARGET abdrd50_engine
-    ROOT_DIR "${D50_ROOT}"
-    SOURCES ${ABDRD50_ADAPTER_SOURCES}
-    COMPILE_DEFS ABDRD50_HAS_WORKSPACE_SEEDER=1
-    LINK_LIBS ABDShared::LinearArithmetic ABDShared::StructuredRompler ABDShared::SynthEngines ABDShared::SynthCore ABDShared::DspCore ABDShared::DspEffects ABDShared::DiagnosticProbe ABDShared::PluginWrapper
-)
-
-abd_declare_synth_plugin_from_manifest(
+abd_synth_template_dry(
     TARGET ABDRD50
     ROOT_DIR "${D50_ROOT}"
     ENGINE_LIB abdrd50_engine
-    VERSION "0.1.1"
+    SOURCES ${ABDRD50_ADAPTER_SOURCES}
+    COMPILE_DEFS ABDRD50_HAS_WORKSPACE_SEEDER=1
+    LINK_LIBS ABDShared::LinearArithmetic ABDShared::StructuredRompler ABDShared::SynthEngines ABDShared::SynthCore ABDShared::DspCore ABDShared::DspEffects ABDShared::DiagnosticProbe ABDShared::PluginWrapper
+    GOLDEN_FILE "${D50_ROOT}/Tests/fixtures/golden_audio.json"
 )
 
 set(ABDRD50_TEST_BANK_PATH "${D50_ROOT}/Tests/fixtures/Roland_D50.abdbank"
@@ -49,9 +39,3 @@ abd_add_synth_headless_test(
     COMPILE_DEFS ABDRD50_TEST_BANK_PATH="${ABDRD50_TEST_BANK_PATH_CMAKE}"
 )
 
-abd_add_synth_tier1_gate(
-    TARGET ABDRD50_Tier1Gate
-    PLUGIN_TARGET ABDRD50
-    ENGINE_LIB abdrd50_engine
-    GOLDEN_FILE "${D50_ROOT}/Tests/fixtures/golden_audio.json"
-)
