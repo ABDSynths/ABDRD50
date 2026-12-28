@@ -173,7 +173,7 @@ export function attachD50FileDrop(targetEl, bridge, notices) {
     return ok;
   };
   const router = createFileDropRouter(targetEl, {
-    routes: [{ id: 'd50-file', extensions: ['.syx', '.d50', '.abdbank'], handle: handleFile }],
+    routes: [{ id: 'd50-file', extensions: ['.syx', '.d50', '.bin', '.abdbank'], handle: handleFile }],
   });
   return () => router?.destroy?.();
 }

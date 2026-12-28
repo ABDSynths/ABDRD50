@@ -20,7 +20,7 @@ export function createD50MenuActionHandler(ctx) {
     const notices = ctx.getNotices?.() ?? ctx.notices;
     const inp = document.createElement('input');
     inp.type = 'file';
-    inp.accept = '.syx,.d50';
+    inp.accept = '.syx,.d50,.bin';
     inp.addEventListener('change', async () => {
       const file = inp.files?.[0];
       if (!file) return;

@@ -73,7 +73,7 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
 
   const mountWorkspaceBank = async (bank) => {
     const rel = String(bank?.relPath || '');
-    if (!bank || bank.isBuiltIn || !rel || rel.startsWith('builtin:') || /\.syx$/i.test(rel)) return false;
+    if (!bank || bank.isBuiltIn || !rel || rel.startsWith('builtin:') || /\.(syx|bin)$/i.test(rel)) return false;
     if (mountedBankRel === rel) return true;
     const filePath = resolveBankFilePath(bank);
     if (!filePath) return false;
@@ -129,7 +129,7 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
     },
     onLoadBank: async (bank) => {
       const rel = String(bank?.relPath || '');
-      if (/\.syx$/i.test(rel)) {
+      if (/\.(syx|bin)$/i.test(rel)) {
         const bytes = await readD50FileBytes(storageDriver, rel);
         return bytes?.length ? importSyxBytes(bridge, bytes) : false;
       }

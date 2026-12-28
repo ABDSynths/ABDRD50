@@ -8,6 +8,7 @@ import {
 } from '@abdsynths/shared/components/synth-engines';
 import { createGestureTracker } from '@abdsynths/shared/components';
 import { encodeD50NameDt1Frame, encodeD50ParamMidiMessages, getD50ParamIndex } from './d50HardwareMidiOut.js';
+import { parseD50BankBuffer } from './d50KoaBinCodec.js';
 import { createD50BridgeState } from './d50BridgeState.js';
 import { createBankMountHelper, createD50MidiRouter, encodeD50BankSyx } from './d50BridgeMidi.js';
 import { createNativeMidiInput } from './d50BridgeNativeMidi.js';
@@ -149,7 +150,7 @@ export function createD50Bridge(options = {}) {
       if (isNative) void rpc('setSustainPedal', { down: Boolean(down) }); else sendRawMidi([0xb0 | ((router.getTargetMidiChannel() - 1) & 0x0f), 64, down ? 127 : 0]);
     },
     importSyxBuffer: async (bytes) => {
-      const patches = parseD50SyxBuffer(bytes);
+      const patches = parseD50BankBuffer(bytes);
       if (!patches.length) return [];
       if (patches.length > 1) { st.setBankPatches(patches); await st.loadFactoryPreset(0); return patches; }
       const first = patches[0];

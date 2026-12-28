@@ -1,5 +1,5 @@
 import { base64ToBytes, readZipEntriesAsync } from '@abdsynths/bank-manager-workspace';
-import { parseD50SyxBuffer } from '@abdsynths/shared/components/synth-engines';
+import { parseD50BankBuffer } from '../bridge/d50KoaBinCodec.js';
 
 export const D50_SCOPE_MODELS = ['abdrd50', 'abd-rd50', 'roland-d50', 'roland_d50', 'abd-mcx0x'];
 export const D50_CATALOG = [
@@ -21,15 +21,15 @@ export async function readManifestFromZip(bytes) {
 export const d50Registry = {
   async decodeFile(bytes, hints) {
     const rel = String(hints?.relPath || '');
-    if (/\.syx$/i.test(rel)) {
-      const patches = parseD50SyxBuffer(bytes);
+    if (/\.(syx|bin)$/i.test(rel)) {
+      const patches = parseD50BankBuffer(bytes);
       return {
         modelId: 'roland-d50',
         confidence: patches.length ? 'high' : 'low',
         bankName: rel.split('/').pop() || 'D-50 SysEx Bank',
         author: 'Roland D-50 SysEx',
         presetCount: patches.length,
-        formatId: 'roland_d50_syx',
+        formatId: /\.bin$/i.test(rel) ? 'roland_d50_bin' : 'roland_d50_syx',
       };
     }
     const m = await readManifestFromZip(bytes);
@@ -86,8 +86,8 @@ export async function loadD50BankPresets({ bank, meta = [], storageDriver }) {
   }
   if (rel) {
     const bytes = await readD50FileBytes(storageDriver, rel);
-    if (bytes && /\.syx$/i.test(rel)) {
-      const list = parseD50SyxBuffer(bytes).map((p, idx) => ({
+    if (bytes && /\.(syx|bin)$/i.test(rel)) {
+      const list = parseD50BankBuffer(bytes).map((p, idx) => ({
         index: idx,
         name: p.name || `Patch ${idx + 1}`,
         syxHex: p.syxHex,
