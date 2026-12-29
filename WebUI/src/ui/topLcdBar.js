@@ -22,7 +22,7 @@ function localizeLcdMenu(menuModel) {
 }
 
 function buildLcdMenu(bridge) {
-  const presets = bridge?.listFactoryPresets?.() || [];
+  const presets = (bridge?.getFactoryPresets?.() || []).map((p) => p.name);
   return localizeLcdMenu([
     { label: '', sub: presets.map((name, idx) => ({ label: name.slice(0, 18), type: 'action', paramId: `PRESET:${idx}` })) },
     { label: '', sub: [
@@ -76,9 +76,9 @@ export function mountTopLcdBar(hostEl, bridge, callbacks = {}) {
   hostEl.appendChild(bar);
 
   const menuModel = buildLcdMenu(bridge);
-  let lastMenuPresetCount = (bridge.listFactoryPresets?.() || []).length;
+  let lastMenuPresetCount = (bridge.getFactoryPresets?.() || []).length;
   const syncMenuPresets = () => {
-    const curPresets = bridge.listFactoryPresets?.() || [];
+    const curPresets = (bridge.getFactoryPresets?.() || []).map((p) => p.name);
     if (curPresets.length === lastMenuPresetCount) return;
     lastMenuPresetCount = curPresets.length;
     menuModel[0].sub = curPresets.map((name, idx) => ({ label: name.slice(0, 18), type: 'action', paramId: `PRESET:${idx}` }));
@@ -96,7 +96,7 @@ export function mountTopLcdBar(hostEl, bridge, callbacks = {}) {
           String(lines.bot || lines.mid || '').slice(0, 18),
         ];
       }
-      const curPresets = bridge.listFactoryPresets?.() || [];
+      const curPresets = bridge.getFactoryPresets?.() || [];
       const idx = bridge.getPresetIndex?.() ?? 0;
       const total = Math.max(1, curPresets.length);
       return [`D-50 P${String(idx + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`, (bridge.getPresetName?.() || 'Fantasia').slice(0, 18)];
@@ -126,7 +126,7 @@ export function mountTopLcdBar(hostEl, bridge, callbacks = {}) {
   });
 
   const stepPreset = (delta) => {
-    const curPresets = bridge.listFactoryPresets?.() || [];
+    const curPresets = bridge.getFactoryPresets?.() || [];
     if (!curPresets.length) return;
     const cur = bridge.getPresetIndex?.() ?? 0;
     void bridge.loadFactoryPreset?.((cur + delta + curPresets.length) % curPresets.length);

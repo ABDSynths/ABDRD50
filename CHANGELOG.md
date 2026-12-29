@@ -1,9 +1,18 @@
 # Changelog — ABDRD50
 
-## [0.1.1] — 2026-12-21
+## [0.1.1] — 2026-12-28
+
+### Added
+- **Template del sintetizador (`b8cf43c`):** Adopción de `ABDRSynthTemplate.cmake`, versión del manifiesto como SSOT y README de Paso 0.
+- **Baseline de audio dorada, Paso 0.1 (`2543570`):** Métricas de baseline capturadas (`Tests/fixtures/audio_baseline.json`).
+- **Importador KoaBank (`cc3fd6d`):** Importador de `Roland D-50 KoaBankFile00003 (.bin)` y conversor local `.syx`.
 
 ### Fixed
 - **Audit Remediation & Packaging**: Corrected `aboutDialog.repo` (`ajabadia/ABDRD50`), localized `Compare A/B` button across `setLocaleAll()`, seeded `_covers/Roland_D50.webp` in `WORKING FOLDER`, ignored `build_headless/` in `.gitignore`, and verified `pnpm test` (`59/59`) + full `build.bat`.
+- **Alineación O7/O10/O11 (`352b7b8`):** WASM reconstruido y re-sellado tras alinear el typeId `la50_synth`, el manifiesto/CMake de RS760 y 36 `.syx` de JV880.
+
+### Changed
+- **Pin de versión del core (`dc4ef30`):** El manifiesto declara `workspace.abdSharedVersion` 1.0.0.
 
 ## [0.1.0] — 2026-12-20
 

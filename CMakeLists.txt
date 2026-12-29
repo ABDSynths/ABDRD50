@@ -35,6 +35,7 @@ set(_d50_libs ABDShared::LinearArithmetic ABDShared::StructuredRompler ABDShared
 set(_d50_defs ABDRD50_TEST_BANK_PATH="${ABDRD50_TEST_BANK_PATH_CMAKE}" D50_GOLDEN_STATE_V1="${CMAKE_CURRENT_LIST_DIR}/Tests/state/v1/golden_init_state.json")
 
 abd_add_synth_headless_test(NAME D50PluginAdapterTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50PluginAdapterTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
+abd_add_synth_headless_test(NAME D50ParamSweepTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50ParamSweepTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
 abd_add_synth_headless_test(NAME D50AudioThreadSafetyTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50AudioThreadSafetyTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
 abd_add_synth_headless_test(NAME D50Mt32DeferredSysexTests ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50Mt32DeferredSysexTests.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})
 abd_add_synth_headless_test(NAME ABDRD50_DrySmoke ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}" SOURCES Tests/D50DrySmoke.cpp ${ABDRD50_ADAPTER_SOURCES} LINK_LIBS ${_d50_libs} COMPILE_DEFS ${_d50_defs})

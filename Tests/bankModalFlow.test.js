@@ -47,7 +47,7 @@ describe('ABDRD50 bank modal .syx slot flow', () => {
     const bridge = {
       importSyxBuffer, loadFactoryPreset,
       refreshNativePresets: vi.fn(async () => {}),
-      getFactoryPresetMeta: () => [],
+      getFactoryPresets: () => [],
     };
     const { modal } = openD50UnifiedBankModal({ bridge, locale: 'es' });
     expect(modal.opened).toBe(true);
@@ -94,9 +94,9 @@ describe('ABDRD50 bank modal .syx slot flow', () => {
     const bridge = createD50Bridge({ autoStart: false });
     const { modal } = openD50UnifiedBankModal({ bridge, locale: 'es' });
     expect(await modal.options.onLoadBank({ relPath: 'Roland/Full64.syx', name: 'Full64.syx' })).toBe(true);
-    expect(bridge.listFactoryPresets().length).toBe(64);
-    expect(bridge.listFactoryPresets()[0]).toBe('B00 PATCH');
-    expect(bridge.listFactoryPresets()[63]).toBe('B63 PATCH');
+    expect(bridge.getFactoryPresets().length).toBe(64);
+    expect(bridge.getFactoryPresets()[0].name).toBe('B00 PATCH');
+    expect(bridge.getFactoryPresets()[63].name).toBe('B63 PATCH');
     await bridge.loadFactoryPreset(42);
     expect(bridge.getPresetName()).toBe('B42 PATCH');
     expect(bridge.getParam('u.p1.tvfCutoff')).toBe((42 * 3) % 101);

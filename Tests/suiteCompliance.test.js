@@ -107,8 +107,8 @@ describe('ABDRD50 Suite Standards Compliance', () => {
     expect(fs.existsSync(path.join(ROOT, 'WebUI', 'src', 'wasm', 'abdrd50_dsp.js'))).toBe(false);
   });
 
-  it('aligns D50 Contracts/roland_d50_parameters_schema.json with ParameterRegistry.gen.h, registry.gen.js, and synth.manifest.json', () => {
-    const schemaPath = path.join(ROOT, 'Contracts', 'roland_d50_parameters_schema.json');
+  it('aligns shared ABDShared/Contracts/roland_d50_parameter_spec.json with ParameterRegistry.gen.h, registry.gen.js, and synth.manifest.json', () => {
+    const schemaPath = path.resolve(ROOT, '..', 'ABDShared', 'Contracts', 'roland_d50_parameter_spec.json');
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'synth.manifest.json'), 'utf8'));
     const registry = fs.readFileSync(path.join(ROOT, 'Source', 'Generated', 'ParameterRegistry.gen.h'), 'utf8');

@@ -1,6 +1,6 @@
 # ABDRD50 — Roland D-50 / D-550 Linear Arithmetic Synthesizer
 
-**Version:** `0.1.0` | **Plugin ID:** `com.abdsynths.abdrd50` | **Engine:** `la50_synth` (`ABDShared::LinearArithmetic`)
+**Version:** `0.1.1` | **Plugin ID:** `com.abdsynths.abdrd50` | **Engine:** `la50_synth` (`ABDShared::LinearArithmetic`)
 
 `ABDRD50` es la implementación Dual-Host Zero-Fork del sintetizador **Roland D-50 / D-550** dentro de la suite **ABDSynths**:
 

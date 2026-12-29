@@ -37,7 +37,7 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
   let workspaceRoot = '';
   let mountedBankRel = '';
   const setStatus = (msg) => { if (modal?.setStatus) modal.setStatus(msg); else modal?.view?.setStatus?.(msg); };
-  const buildBuiltIns = (wsBanks = []) => buildD50BuiltInBanks(bridge?.getFactoryPresetMeta?.() || [], wsBanks);
+  const buildBuiltIns = (wsBanks = []) => buildD50BuiltInBanks(bridge?.getFactoryPresets?.() || [], wsBanks);
 
   const refreshWorkspace = async () => {
     let cfg = await storageDriver.getConfig?.().catch(() => null);
@@ -115,7 +115,7 @@ export function openD50UnifiedBankModal({ bridge, locale = 'es', onClose } = {})
       storeCoverDataUrl,
       onSaved: refreshWorkspace,
     }),
-    getBankPresets: async (bank) => loadD50BankPresets({ bank, meta: bridge?.getFactoryPresetMeta?.() || [], storageDriver }),
+    getBankPresets: async (bank) => loadD50BankPresets({ bank, meta: bridge?.getFactoryPresets?.() || [], storageDriver }),
     onLoadSlot: async (slot, slotIdx, bank) => {
       if (!slot) return false;
       if (slot?.syxHex) return importD50SlotSyx(bridge, slot.syxHex);

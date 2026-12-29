@@ -43,10 +43,10 @@ describe('ABDRD50 complete 64-patch .syx bank', () => {
     const bank = buildBank64();
     const patches = await bridge.importSyxBuffer(bank);
     expect(patches.length).toBe(64);
-    expect(bridge.listFactoryPresets().length).toBe(64);
-    expect(bridge.listFactoryPresets()[0]).toBe('B00 PATCH');
-    expect(bridge.listFactoryPresets()[63]).toBe('B63 PATCH');
-    expect(bridge.getFactoryPresetMeta()[37].syxHex).toBe(patches[37].syxHex);
+    expect(bridge.getFactoryPresets().length).toBe(64);
+    expect(bridge.getFactoryPresets()[0].name).toBe('B00 PATCH');
+    expect(bridge.getFactoryPresets()[63].name).toBe('B63 PATCH');
+    expect(bridge.getFactoryPresets()[37].syxHex).toBe(patches[37].syxHex);
     expect(calls.filter(([m]) => m === 'loadSysexHex').pop()[1].syxHex).toBe(patches[0].syxHex);
     expect(bridge.getPresetIndex()).toBe(0);
 
@@ -75,7 +75,7 @@ describe('ABDRD50 complete 64-patch .syx bank', () => {
     const bridge = createD50Bridge({ autoStart: false, customRpc });
     const patches = await bridge.importSyxBuffer(buildBank64());
     await bridge.loadFactoryPreset(37);
-    const originalHex = bridge.getFactoryPresetMeta()[37].syxHex;
+    const originalHex = bridge.getFactoryPresets()[37].syxHex;
 
     bridge.setParam('u.p1.tvfCutoff', 88);
     bridge.setParam('u.p1.tvfResonance', 17);
@@ -100,7 +100,7 @@ describe('ABDRD50 complete 64-patch .syx bank', () => {
     expect(active.params['u.p1.enabled']).toBe(0);
     expect(round[0].syxHex).toBe(patches[0].syxHex);
     expect(round[63].syxHex).toBe(patches[63].syxHex);
-    expect(bridge.getFactoryPresetMeta()[37].syxHex).toBe(originalHex);
+    expect(bridge.getFactoryPresets()[37].syxHex).toBe(originalHex);
 
     const current = parseD50SyxBuffer(bridge.exportCurrentPatchSyxBytes());
     expect(current[0].params['u.p1.tvfCutoff']).toBe(88);

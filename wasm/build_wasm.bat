@@ -7,7 +7,6 @@ where emcmake >nul 2>&1
 if not errorlevel 1 goto :EMSDK_OK
 
 if defined EMSDK if exist "%EMSDK%\emsdk_env.bat" call "%EMSDK%\emsdk_env.bat"
-if exist "C:\emsdk\emsdk_env.bat" call "C:\emsdk\emsdk_env.bat"
 
 where emcmake >nul 2>&1
 if not errorlevel 1 goto :EMSDK_OK

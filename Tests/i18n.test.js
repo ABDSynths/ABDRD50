@@ -108,7 +108,7 @@ describe('ABDRD50 I18n Parity (ES / EN)', () => {
     expect(itemText('exportSyx')).toContain('Exportar Patch Actual');
     nav.destroy();
 
-    const bridge = { listFactoryPresets: () => ['Fantasia'], getPresetIndex: () => 0, getPresetName: () => 'Fantasia', getParam: () => 0 };
+    const bridge = { getFactoryPresets: () => [{ index: 0, name: 'Fantasia' }], getPresetIndex: () => 0, getPresetName: () => 'Fantasia', getParam: () => 0 };
     const lcdHost = document.createElement('div');
     document.body.appendChild(lcdHost);
     const topLcd = mountTopLcdBar(lcdHost, bridge, {});
