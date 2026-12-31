@@ -106,7 +106,7 @@ export async function mountStandaloneD50(rootEl, options = {}) {
       brand: BRAND, brandPosition: 'tabs',
       locale, menus: buildD50NavMenus(), rightSlot: hud.el, enableGlobalShortcuts: true,
       activeValues: { setThemeFamily: activeFamily, switchLocale: locale },
-      aboutDialog: { appName: t('navbar.aboutTitle'), subtitle: t('navbar.aboutSubtitle'), version: '0.1.1', repo: 'ajabadia/ABDRD50', imageSrc: './assets/models/roland-d50.webp' },
+      aboutDialog: { appName: t('navbar.aboutTitle'), subtitle: t('navbar.aboutSubtitle'), version: '0.1.1', repo: 'ABDSynths/ABDRD50', imageSrc: './assets/models/roland-d50.webp' },
       onAction: handleMenuAction,
     },
     onThemeChange: (id, pol) => { document.body?.setAttribute('data-theme', id); hud.setPolarity(pol); },
